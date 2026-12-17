@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Cảnh 360 · Solaria Rise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<!-- Trinh xem canh phoi canh CDT: ?scene=<ten canh> . Thanh duoi = cac canh cung nhom
+     (tien ich: ca 8; view tu can: 3 huong cung dai tang). tour.xml sinh boi cong-cu/dung_canh.py -->
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Montserrat,-apple-system,"Segoe UI",sans-serif}
+#pano{position:absolute;inset:0}
+#ds{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:4px;max-width:94vw;overflow-x:auto;
+  background:rgba(0,35,44,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:0 18px 0 18px;scrollbar-width:none}
+#ds:empty{display:none}
+#ds button{flex:0 0 auto;height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:#D4E7EB;font:600 13px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+#ds button.on{background:#E0B14A;color:#002530}
+#ghi{position:absolute;left:12px;bottom:74px;font-size:11px;color:rgba(255,255,255,.75);background:rgba(0,35,44,.6);padding:4px 10px;border-radius:20px}
+button:focus-visible{outline:3px solid #E0B14A;outline-offset:-3px}
+</style></head><body>
+<div id="pano"></div><div id="ds"></div><div id="ghi">Phối cảnh minh hoạ của chủ đầu tư</div>
+<script src="../krpano.js"></script>
+<script>
+var dau = (new URLSearchParams(location.search).get('scene') || 'hem_xanh').replace(/[^a-z0-9_]/g, ''), K;
+embedpano({xml: 'tour.xml', target: 'pano', html5: 'only', vars: {startscene: dau}, onready: function (k) { K = k; cho(); }});
+function nhom(i) {  // view: cung dai tang (view_b_t1_5_*), tien ich: ca nhom
+  var n = K.get('scene[' + i + '].name');
+  return n.indexOf('view_') === 0 ? n.replace(/_[a-z]+$/, '') : K.get('scene[' + i + '].nhom');
+}
+function cho() {
+  if (!K.get('scene.count') || !K.get('xml.scene')) return setTimeout(cho, 200);
+  var n = K.get('scene.count'), cur = K.get('xml.scene'), g = null, h = '';
+  for (var i = 0; i < n; i++) if (K.get('scene[' + i + '].name') === cur) g = nhom(i);
+  for (i = 0; i < n; i++) if (nhom(i) === g)
+    h += '<button data-i="' + i + '">' + K.get('scene[' + i + '].title').split(' · ').pop() + '</button>';
+  document.getElementById('ds').innerHTML = h; danh();
+  K.set('events.onnewscene', 'js(danh())');
+}
+function danh() {
+  var cur = K.get('xml.scene');
+  document.querySelectorAll('#ds button').forEach(function (b) { b.classList.toggle('on', K.get('scene[' + b.dataset.i + '].name') === cur); });
+}
+document.getElementById('ds').onclick = function (e) {
+  var b = e.target.closest('button'); if (b) K.call('loadscene(get(scene[' + b.dataset.i + '].name),null,MERGE,BLEND(0.6))');
+};
+</script></body></html>

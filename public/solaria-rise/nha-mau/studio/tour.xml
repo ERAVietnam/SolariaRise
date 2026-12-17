@@ -1,0 +1,29 @@
+<krpano title="Căn Studio" version="1.19" onstart="loadscene(get(scene[0].name));">
+  <!-- Dung tu tour Realsee "Can Studio" (code 4m3B5byP0ue0L5ULDb) bang tai-realsee.py.
+       Ban LOCAL hoc tap - CLAUDE.md muc 8.1. Single-res cube 2048px/mat. -->
+  <control mouse="drag" zoomtocursor="false" />
+  <scene name="diem_0" title="Góc 1">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/0/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_1" title="Góc 2">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/1/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_2" title="Góc 3">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/2/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_3" title="Góc 4">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/3/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_4" title="Góc 5">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/4/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_5" title="Góc 6">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/5/pano_%s.jpg" /></image>
+  </scene>
+</krpano>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Nhà mẫu 360 · Solaria Rise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<!-- Trinh xem nha mau dung chung: ?can=studio|1pn|2pn -> <can>/tour.xml. Thanh duoi = danh sach canh (title). -->
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Montserrat,-apple-system,"Segoe UI",sans-serif}
+#pano{position:absolute;inset:0}
+#ds{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;padding:4px;max-width:94vw;overflow-x:auto;
+  background:rgba(0,35,44,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:0 18px 0 18px;scrollbar-width:none}
+#ds button{flex:0 0 auto;height:40px;padding:0 14px;border:0;border-radius:999px;background:none;color:#D4E7EB;font:600 13px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+#ds button.on{background:#E0B14A;color:#002530}
+button:focus-visible{outline:3px solid #E0B14A;outline-offset:-3px}
+</style></head><body>
+<div id="pano"></div><div id="ds"></div>
+<script src="../krpano.js"></script>
+<script>
+var can = (new URLSearchParams(location.search).get('can') || '2pn').replace(/[^a-z0-9]/g, ''), K;
+embedpano({xml: can + '/tour.xml', target: 'pano', html5: 'only', onready: function (k) { K = k; cho(); }});
+function cho() {
+  if (!K.get('scene.count')) return setTimeout(cho, 200);
+  var n = K.get('scene.count'), h = '';
+  for (var i = 0; i < n; i++) h += '<button data-i="' + i + '">' + K.get('scene[' + i + '].title') + '</button>';
+  document.getElementById('ds').innerHTML = h; danh();
+  K.set('events.onnewscene', 'js(danh())');
+}
+function danh() {
+  var cur = K.get('xml.scene');
+  document.querySelectorAll('#ds button').forEach(function (b) { b.classList.toggle('on', K.get('scene[' + b.dataset.i + '].name') === cur); });
+}
+document.getElementById('ds').onclick = function (e) {
+  var b = e.target.closest('button'); if (b) K.call('loadscene(get(scene[' + b.dataset.i + '].name),null,MERGE,BLEND(0.6))');
+};
+</script></body></html>

@@ -1,0 +1,35 @@
+<krpano version="1.19" onstart="loadscene(get(scene[0].name));">
+  <!-- SINH BOI cong-cu/dung_web.py. Anh render can 1PN+1 cua CDT, tour.xml cua ERA. -->
+  <control mouse="drag" zoomtocursor="false" />
+  <style name="mui" url="../mui.png" scale="0.5" edge="center" distorted="false" />
+  <scene name="scene_st5_360_phong_khach" title="Phòng khách">
+    <view hlookat="-1.286" vlookat="1.939" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <preview url="panos/ST5_360_Phong_Khach.tiles/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/ST5_360_Phong_Khach.tiles/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/ST5_360_Phong_Khach.tiles/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/ST5_360_Phong_Khach.tiles/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
+    <hotspot style="mui" ath="-171.632" atv="19.256" tooltip="Bếp - ăn" onclick="loadscene(scene_st5_360_phong_bep,null,MERGE,BLEND(0.6));" />
+    <hotspot style="mui" ath="-145.464" atv="19.668" tooltip="Phòng ngủ phụ (+1)" onclick="loadscene(scene_st5_360_phong_ngu_phu,null,MERGE,BLEND(0.6));" />
+  </scene>
+  <scene name="scene_st5_360_phong_bep" title="Bếp - ăn">
+    <view hlookat="720.842" vlookat="10.674" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <preview url="panos/ST5_360_Phong_Bep.tiles/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/ST5_360_Phong_Bep.tiles/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/ST5_360_Phong_Bep.tiles/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/ST5_360_Phong_Bep.tiles/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
+    <hotspot style="mui" ath="-102.79" atv="31.486" tooltip="WC" onclick="loadscene(scene_st5_360_wc,null,MERGE,BLEND(0.6));" />
+    <hotspot style="mui" ath="-43.88" atv="28.105" tooltip="Phòng ngủ phụ (+1)" onclick="loadscene(scene_st5_360_phong_ngu_phu,null,MERGE,BLEND(0.6));" />
+    <hotspot style="mui" ath="-9.639" atv="21.174" tooltip="Phòng khách" onclick="loadscene(scene_st5_360_phong_khach,null,MERGE,BLEND(0.6));" />
+  </scene>
+  <scene name="scene_st5_360_phong_ngu" title="Phòng ngủ">
+    <view hlookat="9.567" vlookat="4.993" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <preview url="panos/ST5_360_Phong_Ngu.tiles/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/ST5_360_Phong_Ngu.tiles/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/ST5_360_Phong_Ngu.tiles/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/ST5_360_Phong_Ngu.tiles/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
+    <hotspot style="mui" ath="-174.416" atv="47.89" tooltip="Phòng ngủ phụ (+1)" onclick="loadscene(scene_st5_360_phong_ngu_phu,null,MERGE,BLEND(0.6));" />
+  </scene>
+  <scene name="scene_st5_360_phong_ngu_phu" title="Phòng ngủ phụ (+1)">
+    <view hlookat="0.987" vlookat="13.203" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <preview url="panos/ST5_360_Phong_Ngu_Phu.tiles/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/ST5_360_Phong_Ngu_Phu.tiles/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/ST5_360_Phong_Ngu_Phu.tiles/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/ST5_360_Phong_Ngu_Phu.tiles/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
+    <hotspot style="mui" ath="26.716" atv="40.246" tooltip="Phòng ngủ" onclick="loadscene(scene_st5_360_phong_ngu,null,MERGE,BLEND(0.6));" />
+    <hotspot style="mui" ath="-95.343" atv="32.489" tooltip="Bếp - ăn" onclick="loadscene(scene_st5_360_phong_bep,null,MERGE,BLEND(0.6));" />
+    <hotspot style="mui" ath="93.521" atv="26.259" tooltip="Phòng khách" onclick="loadscene(scene_st5_360_phong_khach,null,MERGE,BLEND(0.6));" />
+  </scene>
+  <scene name="scene_st5_360_wc" title="WC">
+    <view hlookat="-65.478" vlookat="-0.956" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <preview url="panos/ST5_360_WC.tiles/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/ST5_360_WC.tiles/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/ST5_360_WC.tiles/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/ST5_360_WC.tiles/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
+    <hotspot style="mui" ath="175.902" atv="34.584" tooltip="Bếp - ăn" onclick="loadscene(scene_st5_360_phong_bep,null,MERGE,BLEND(0.6));" />
+  </scene>
+</krpano>

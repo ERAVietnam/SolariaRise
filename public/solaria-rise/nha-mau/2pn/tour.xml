@@ -1,0 +1,53 @@
+<krpano title="Căn 2PN" version="1.19" onstart="loadscene(get(scene[0].name));">
+  <!-- Dung tu tour Realsee "Can 2 PN" (code 4m3B5bww9Ce0L5ULDb) bang tai-realsee.py.
+       Ban LOCAL hoc tap - CLAUDE.md muc 8.1. Single-res cube 2048px/mat. -->
+  <control mouse="drag" zoomtocursor="false" />
+  <scene name="diem_0" title="Góc 1">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/0/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_1" title="Góc 2">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/1/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_2" title="Góc 3">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/2/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_3" title="Góc 4">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/3/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_4" title="Góc 5">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/4/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_5" title="Góc 6">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/5/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_6" title="Góc 7">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/6/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_7" title="Góc 8">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/7/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_8" title="Góc 9">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/8/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_9" title="Góc 10">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/9/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_10" title="Góc 11">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/10/pano_%s.jpg" /></image>
+  </scene>
+  <scene name="diem_11" title="Góc 12">
+    <view hlookat="0" vlookat="0" fov="90" fovmin="30" fovmax="120" maxpixelzoom="1.5" />
+    <image><cube url="pano/11/pano_%s.jpg" /></image>
+  </scene>
+</krpano>
