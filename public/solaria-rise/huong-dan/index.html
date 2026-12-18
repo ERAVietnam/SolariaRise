@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn sử dụng web Solaria Rise · ERA Vietnam</title><meta name="description" content="Hướng dẫn sử dụng web Solaria Rise trên máy tính bảng và điện thoại: tổng quan 3D, căn hộ, tiện ích, ảnh thực tế và nhà mẫu 360°.">
+<link rel="canonical" href="https://solariarise.era.com.vn/solaria-rise/huong-dan/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Solaria Rise · ERA Vietnam">
+<meta property="og:title" content="Hướng dẫn sử dụng web Solaria Rise · ERA Vietnam">
+<meta property="og:description" content="Hướng dẫn từng bước trên máy tính và điện thoại để xem tổng quan 3D, căn hộ, tiện ích, ảnh thực tế và nhà mẫu 360° của Solaria Rise.">
+<meta property="og:url" content="https://solariarise.era.com.vn/solaria-rise/huong-dan/">
+<meta property="og:image" content="https://solariarise.era.com.vn/solaria-rise/assets/social-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phối cảnh Solaria Rise lúc hoàng hôn">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hướng dẫn sử dụng web Solaria Rise · ERA Vietnam">
+<meta name="twitter:description" content="Hướng dẫn sử dụng trên máy tính và điện thoại: tổng quan 3D, căn hộ, tiện ích và nhà mẫu 360°.">
+<meta name="twitter:image" content="https://solariarise.era.com.vn/solaria-rise/assets/social-share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--do:#C8102E;--do2:#990038;--navy:#0C0C44;--xam:#F5F5F5;--ke:#E0E0E0;--mo:#5C5C5C;--sky:#41B3E0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--xam);color:var(--navy);font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+a{color:var(--do)}
+/* thanh trên: mục lục + chọn thiết bị */
+#tren{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--ke)}
+#tren .trong{max-width:1120px;margin:auto;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+#tren b{font-weight:800;letter-spacing:.02em}
+#tren b span{color:var(--do)}
+#ml{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+#ml a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:14px;padding:6px 12px;border:1px solid var(--ke);border-radius:99px}
+#ml a:hover{border-color:var(--do);color:var(--do)}
+#tb{display:flex;border:1px solid var(--ke);border-radius:99px;overflow:hidden}
+#tb button{font:600 14px Inter,"Segoe UI",sans-serif;border:0;background:#fff;color:var(--navy);padding:8px 14px;cursor:pointer;min-height:40px}
+#tb button.on{background:var(--do);color:#fff}
+/* trang */
+.trang{max-width:1120px;margin:24px auto;background:#fff;border:1px solid var(--ke);border-radius:16px;padding:40px 48px;scroll-margin-top:80px}
+.so{display:flex;justify-content:space-between;color:var(--mo);font-size:13px;border-bottom:1px solid var(--ke);padding-bottom:10px;margin-bottom:24px}
+.so b{color:var(--do);letter-spacing:.06em}
+h1{font-size:44px;line-height:1.15;margin:0 0 12px;font-weight:800}
+h2{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800}
+h3{font-size:20px;margin:28px 0 8px}
+.dan{color:var(--mo);margin:0 0 24px;max-width:720px}
+/* ảnh có ghim số */
+.anh{position:relative;border-radius:12px;overflow:visible;border:1px solid var(--ke);background:#000;line-height:0}
+.anh img{width:100%;height:auto;border-radius:12px}
+.pin{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(-30%,-30%);width:30px;height:30px;border-radius:50%;background:var(--do);color:#fff;border:3px solid #fff;font:800 14px/24px Inter,"Segoe UI",sans-serif;text-align:center;font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dt-khung{max-width:340px}
+/* bố cục 2 cột ảnh + chú thích */
+.hai{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start}
+.hai.dt{grid-template-columns:340px 1fr}
+.chu-thich{list-style:none;margin:0;padding:0;counter-reset:c}
+.chu-thich li{position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--ke)}
+.chu-thich li::before{content:attr(data-n);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--do);color:#fff;font:800 14px/30px Inter,"Segoe UI",sans-serif;text-align:center}
+.chu-thich b{display:block}
+.chu-thich span{color:var(--mo);font-size:15px}
+.chu-thich li.khong::before{background:var(--ke);color:var(--mo)}
+/* bảng menu */
+.menu5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.menu5 div{border:1px solid var(--ke);border-radius:12px;padding:16px}
+.menu5 b{display:block;font-size:17px;margin-bottom:4px}
+.menu5 i{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:var(--do);letter-spacing:.06em;margin-bottom:6px}
+.menu5 span{color:var(--mo);font-size:15px}
+/* bước */
+.buoc{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:start;padding:24px 0;border-top:1px solid var(--ke)}
+.buoc.dt{grid-template-columns:300px 1fr}
+.buoc .nhan{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.buoc h3{margin:0 0 8px}
+.buoc p{margin:0 0 10px}
+.ghi{background:var(--xam);border-left:4px solid var(--do);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;margin-top:12px}
+/* bảng thông tin */
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ke);vertical-align:top}
+th{font-size:13px;letter-spacing:.06em;color:var(--mo);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+/* bìa */
+.bia{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bia .dong-do{width:64px;height:6px;background:var(--do);border-radius:3px;margin-bottom:20px}
+.link-lon{display:inline-block;margin-top:8px;font-weight:700;font-size:18px;word-break:break-all}
+.ml-to{list-style:none;padding:0;margin:24px 0 0;counter-reset:m}
+.ml-to li{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--ke)}
+.ml-to li span{color:var(--do);font-weight:800;min-width:64px;white-space:nowrap}
+.ml-to li a{color:var(--navy);text-decoration:none;font-weight:600}
+.ml-to li em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mo)}
+/* theo thiết bị */
+body.pc .chi-dt,body.dt .chi-pc{display:none}
+@media (max-width:760px){
+  .trang{margin:12px 8px;padding:24px 18px;border-radius:12px}
+  h1{font-size:32px} h2{font-size:24px}
+  .hai,.hai.dt,.buoc,.buoc.dt,.bia{grid-template-columns:1fr;gap:16px}
+  .menu5{grid-template-columns:1fr 1fr}
+  .dt-khung{max-width:300px;margin:auto}
+  #tren .trong{padding:8px 10px}
+  #tren b{display:none}
+  td:first-child{white-space:normal}
+  .ml-to li{flex-wrap:wrap;gap:4px 12px}.ml-to li em{margin-left:76px;width:100%}
+}
+@media print{#tren{display:none}.trang{break-after:page;border:0;margin:0}body{background:#fff}}
+</style>
+</head>
+<body class="pc">
+
+<header id="tren"><div class="trong">
+  <b>SOLARIA RISE <span>· HDSD</span></b>
+  <nav id="ml">
+    <a href="#t1">Bìa · Mục lục</a><a href="#t2">1 · Màn hình chính &amp; Menu</a><a href="#t3">2 · Tổng quan</a>
+    <a href="#t4">3 · Thực tế</a><a href="#t5">4 · Căn hộ</a><a href="#t6">5 · Tiện ích</a><a href="#t7">6 · Nhà mẫu</a>
+  </nav>
+  <div id="tb" role="group" aria-label="Xem hướng dẫn cho thiết bị">
+    <button data-tb="pc" class="on">💻 Laptop / iPad</button><button data-tb="dt">📱 Điện thoại</button>
+  </div>
+</div></header>
+
+<!-- ============ BÌA ============ -->
+<section class="trang" id="t1">
+  <div class="so"><b>HƯỚNG DẪN SỬ DỤNG</b><span>Trang 1 / 7</span></div>
+  <div class="bia">
+    <div>
+      <div class="dong-do"></div>
+      <h1>Hướng dẫn sử dụng web Solaria&nbsp;Rise</h1>
+      <p class="dan">Xem dự án 3D, chọn tháp – tầng – căn, xem view thật, tiện ích và nhà mẫu 360. Dùng được trên laptop, iPad và điện thoại.</p>
+      <a class="link-lon" href="https://solariarise.era.com.vn/solaria-rise/" target="_blank" rel="noopener">solariarise.era.com.vn/solaria-rise</a>
+      <ol class="ml-to">
+        <li><span>Trang 2</span><a href="#t2">Màn hình chính &amp; Menu</a></li>
+        <li><span>Trang 3</span><a href="#t3">Tổng quan · chọn tháp → tầng → căn</a></li>
+        <li><span>Trang 4</span><a href="#t4">Thực tế · ảnh flycam 360</a></li>
+        <li><span>Trang 5</span><a href="#t5">Căn hộ · mặt bằng tầng</a></li>
+        <li><span>Trang 6</span><a href="#t6">Tiện ích · bản đồ phân khu</a></li>
+        <li><span>Trang 7</span><a href="#t7">Nhà mẫu 360</a></li>
+      </ol>
+    </div>
+    <div>
+      <div class="anh chi-pc"><img src="anh/pc-tong-quan.jpg" alt="Màn hình chính Solaria Rise trên laptop"></div>
+      <div class="anh dt-khung chi-dt"><img src="anh/dt-tong-quan.jpg" alt="Màn hình chính Solaria Rise trên điện thoại"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÀN HÌNH CHÍNH & MENU ============ -->
+<section class="trang" id="t2">
+  <div class="so"><b>1 · MÀN HÌNH CHÍNH &amp; MENU</b><span>Trang 2 / 7</span></div>
+  <h2>Mở web lên sẽ thấy gì</h2>
+  <p class="dan">Màn hình chính là phối cảnh 3D cả khu 4 tháp. Các nút điều khiển nằm ở góc trên và thanh menu dưới đáy.</p>
+
+  <div class="hai chi-pc">
+    <div class="anh"><img src="anh/pc-tong-quan.jpg" alt="Màn hình chính laptop có đánh số">
+      <i class="pin" style="--x:1.4;--y:3.1">1</i><i class="pin" style="--x:10.7;--y:2.4">2</i><i class="pin" style="--x:27.3;--y:3.1">3</i>
+      <i class="pin" style="--x:1.4;--y:10.2">4</i><i class="pin" style="--x:7.2;--y:19.5">5</i><i class="pin" style="--x:39.5;--y:87.1">6</i><i class="pin" style="--x:24.7;--y:93.6">7</i>
+    </div>
+    <ol class="chu-thich">
+      <li data-n="1"><b>‹ Waterpoint</b><span>Quay về trang dự án Waterpoint.</span></li>
+      <li data-n="2"><b>Tên dự án</b><span>Solaria Rise · Waterpoint · ERA Vietnam.</span></li>
+      <li data-n="3"><b>Đường dẫn</b><span>Cho biết đang xem tới đâu, vd “Tổng quan › Tháp B › Tầng 3”.</span></li>
+      <li data-n="4"><b>Nút Tháp A · B · C · D</b><span>Bấm để mở thẳng mặt bằng tầng của tháp đó.</span></li>
+      <li data-n="5"><b>Nhãn tháp trên ảnh</b><span>Bấm vào nhãn hoặc vào thân tháp cũng chọn được tháp.</span></li>
+      <li data-n="6"><b>Dòng gợi ý</b><span>Nhắc bước tiếp theo cần làm.</span></li>
+      <li data-n="7"><b>Menu chính</b><span>5 mục, giải thích ở bảng dưới.</span></li>
+    </ol>
+  </div>
+
+  <div class="hai dt chi-dt">
+    <div class="anh dt-khung"><img src="anh/dt-tong-quan.jpg" alt="Màn hình chính điện thoại có đánh số">
+      <i class="pin" style="--x:73.6;--y:2.8">1</i><i class="pin" style="--x:2.6;--y:2.1">2</i>
+      <i class="pin" style="--x:2.6;--y:10.2">4</i><i class="pin" style="--x:10.8;--y:30.3">5</i><i class="pin" style="--x:20;--y:86">6</i><i class="pin" style="--x:2.6;--y:92.2">7</i>
+    </div>
+    <ol class="chu-thich">
+      <li data-n="1"><b>‹ Waterpoint</b><span>Quay về trang dự án Waterpoint (góc phải).</span></li>
+      <li data-n="2"><b>Tên dự án</b><span>Solaria Rise · Waterpoint · ERA Vietnam.</span></li>
+      <li data-n="3" class="khong"><b>Đường dẫn</b><span>Điện thoại ẩn dòng này cho đỡ chật.</span></li>
+      <li data-n="4"><b>Nút Tháp A · B · C · D</b><span>Chạm để phóng tới tháp đó.</span></li>
+      <li data-n="5"><b>Nhãn tháp trên ảnh</b><span>Chạm vào nhãn hoặc thân tháp cũng chọn được tháp.</span></li>
+      <li data-n="6"><b>Dòng gợi ý</b><span>Nhắc bước tiếp theo cần làm.</span></li>
+      <li data-n="7"><b>Menu chính</b><span>5 mục dưới đáy, giải thích ở bảng dưới.</span></li>
+    </ol>
+  </div>
+
+  <h3>Menu chính · 5 mục</h3>
+  <div class="menu5">
+    <div><i>MỤC 1</i><b>Tổng quan</b><span>Phối cảnh 3D cả khu. Chọn tháp → tầng → căn. <a href="#t3">Trang 3</a></span></div>
+    <div><i>MỤC 2</i><b>Thực tế</b><span>Ảnh flycam chụp thật từ trên xuống, mặt bằng tầng phủ lên. Xem view thật từ căn. <a href="#t4">Trang 4</a></span></div>
+    <div><i>MỤC 3</i><b>Căn hộ</b><span>Lối tắt mở thẳng mặt bằng tầng để chọn căn. <a href="#t5">Trang 5</a></span></div>
+    <div><i>MỤC 4</i><b>Tiện ích</b><span>Mặt bằng 29 tiện ích, 8 tiện ích có cảnh 360°. <a href="#t6">Trang 6</a></span></div>
+    <div><i>MỤC 5</i><b>Nhà mẫu</b><span>Tour 360° bên trong căn mẫu Studio, 2PN, 1PN+1. <a href="#t7">Trang 7</a></span></div>
+  </div>
+</section>
+
+<!-- ============ TỔNG QUAN ============ -->
+<section class="trang" id="t3">
+  <div class="so"><b>2 · TỔNG QUAN</b><span>Trang 3 / 7</span></div>
+  <h2>Chọn tháp → tầng → căn</h2>
+  <p class="dan chi-pc">4 bước, từ màn hình chính tới hồ sơ 1 căn. Ví dụ dưới đây: Tháp B, tầng 3, căn 05.</p>
+  <p class="dan chi-dt">5 bước, từ màn hình chính tới hồ sơ 1 căn. Ví dụ dưới đây: Tháp B, tầng 3, căn 05.</p>
+
+  <!-- laptop -->
+  <div class="chi-pc">
+    <div class="buoc">
+      <div class="anh"><img src="anh/pc-tong-quan.jpg" alt="Bước 1 laptop"><i class="pin" style="--x:15.1;--y:10.2">1</i><i class="pin" style="--x:74.6;--y:19.5">1</i></div>
+      <div><span class="nhan">BƯỚC 1</span><h3>Bấm vào 1 tháp</h3><p>Bấm nút <b>Tháp B</b> ở góc trên, hoặc bấm thẳng vào nhãn/thân tháp B trên ảnh.</p></div>
+    </div>
+    <div class="buoc">
+      <div class="anh"><img src="anh/pc-tq-2-thap.jpg" alt="Bước 2 laptop"><i class="pin" style="--x:58.4;--y:23.6">2</i><i class="pin" style="--x:24.5;--y:76">2</i></div>
+      <div><span class="nhan">BƯỚC 2</span><h3>Chọn tầng</h3><p>Ảnh 3D phóng vào tháp, bảng mặt bằng tầng mở bên phải. Bấm <b>số tầng</b> trên hàng số (kéo ngang để xem tầng cao). Tầng đang xem được tô vàng trên thân tháp.</p>
+      <div class="ghi">Không có tầng 13: sau tầng 12 là <b>12A</b>.</div></div>
+    </div>
+    <div class="buoc">
+      <div class="anh"><img src="anh/pc-tq-3-can.jpg" alt="Bước 3 laptop"><i class="pin" style="--x:80.6;--y:76.3">3</i><i class="pin" style="--x:89.2;--y:44.8">3</i></div>
+      <div><span class="nhan">BƯỚC 3</span><h3>Chọn căn</h3><p>Bấm <b>số căn</b> ở ô “Chọn số căn trên tầng”, hoặc bấm thẳng vào ô căn trên mặt bằng. Căn đã chọn có viền đậm.</p>
+      <div class="ghi">Mặt bằng có ghi hướng nhìn: phía trên <b>nhìn về đường + Rivera</b>, phía dưới <b>nhìn về The Aqua</b>. Màu ô căn = loại căn (chú thích dưới mặt bằng).</div></div>
+    </div>
+    <div class="buoc">
+      <div class="anh"><img src="anh/pc-tq-4-hoso.jpg" alt="Bước 4 laptop"><i class="pin" style="--x:58.2;--y:31">4</i></div>
+      <div><span class="nhan">BƯỚC 4</span><h3>Đọc hồ sơ căn</h3><p>Hồ sơ căn hiện ngay dưới mặt bằng. Cuộn bảng xuống để xem hết. Thông tin có trong hồ sơ: xem bảng cuối trang.</p></div>
+    </div>
+  </div>
+
+  <!-- điện thoại -->
+  <div class="chi-dt">
+    <div class="buoc dt">
+      <div class="anh dt-khung"><img src="anh/dt-tong-quan.jpg" alt="Bước 1 điện thoại"><i class="pin" style="--x:47.7;--y:10.2">1</i><i class="pin" style="--x:96;--y:30.3">1</i></div>
+      <div><span class="nhan">BƯỚC 1</span><h3>Chạm vào 1 tháp</h3><p>Chạm nút <b>Tháp B</b> ở trên, hoặc chạm thẳng vào nhãn/thân tháp B trên ảnh.</p></div>
+    </div>
+    <div class="buoc dt">
+      <div class="anh dt-khung"><img src="anh/dt-tq-2-thap.jpg" alt="Bước 2 điện thoại"><i class="pin" style="--x:46;--y:45">2</i></div>
+      <div><span class="nhan">BƯỚC 2</span><h3>Chạm vào 1 tầng trên thân tháp</h3><p>Ảnh phóng vào tháp B. Chạm đúng tầng muốn xem trên thân tháp.</p></div>
+    </div>
+    <div class="buoc dt">
+      <div class="anh dt-khung"><img src="anh/dt-tq-3-tang.jpg" alt="Bước 3 điện thoại"><i class="pin" style="--x:80;--y:82.5">3</i></div>
+      <div><span class="nhan">BƯỚC 3</span><h3>Bấm “Xem mặt bằng”</h3><p>Tầng vừa chạm được tô vàng, thẻ dưới đáy ghi <b>Đang chọn · Tháp B · Tầng 3</b>. Chạm nhầm tầng thì chạm tầng khác, hoặc bấm <b>×</b> để bỏ chọn.</p></div>
+    </div>
+    <div class="buoc dt">
+      <div class="anh dt-khung"><img src="anh/dt-tq-4-matbang.jpg" alt="Bước 4 điện thoại"><i class="pin" style="--x:3;--y:23.2">4</i><i class="pin" style="--x:3;--y:68.5">4</i></div>
+      <div><span class="nhan">BƯỚC 4</span><h3>Chọn căn</h3><p>Bảng mặt bằng tầng mở ra. Hàng số trên cùng để đổi tầng (vuốt ngang xem tầng cao). Chạm <b>số căn</b> ở ô “Chọn số căn trên tầng”.</p>
+      <div class="ghi">Không có tầng 13: sau tầng 12 là <b>12A</b>.</div></div>
+    </div>
+    <div class="buoc dt">
+      <div class="anh dt-khung"><img src="anh/dt-tq-5-hoso.jpg" alt="Bước 5 điện thoại"><i class="pin" style="--x:5;--y:29.4">5</i></div>
+      <div><span class="nhan">BƯỚC 5</span><h3>Đọc hồ sơ căn</h3><p>Hồ sơ căn hiện ngay trong bảng, vuốt lên để xem hết. Đóng bảng bằng nút <b>×</b> góc phải.</p></div>
+    </div>
+  </div>
+
+  <h3>Thông tin có trong hồ sơ căn</h3>
+  <table>
+    <tr><th>MỤC</th><th>VÍ DỤ</th><th>Ý NGHĨA</th></tr>
+    <tr><td>Mã căn</td><td>Căn B.03.05</td><td>Tháp B · tầng 03 · căn số 05. Dòng nhỏ phía trên ghi lại tháp / tầng / căn.</td></tr>
+    <tr><td>Loại căn</td><td>C4.2</td><td>Mã loại căn theo chủ đầu tư.</td></tr>
+    <tr><td>Thông thủy</td><td>72,9 m²</td><td>Diện tích sử dụng thật (đo mép trong tường).</td></tr>
+    <tr><td>Tim tường</td><td>77,28 m²</td><td>Diện tích tính tới giữa tường.</td></tr>
+    <tr><td>Layout căn</td><td>Ảnh bố trí phòng</td><td>“Theo vị trí căn” xoay cùng chiều mặt bằng tầng. “Bản vẽ gốc” xoay thẳng để đọc chữ, kích thước. Có nút <b>Phóng to ↗</b>.</td></tr>
+    <tr><td>View thực tế</td><td>Ảnh chụp thật</td><td>Ảnh flycam nhìn ra từ căn, chọn mốc tầng 5 / 10 / 15 (xem trang 4).</td></tr>
+    <tr><td>Phối cảnh</td><td>Ảnh 360° mô phỏng</td><td>Cảnh nhìn ra từ căn, dùng chung theo nhóm tầng + hướng. Không phải ảnh chụp thật.</td></tr>
+    <tr><td>♡ Lưu căn</td><td>&nbsp;</td><td>Đánh dấu căn quan tâm (lưu trên trình duyệt của máy đang dùng).</td></tr>
+    <tr><td>← Cùng tầng →</td><td>&nbsp;</td><td>Chuyển sang căn bên cạnh trên cùng tầng.</td></tr>
+  </table>
+</section>
+
+<!-- ============ CÁC TRANG CHƯA LÀM ============ -->
+<section class="trang" id="t4">
+  <div class="so"><b>3 · THỰC TẾ</b><span>Trang 4 / 7</span></div>
+  <h2>Xem căn trên ảnh flycam thật</h2>
+  <p class="dan chi-pc">Ảnh flycam chụp thẳng từ trên xuống công trường, mặt bằng tầng phủ lên đúng vị trí. Chọn căn để thấy hướng nhìn và ảnh chụp thật từ độ cao tầng đó.</p>
+  <p class="dan chi-dt">Ảnh flycam chụp thẳng từ trên xuống công trường, mặt bằng tầng phủ lên đúng vị trí. Chọn tầng ở hàng số dưới đáy, rồi chọn căn.</p>
+  <div class="chi-pc">
+<div class="buoc"><div class="anh"><img src="anh/pc-td-1.jpg" alt="Chọn tháp và tầng" loading="lazy"><i class="pin" style="--x:16.1;--y:2.6">1</i><i class="pin" style="--x:70.5;--y:22.5">2</i><i class="pin" style="--x:30;--y:41.5">3</i><i class="pin" style="--x:1.4;--y:88.9">4</i><i class="pin" style="--x:90.6;--y:3.6">5</i></div><div><span class="nhan">BƯỚC 1</span><h3>Chọn tháp và tầng</h3><p>Bấm <b>Tháp A–D</b> ở thanh trên <b>(1)</b>, rồi bấm số tầng ở bảng phải <b>(2)</b>. Mặt bằng tầng đó phủ lên ảnh flycam <b>(3)</b>.</p><div class="ghi"><b>(4)</b> Căn giữa · phóng + / − · thanh <b>Mặt bằng</b> kéo để mặt bằng đậm hay mờ trên ảnh. <b>(5)</b> Tổng quan 3D ↗ quay về màn hình chính.</div></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-td-2.jpg" alt="Chọn căn" loading="lazy"><i class="pin" style="--x:85;--y:85.5">2</i><i class="pin" style="--x:46;--y:58">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Chọn căn</h3><p>Bấm số căn ở “Chọn số căn trên tầng”, hoặc bấm thẳng ô căn trên ảnh. Căn được tô vàng, kèm <b>hình nón</b> chỉ hướng nhìn ra của căn.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-td-4.jpg" alt="Xem view thật từ căn" loading="lazy"><i class="pin" style="--x:74.8;--y:28.4">3</i><i class="pin" style="--x:67.7;--y:35">3</i><i class="pin" style="--x:67.7;--y:41.2">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Xem view thật từ căn</h3><p>Cuộn bảng phải xuống hồ sơ căn, bấm <b>View thực tế</b>. Chọn <b>mốc ảnh</b> Tầng 5 / 10 / 15 gần tầng căn nhất, bấm ← → để xem lần lượt 10 ảnh quanh hướng nhìn.</p><div class="ghi">Ảnh flycam chụp thật ở mốc tầng. Hướng nhìn để tham khảo theo mặt bằng, chưa khảo sát xác nhận.</div></div></div>
+  </div>
+  <div class="chi-dt">
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-td-1.jpg" alt="Chọn tầng" loading="lazy"><i class="pin" style="--x:3.6;--y:92">1</i><i class="pin" style="--x:66;--y:80">1</i></div><div><span class="nhan">BƯỚC 1</span><h3>Chọn tầng</h3><p>Mở Thực tế, web chọn sẵn Tháp B. Đổi tháp ở hàng nút trên cùng. Vuốt hàng số dưới đáy để chọn tầng, rồi bấm <b>Xem mặt bằng</b>.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-td-2.jpg" alt="Chọn căn" loading="lazy"><i class="pin" style="--x:3.6;--y:89.8">2</i><i class="pin" style="--x:87;--y:29">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Chọn căn</h3><p>Bảng mặt bằng tầng mở lên. Chạm <b>số căn</b> ở “Chọn số căn trên tầng”. Bấm <b>×</b> để đóng bảng, xem lại ảnh flycam.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-td-3.jpg" alt="Mở “View thực tế”" loading="lazy"><i class="pin" style="--x:50.8;--y:58">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Mở “View thực tế”</h3><p>Hồ sơ căn hiện ra (mã căn, loại, diện tích). Chạm tab <b>View thực tế</b>.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-td-4.jpg" alt="Xem view thật" loading="lazy"><i class="pin" style="--x:24.9;--y:42.7">4</i><i class="pin" style="--x:3.6;--y:55.7">4</i></div><div><span class="nhan">BƯỚC 4</span><h3>Xem view thật</h3><p>Chọn mốc ảnh <b>Tầng 5 / 10 / 15</b>, chạm ← → để xem 10 ảnh quanh hướng nhìn. Chạm <b>Phóng to ↗</b> để xem to.</p><div class="ghi">Hướng nhìn để tham khảo theo mặt bằng, chưa khảo sát xác nhận.</div></div></div>
+  </div>
+  <h3>Thông tin có trong trang Thực tế</h3>
+  <table><tr><th>MỤC</th><th>Ý NGHĨA</th></tr><tr><td>Ảnh flycam top-down</td><td>Ảnh chụp thật từ trên cao, ghi nguồn ảnh (vd “panorama B”).</td></tr><tr><td>Mặt bằng phủ</td><td>Mặt bằng tầng đang chọn, ô căn tô màu theo loại căn.</td></tr><tr><td>Hình nón hướng nhìn</td><td>Căn đang chọn nhìn ra phía nào.</td></tr><tr><td>Hồ sơ căn</td><td>Giống trang 3: mã căn, loại căn, thông thủy, tim tường, Layout / View thực tế / Phối cảnh.</td></tr><tr><td>Mốc ảnh Tầng 5 / 10 / 15</td><td>Ảnh chụp thật ở 3 độ cao; chọn mốc gần tầng căn nhất.</td></tr></table>
+</section>
+<section class="trang" id="t5">
+  <div class="so"><b>4 · CĂN HỘ</b><span>Trang 5 / 7</span></div>
+  <h2>Đi thẳng tới mặt bằng tầng và hồ sơ căn</h2>
+  <p class="dan chi-pc">Lối tắt: không cần chọn tháp trên ảnh 3D. Bấm Căn hộ là mở ngay mặt bằng Tháp B, tầng 3; đổi tháp ở nút Tháp A–D, đổi tầng ở hàng số.</p>
+  <p class="dan chi-dt">Lối tắt: không cần chọn tháp, tầng trên ảnh 3D. Chạm Căn hộ là mở ngay mặt bằng Tháp B, tầng 3.</p>
+  <div class="chi-pc">
+<div class="buoc"><div class="anh"><img src="anh/pc-can-1.jpg" alt="Bấm “Căn hộ” ở menu" loading="lazy"><i class="pin" style="--x:45.2;--y:93.6">1</i><i class="pin" style="--x:58.2;--y:14.8">1</i></div><div><span class="nhan">BƯỚC 1</span><h3>Bấm “Căn hộ” ở menu</h3><p>Bảng mặt bằng tầng mở bên phải. Đổi tháp bằng nút <b>Tháp A–D</b>, đổi tầng bằng hàng số, rồi chọn căn như trang 3.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-can-2-phoicanh.jpg" alt="Xem cảnh nhìn ra từ căn" loading="lazy"><i class="pin" style="--x:58.2;--y:52.5">2</i><i class="pin" style="--x:58.2;--y:59">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Xem cảnh nhìn ra từ căn</h3><p>Trong hồ sơ căn có 3 tab: <b>Layout căn</b> (bố trí phòng) · <b>View thực tế</b> (ảnh chụp thật, xem trang 4) · <b>Phối cảnh</b> (ảnh 360° mô phỏng cảnh nhìn ra). Nhãn xanh ghi nhóm tầng và hướng, vd “Tầng 1–5 · Hướng The Aqua”.</p><div class="ghi">Phối cảnh là hình mô phỏng, dùng chung theo nhóm tầng và hướng nhìn, không phải ảnh chụp thật.</div></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-can-3-phongto.jpg" alt="Phóng to" loading="lazy"><i class="pin" style="--x:86.7;--y:10.9">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Phóng to</h3><p>Bấm <b>Phóng to ↗</b> dưới ảnh để mở khung lớn. Phối cảnh 360° kéo chuột để nhìn quanh. Bấm <b>Đóng ×</b> để quay lại.</p></div></div>
+  </div>
+  <div class="chi-dt">
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-can-1.jpg" alt="Chạm “Căn hộ” ở menu" loading="lazy"><i class="pin" style="--x:41;--y:92.2">1</i></div><div><span class="nhan">BƯỚC 1</span><h3>Chạm “Căn hộ” ở menu</h3><p>Bảng mặt bằng Tháp B, tầng 3 mở ngay. Đổi tháp ở nút trên cùng, vuốt hàng số để đổi tầng, chạm số căn.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-can-2.jpg" alt="Dùng các nút trong hồ sơ căn" loading="lazy"><i class="pin" style="--x:5.4;--y:75.8">2</i><i class="pin" style="--x:5.4;--y:84.6">2</i><i class="pin" style="--x:53.8;--y:84.6">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Dùng các nút trong hồ sơ căn</h3><p>Chạm tab <b>Phối cảnh</b> để xem cảnh nhìn ra (mô phỏng). <b>Phóng to ↗</b> mở khung lớn · <b>♡ Lưu căn</b> đánh dấu căn · <b>← Cùng tầng →</b> sang căn bên cạnh.</p><div class="ghi">Phối cảnh là hình mô phỏng theo nhóm tầng và hướng, không phải ảnh chụp thật.</div></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-can-3.jpg" alt="Xem to, nhìn quanh 360°" loading="lazy"><i class="pin" style="--x:78.2;--y:10.7">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Xem to, nhìn quanh 360°</h3><p>Khung lớn mở toàn màn hình. Vuốt để nhìn quanh 360°. Chạm <b>Đóng ×</b> để quay lại.</p></div></div>
+  </div>
+  <h3>Nút trong hồ sơ căn</h3>
+  <table><tr><th>MỤC</th><th>Ý NGHĨA</th></tr><tr><td>Layout căn</td><td>“Theo vị trí căn” xoay cùng chiều mặt bằng tầng; “Bản vẽ gốc” xoay thẳng để đọc chữ và kích thước.</td></tr><tr><td>View thực tế</td><td>Ảnh chụp thật nhìn ra từ căn, chọn mốc tầng 5 / 10 / 15.</td></tr><tr><td>Phối cảnh</td><td>Ảnh 360° mô phỏng cảnh nhìn ra, theo nhóm tầng và hướng.</td></tr><tr><td>Phóng to ↗</td><td>Mở ảnh đang xem thành khung lớn.</td></tr><tr><td>♡ Lưu căn</td><td>Đổi thành ♥ Đã lưu. Chỉ lưu trên trình duyệt của máy đang dùng.</td></tr><tr><td>← Cùng tầng →</td><td>Sang căn trước / sau trên cùng tầng.</td></tr></table>
+</section>
+<section class="trang" id="t6">
+  <div class="so"><b>5 · TIỆN ÍCH</b><span>Trang 6 / 7</span></div>
+  <h2>Bản đồ tiện ích phân khu</h2>
+  <p class="dan chi-pc">Mặt bằng tiện ích có ghim biểu tượng, danh sách 29 tiện ích bên phải (16 ngoài trời, 13 trong nhà). 8 tiện ích có nhãn 360° xem được phối cảnh 360°.</p>
+  <p class="dan chi-dt">Trên điện thoại, mặt bằng tiện ích tự xoay dọc cho vừa màn hình. Danh sách tiện ích mở bằng nút “Tiện ích ⌄” góc trên.</p>
+  <div class="chi-pc">
+<div class="buoc"><div class="anh"><img src="anh/pc-ti-1.jpg" alt="Mở Tiện ích" loading="lazy"><i class="pin" style="--x:78.7;--y:21.1">1</i><i class="pin" style="--x:78.7;--y:29.6">2</i><i class="pin" style="--x:95;--y:33.8">3</i><i class="pin" style="--x:38.7;--y:30.2">4</i><i class="pin" style="--x:73.8;--y:86.7">5</i><i class="pin" style="--x:96.6;--y:2.4">6</i></div><div><span class="nhan">BƯỚC 1</span><h3>Mở Tiện ích</h3><p><b>(1)</b> Ô tìm: gõ “Hồ bơi”, “Gym”… <b>(2)</b> Danh sách chia Ngoài trời / Trong nhà. <b>(3)</b> Nhãn <b>360°</b> = có cảnh 360°. <b>(4)</b> Ghim trên mặt bằng, bấm được. <b>(5)</b> Xem toàn màn hình. <b>(6)</b> × đóng Tiện ích.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-ti-2.jpg" alt="Bấm 1 tiện ích thường" loading="lazy"><i class="pin" style="--x:47.9;--y:31.8">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Bấm 1 tiện ích thường</h3><p>Ghim đổi đỏ, thẻ nhỏ hiện tên, ảnh minh họa và vị trí (vd “Cạnh tháp B”). Bấm × trên thẻ để đóng.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-ti-3.jpg" alt="Bấm 1 tiện ích có 360°" loading="lazy"><i class="pin" style="--x:43.4;--y:40.6">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Bấm 1 tiện ích có 360°</h3><p>Thẻ có nút <b>Khám phá 360°</b>. Bấm để mở cảnh 360°.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-ti-4.jpg" alt="Xem cảnh 360°" loading="lazy"><i class="pin" style="--x:92.2;--y:2.4">4</i></div><div><span class="nhan">BƯỚC 4</span><h3>Xem cảnh 360°</h3><p>Kéo chuột để nhìn quanh. Bấm tiện ích 360° khác trong danh sách để đổi cảnh. Bấm <b>←</b> góc trên để quay về mặt bằng.</p><div class="ghi">Ảnh tiện ích là phối cảnh minh họa của chủ đầu tư.</div></div></div>
+  </div>
+  <div class="chi-dt">
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-ti-1.jpg" alt="Chạm “Tiện ích” ở menu" loading="lazy"><i class="pin" style="--x:20.5;--y:4.7">1</i><i class="pin" style="--x:88.5;--y:85">1</i></div><div><span class="nhan">BƯỚC 1</span><h3>Chạm “Tiện ích” ở menu</h3><p>Mặt bằng tiện ích hiện dọc. Chạm thẳng ghim trên mặt bằng, hoặc chạm <b>Tiện ích ⌄</b> góc trên để mở danh sách. Nút ⛶ góc dưới phải xem toàn màn hình.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-ti-2.jpg" alt="Tìm trong danh sách" loading="lazy"><i class="pin" style="--x:4.1;--y:32.2">2</i><i class="pin" style="--x:79.5;--y:45.6">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Tìm trong danh sách</h3><p>Gõ tên vào ô tìm, hoặc cuộn danh sách. Nhãn <b>360°</b> = có cảnh 360°. Chạm 1 tiện ích để xem trên mặt bằng.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-ti-3.jpg" alt="Chạm “Khám phá 360°”" loading="lazy"><i class="pin" style="--x:5.6;--y:48.1">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Chạm “Khám phá 360°”</h3><p>Thẻ tiện ích hiện trên mặt bằng. Tiện ích thường có ảnh minh họa; tiện ích 360° có nút <b>Khám phá 360°</b>.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-ti-4.jpg" alt="Vuốt để nhìn quanh" loading="lazy"><i class="pin" style="--x:75.6;--y:2.6">4</i></div><div><span class="nhan">BƯỚC 4</span><h3>Vuốt để nhìn quanh</h3><p>Vuốt để xoay cảnh 360°. Chạm <b>←</b> để quay về mặt bằng, <b>×</b> để đóng Tiện ích.</p></div></div>
+  </div>
+  <h3>Tiện ích có cảnh 360°</h3>
+  <table><tr><th>MỤC</th><th>Ý NGHĨA</th></tr><tr><td>Ngoài trời</td><td>Sân vườn hẻm xanh · Bể bơi · Sân chơi trẻ em · Event lawn + BBQ · Cổng dự án · Vịnh Harbour</td></tr><tr><td>Trong nhà</td><td>Kid Club · Phòng Gym</td></tr><tr><td>Còn lại (21)</td><td>Có ảnh minh họa + vị trí trên mặt bằng</td></tr></table>
+</section>
+<section class="trang" id="t7">
+  <div class="so"><b>6 · NHÀ MẪU 360</b><span>Trang 7 / 7</span></div>
+  <h2>Đi tham quan bên trong căn mẫu</h2>
+  <p class="dan chi-pc">3 căn mẫu, đổi bằng 3 nút góc trên: Studio và 2 phòng ngủ là tour chụp thật, có mô hình 3D và mặt bằng phòng. 1PN+1 · CĐT là phối cảnh 360° của chủ đầu tư.</p>
+  <p class="dan chi-dt">3 căn mẫu, đổi bằng 3 nút dưới tiêu đề: Studio và 2 phòng ngủ là tour chụp thật, có mô hình 3D. 1PN+1 · CĐT là phối cảnh của chủ đầu tư.</p>
+  <div class="chi-pc">
+<div class="buoc"><div class="anh"><img src="anh/pc-nm-1.jpg" alt="Bấm “Nhà mẫu” ở menu" loading="lazy"><i class="pin" style="--x:69.7;--y:1.4">1</i><i class="pin" style="--x:87.2;--y:16.8">2</i><i class="pin" style="--x:48.4;--y:85.3">3</i><i class="pin" style="--x:96.3;--y:10.7">4</i></div><div><span class="nhan">BƯỚC 1</span><h3>Bấm “Nhà mẫu” ở menu</h3><p><b>(1)</b> Chọn căn: Studio · 2 phòng ngủ · 1PN+1 · CĐT. Kéo chuột để nhìn quanh. <b>(2)</b> Ô <b>Mô hình</b> mở mô hình 3D. <b>(3)</b> Bấm <b>vòng tròn trên sàn</b> để đi tới chỗ đó. <b>(4)</b> Toàn màn hình. Nút × góc phải đóng Nhà mẫu.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-nm-2.jpg" alt="Xem mô hình 3D" loading="lazy"><i class="pin" style="--x:55;--y:10">2</i><i class="pin" style="--x:2.2;--y:10.4">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Xem mô hình 3D</h3><p>Cả căn hiện dạng mô hình 3D mở trần, kéo chuột để xoay. 2 tab trên cùng: <b>Mặt bằng sản phẩm</b> · <b>Mô hình</b>. Bấm <b>‹</b> góc trái để quay lại xem 360°.</p></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-nm-3.jpg" alt="Xem mặt bằng phòng" loading="lazy"><i class="pin" style="--x:52.2;--y:58.6">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Xem mặt bằng phòng</h3><p>Tab <b>Mặt bằng sản phẩm</b>: tên phòng và diện tích từng phòng. Hình nón xanh = chỗ đang đứng và hướng đang nhìn.</p><div class="ghi">Diện tích trên mặt bằng này chỉ để tham khảo, không thay cho số liệu pháp lý của căn.</div></div></div>
+<div class="buoc"><div class="anh"><img src="anh/pc-nm-4.jpg" alt="Căn 1PN+1 · CĐT" loading="lazy"><i class="pin" style="--x:28.9;--y:84.8">4</i></div><div><span class="nhan">BƯỚC 4</span><h3>Căn 1PN+1 · CĐT</h3><p>Phối cảnh 360° của chủ đầu tư. Đổi phòng ở thanh dưới: <b>Phòng khách · Bếp – ăn · Phòng ngủ · Phòng ngủ phụ (+1) · WC</b>.</p></div></div>
+  </div>
+  <div class="chi-dt">
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-nm-1.jpg" alt="Chạm “Nhà mẫu” ở menu" loading="lazy"><i class="pin" style="--x:2.6;--y:6.9">1</i><i class="pin" style="--x:70.8;--y:22">1</i><i class="pin" style="--x:46.7;--y:74">1</i></div><div><span class="nhan">BƯỚC 1</span><h3>Chạm “Nhà mẫu” ở menu</h3><p>Chọn căn ở 3 nút trên. Vuốt để nhìn quanh, chạm <b>vòng tròn trên sàn</b> để đi tới chỗ đó. Chạm ô <b>Mô hình</b> để xem mô hình 3D.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-nm-2.jpg" alt="Mô hình 3D và mặt bằng phòng" loading="lazy"><i class="pin" style="--x:24.1;--y:12.3">2</i></div><div><span class="nhan">BƯỚC 2</span><h3>Mô hình 3D và mặt bằng phòng</h3><p>Vuốt để xoay mô hình. Tab <b>Mặt bằng sản phẩm</b> có tên + diện tích từng phòng. Chạm <b>‹</b> để quay lại xem 360°.</p></div></div>
+<div class="buoc dt"><div class="anh dt-khung"><img src="anh/dt-nm-3.jpg" alt="Căn 1PN+1 · CĐT" loading="lazy"><i class="pin" style="--x:2.6;--y:83.5">3</i></div><div><span class="nhan">BƯỚC 3</span><h3>Căn 1PN+1 · CĐT</h3><p>Phối cảnh của chủ đầu tư. Vuốt thanh dưới để đổi phòng: Phòng khách · Bếp – ăn · Phòng ngủ · Phòng ngủ phụ (+1) · WC.</p></div></div>
+  </div>
+  <h3>3 căn mẫu</h3>
+  <table><tr><th>MỤC</th><th>Ý NGHĨA</th></tr><tr><td>Studio</td><td>Tour 360° chụp thật, có Mô hình 3D + Mặt bằng sản phẩm.</td></tr><tr><td>2 phòng ngủ</td><td>Tour 360° chụp thật, có Mô hình 3D + Mặt bằng sản phẩm.</td></tr><tr><td>1PN+1 · CĐT</td><td>Phối cảnh 360° của chủ đầu tư, 5 không gian.</td></tr></table>
+</section>
+
+<script>
+// Mở trên điện thoại thì mặc định hướng dẫn điện thoại; người xem đổi được bằng 2 nút.
+function chon(t){document.body.className=t;document.querySelectorAll('#tb button').forEach(function(b){b.classList.toggle('on',b.dataset.tb===t)})}
+document.getElementById('tb').addEventListener('click',function(e){var b=e.target.closest('button');if(b)chon(b.dataset.tb)});
+chon(matchMedia('(max-width:760px)').matches?'dt':'pc');
+</script>
+</body>
+</html>
