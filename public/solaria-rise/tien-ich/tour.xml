@@ -1,0 +1,66 @@
+<krpano version="1.19" onstart="loadscene(mat_bang);">
+  <control mouse="drag" zoomtocursor="true" />
+  <events onnewscene="js(sceneChanged());" onloadcomplete="js(sceneLoaded());" onclick="js(mapClicked());" onviewchange="js(viewChanged());" />
+  <scene name="mat_bang" title="Mặt bằng tiện ích">
+    <view hlookat="0" vlookat="0" fovtype="HFOV" fov="1" fovmin="0.12" fovmax="1" limitview="fullrange" maxpixelzoom="2" />
+    <image type="CYLINDER" hfov="1" vfov="0.5625">
+      <cylinder url="mat-bang.webp" />
+    </image>
+    <hotspot name="poi_1" url="icons-lucide/markers/1.svg" ath="0.04569000000000001" atv="-0.015834374999999973" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(1));" />
+    <hotspot name="poi_2" url="icons-lucide/markers/2.svg" ath="0.024839999999999973" atv="-0.08700187499999998" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(2));" />
+    <hotspot name="poi_3" url="icons-lucide/markers/3.svg" ath="-0.049949999999999994" atv="-0.043025625" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(3));" />
+    <hotspot name="poi_4" url="icons-lucide/markers/4.svg" ath="0.18598000000000003" atv="-0.04303125000000001" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(4));" />
+    <hotspot name="poi_5" url="icons-lucide/markers/5.svg" ath="0.01094000000000006" atv="-0.15816375" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(5));" />
+    <hotspot name="poi_6" url="icons-lucide/markers/6.svg" ath="0.10999999999999999" atv="0.19856249999999998" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(6));" />
+    <hotspot name="poi_7" url="icons-lucide/markers/7.svg" ath="-0.07893" atv="-0.06327562500000002" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(7));" />
+    <hotspot name="poi_8" url="icons-lucide/markers/8.svg" ath="0.12627999999999995" atv="-0.06444000000000003" edge="center" distorted="false" zoom="false" scale="0.6" handcursor="true" onclick="js(openPoint(8));" />
+  </scene>
+  <scene name="hem_xanh" title="Sân vườn hẻm xanh" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/hem_xanh/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="be_boi" title="Bể bơi" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/be_boi/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="san_choi" title="Sân chơi trẻ em" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/san_choi/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="event_lawn" title="Event lawn + BBQ" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/event_lawn/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="cong" title="Cổng dự án" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/cong/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="vinh_harbor" title="Vịnh Harbour" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/vinh_harbor/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="kid_club" title="Kid Club" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/kid_club/pano_%s.jpg" />
+    </image>
+  </scene>
+  <scene name="gym" title="Phòng Gym" nhom="tienich">
+    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+    <image>
+      <cube url="../canh/panos/gym/pano_%s.jpg" />
+    </image>
+  </scene>
+</krpano>

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Solaria Rise · Thực tế và hướng view</title>
-<link rel="stylesheet" href="thuc-te-ghep.css"><script src="krpano.js"></script></head>
-<body>
-<header><a class="brand" href="khung-tang-abcd-mo-dan.html?v=mobile-2"><img src="anh/logo-era.png" alt="ERA"><span><b>SOLARIA RISE</b><small>WATERPOINT · ERA VIETNAM</small></span></a><nav aria-label="Chọn tháp"><button data-tower="A">Tháp A</button><button data-tower="B">Tháp B</button><button data-tower="C">Tháp C</button><button data-tower="D">Tháp D</button></nav><a class="back" href="khung-tang-abcd-mo-dan.html?v=mobile-2">Tổng quan 3D ↗</a></header>
+<link rel="stylesheet" href="thuc-te-ghep.css"><script src="krpano.js"></script><link rel="stylesheet" href="ho-so-can.css?v=20261217"><link rel="stylesheet" href="thuc-te-cham.css?v=20261217"></head>
+<body class="sr-real">
+<header><a class="brand" href="khung-tang-abcd-mo-dan.html?v=mobile-2"><span><b>SOLARIA RISE</b><small>WATERPOINT · ERA VIETNAM</small></span></a><nav aria-label="Chọn tháp"><button data-tower="A">Tháp A</button><button data-tower="B">Tháp B</button><button data-tower="C">Tháp C</button><button data-tower="D">Tháp D</button></nav><a class="back" href="khung-tang-abcd-mo-dan.html?v=mobile-2">Tổng quan 3D ↗</a></header>
 <main>
 <section class="map-pane" aria-label="Top-down và mặt bằng tầng">
  <div id="pano"></div><div id="plan-layer"><div id="plan"></div></div>
@@ -11,10 +11,12 @@
  <p class="map-hint" id="map-hint">Chạm một căn trên mặt bằng để xem hướng view</p>
 </section>
 <aside class="side-pane">
- <section class="facade-section"><div class="section-head"><div><span class="eyebrow">PHỐI CẢNH · CHỌN TẦNG</span><h2 id="face-title">Tháp B</h2></div><span class="small">Chạm một tầng ↓</span></div><div class="facade"><iframe id="facade-frame" title="Phối cảnh có khung tầng để chọn" src="about:blank"></iframe><div id="floors" aria-label="Chọn tầng"></div></div><p class="footnote">Bấm tầng trên phối cảnh hoặc chọn số tầng bên cạnh.</p></section>
+ <button id="close-real-details" type="button" aria-label="Đóng chi tiết">×</button>
+ <section class="facade-section"><div class="section-head"><div><span class="eyebrow">PHỐI CẢNH · CHỌN TẦNG</span><h2 id="face-title">Tháp B</h2></div><span class="small">Chạm một tầng ↓</span></div><div class="facade"><details class="sr-facade-detail"><summary>Chọn tầng trên phối cảnh</summary><iframe id="facade-frame" title="Phối cảnh có khung tầng để chọn" src="about:blank"></iframe></details><div id="floors" aria-label="Chọn tầng"></div></div><p class="footnote">Bấm tầng trên phối cảnh hoặc chọn số tầng bên cạnh.</p></section>
  <section class="unit-section"><div class="section-head"><div><span class="eyebrow">MẶT BẰNG TẦNG</span><h2 id="plan-title">Tầng 5</h2></div><button id="clear-unit" hidden>Bỏ chọn</button></div><div id="flat-plan"></div><p id="unit-hint" class="footnote">Chọn căn trên mặt bằng.</p></section>
 </aside>
+<section id="real-choice" hidden aria-label="Lựa chọn hiện tại"><div role="status"><small>Đang chọn</small><strong id="real-choice-label"></strong></div><button id="open-real-details" type="button">Xem mặt bằng</button><button id="cancel-real-unit" type="button" aria-label="Bỏ chọn căn" hidden>×</button></section>
 <section id="view-card" hidden aria-live="polite"><div class="view-info"><button id="close-view" class="close" aria-label="Đóng ảnh view">×</button><span class="eyebrow">HƯỚNG VIEW THỰC TẾ</span><h2 id="unit-title"></h2><p id="unit-details"></p><p id="view-note"></p><div id="photo-floors" aria-label="Độ cao chụp"></div><div class="photo-nav"><button id="prev-photo" aria-label="Ảnh hướng trước">←</button><span id="photo-heading"></span><button id="next-photo" aria-label="Ảnh hướng sau">→</button></div></div><button id="enlarge-photo" aria-label="Xem ảnh view lớn"><img id="view-photo" alt="Ảnh flycam theo hướng nhìn của căn"></button></section>
 </main>
 <dialog id="photo-dialog"><button id="close-photo" aria-label="Đóng ảnh">×</button><img alt="Ảnh flycam phóng lớn"><p></p></dialog>
-<p id="error" hidden></p><script src="thuc-te-ghep.js"></script></body></html>
+<p id="error" hidden></p><script src="ho-so-can.js?v=20261217"></script><script src="thuc-te-ghep.js?v=ho-so-20261217"></script></body></html>

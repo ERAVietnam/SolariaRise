@@ -1,0 +1,106 @@
+{
+  "source": "D:\\CLAUDE\\3D\\02-NGUON\\thiet-ke\\solaria-mb-tien-ich\\ra\\Solaria - MB Tien ich.png",
+  "reference": {
+    "file": "PRESENT_09APR_17-2.pdf",
+    "page": 23,
+    "url": "https://drive.google.com/file/d/15tRjcKKfOl3Qgy_dzhQZbQsZBASRY8Rs/view",
+    "cross_check": "WTP_Solaria training_02Dec.pdf, trang 43"
+  },
+  "coordinate_system": "percent from top left of complete source image",
+  "items": [
+    {
+      "id": 1,
+      "scene": "hem_xanh",
+      "name": "Sân vườn hẻm xanh",
+      "x": 54.569,
+      "y": 47.185,
+      "note": "Sân vườn hẻm xanh: số 13 cam trên sơ đồ CĐT, lối đi giữa tháp B và C.",
+      "provisional": false,
+      "source_label": "13 cam",
+      "source_page": 23,
+      "position_kind": "amenity"
+    },
+    {
+      "id": 2,
+      "scene": "be_boi",
+      "name": "Bể bơi",
+      "x": 52.484,
+      "y": 34.533,
+      "note": "Khu tổ hợp hồ bơi: số 1 cam trên sơ đồ CĐT, giữa tháp B và C.",
+      "provisional": false,
+      "source_label": "1 cam",
+      "source_page": 23,
+      "position_kind": "amenity"
+    },
+    {
+      "id": 3,
+      "scene": "san_choi",
+      "name": "Sân chơi trẻ em",
+      "x": 45.005,
+      "y": 42.351,
+      "note": "Khu trò chơi trẻ em: số 2 cam cạnh tháp C. Sơ đồ còn một điểm cùng loại bên hồ bơi; ghim chọn cụm cạnh tháp C.",
+      "provisional": false,
+      "source_label": "2 cam",
+      "source_page": 23,
+      "position_kind": "amenity"
+    },
+    {
+      "id": 4,
+      "scene": "event_lawn",
+      "name": "Event lawn + BBQ",
+      "x": 68.598,
+      "y": 42.35,
+      "note": "Ghim tại Event Lawn số 5 cam cạnh tháp B; khu BBQ số 4 cam ở liền kề. Tour CĐT gộp hai tiện ích trong một cảnh 360.",
+      "provisional": false,
+      "source_label": "5 cam; 4 cam lân cận",
+      "source_page": 23,
+      "position_kind": "amenity"
+    },
+    {
+      "id": 5,
+      "scene": "cong",
+      "name": "Cổng dự án",
+      "x": 51.094,
+      "y": 21.882,
+      "note": "Lối vào trung tâm: số 8 cam trên sơ đồ CĐT, tại chòi kiểm soát giữa tháp B và C.",
+      "provisional": false,
+      "source_label": "8 cam trung tâm",
+      "source_page": 23,
+      "position_kind": "amenity"
+    },
+    {
+      "id": 6,
+      "scene": "vinh_harbor",
+      "name": "Vịnh Harbour",
+      "x": 61.0,
+      "y": 85.3,
+      "note": "Ghim chỉ khu vực mặt nước Harbour. Cảnh 360 là góc nhìn từ ban công, không phải camera đặt tại ghim.",
+      "provisional": false,
+      "position_kind": "area"
+    },
+    {
+      "id": 7,
+      "scene": "kid_club",
+      "name": "Kid Club",
+      "x": 42.107,
+      "y": 38.751,
+      "note": "Câu lạc bộ trẻ em: số 10 xanh trong tháp C trên sơ đồ CĐT. Ghim chỉ vị trí phòng theo mặt bằng, không phải vị trí máy quay.",
+      "provisional": false,
+      "source_label": "10 xanh, tháp C",
+      "source_page": 23,
+      "position_kind": "amenity"
+    },
+    {
+      "id": 8,
+      "scene": "gym",
+      "name": "Phòng Gym",
+      "x": 62.628,
+      "y": 38.544,
+      "note": "Phòng Gym: số 8 xanh trong tháp B trên sơ đồ CĐT. Ghim chỉ vị trí phòng theo mặt bằng, không phải vị trí máy quay.",
+      "provisional": false,
+      "source_label": "8 xanh, tháp B",
+      "source_page": 23,
+      "position_kind": "amenity"
+    }
+  ]
+}

@@ -4,8 +4,26 @@ let K,DL,REAL,unit=null,currentPhoto=null,photoFloor=5,photoIndex=0,photos=[],fr
 let renderedFloor='',renderedPlan=null;
 const STATE={tower:'B',floor:5};
 const mod=x=>(x%360+360)%360,angle=(a,b)=>Math.abs(((a-b+540)%360)-180);
-const tower=()=>DL.toa.find(x=>x.id===STATE.tower),floor=()=>tower().tang.find(x=>x.k===STATE.floor),plan=()=>DL.mat_bang[floor().mb];
-const roofPlan=()=>REAL?.plans[floor().mb]?.roof||plan();
+const hasPlan=()=>['B','C'].includes(STATE.tower);
+const compactReal=()=>matchMedia('(max-width:700px), (pointer:coarse) and (max-height:500px)').matches;
+const tower=()=>DL.toa.find(x=>x.id===STATE.tower),floor=()=>tower().tang.find(x=>x.k===STATE.floor),plan=()=>hasPlan()?DL.mat_bang[floor().mb]:null;
+const roofPlan=()=>hasPlan()?(REAL?.plans[floor().mb]?.roof||plan()):null;
+function updateChoice(){
+ const visible=compactReal()&&hasPlan()&&!document.body.classList.contains('real-details');
+ $('#real-choice').hidden=!visible;
+ $('#real-choice-label').textContent='Tháp '+STATE.tower+' · Tầng '+floor().ten+(unit?' · Căn '+unit.so:'');
+ $('#open-real-details').textContent=unit?'Xem căn hộ':'Xem mặt bằng';
+ $('#cancel-real-unit').hidden=!unit;
+}
+function closeRealDetails(){document.body.classList.remove('real-details');updateChoice();}
+function openRealDetails(){
+ if(!hasPlan())return;
+ document.body.classList.add('real-details');updateChoice();
+ if(unit)chooseUnit(unit.so);
+ requestAnimationFrame(()=>{centerFloor();if(!unit)$('.unit-section').scrollTop=0;$('#close-real-details').focus({preventScroll:true});});
+}
+function centerFloor(){const b=$('#floors .on'),list=$('#floors');if(b){const r=b.getBoundingClientRect(),l=list.getBoundingClientRect();list.scrollLeft+=r.left-l.left-(list.clientWidth-r.width)/2;}}
+function profileContext(){return {tower:STATE.tower,floor:floor(),unit,units:plan()?.can||[],select:chooseUnit};}
 function fail(e){$('#error').hidden=false;$('#error').textContent='Không tải được bản thử. Anh tải lại trang giúp em. '+e.message;console.error(e);}
 function project(M,p){const z=M[2][0]*p[0]+M[2][1]*p[1]+M[2][2];return [(M[0][0]*p[0]+M[0][1]*p[1]+M[0][2])/z,(M[1][0]*p[0]+M[1][1]*p[1]+M[1][2])/z];}
 // tour-thuc-te-ghep.xml rotates the source nadir to the forward axis (-90 X).
@@ -21,6 +39,7 @@ function home(){
 function chooseTower(id){
  if(!DL.toa.some(t=>t.id===id))return;
  STATE.tower=id;unit=null;renderedFloor='';const t=tower();if(STATE.floor>t.so_tang)STATE.floor=t.so_tang;
+ document.body.classList.toggle('plan-unavailable',!hasPlan());document.body.classList.remove('real-details');
  document.querySelectorAll('[data-tower]').forEach(b=>{b.classList.toggle('on',b.dataset.tower===id);b.setAttribute('aria-pressed',String(b.dataset.tower===id));});
  const cfg=REAL.towers[id];$('#face-title').textContent='Tháp '+id;
  $('#source').textContent='Ảnh nguồn: panorama '+cfg.source+(id!==cfg.source?' · vùng Tháp '+id:'');
@@ -43,28 +62,32 @@ function chooseFloor(k){
  if(renderedFloor===selection){syncFacade();return;}
  renderedFloor=selection;const previous=unit?.so;STATE.floor=k;clearUnit();
  const f=floor(),m=plan();$('#map-title').textContent='Tháp '+STATE.tower+' · Tầng '+f.ten;$('#plan-title').textContent='Tầng '+f.ten;
+ if(!hasPlan())$('#map-title').textContent='Tháp '+STATE.tower+' · Thực tế';
  document.querySelectorAll('[data-floor]').forEach(b=>{b.classList.toggle('on',+b.dataset.floor===k);b.setAttribute('aria-pressed',String(+b.dataset.floor===k));});
- requestAnimationFrame(()=>{const b=$('#floors .on'),list=$('#floors');if(!b)return;if(matchMedia('(max-width:700px)').matches)list.scrollLeft=b.offsetLeft-list.offsetLeft-(list.clientWidth-b.clientWidth)/2;else list.scrollTop=b.offsetTop-list.offsetTop-(list.clientHeight-b.clientHeight)/2;});
+ requestAnimationFrame(centerFloor);
  $('#map-hint').textContent=m&&m.can.length?'Chạm một căn trên mặt bằng để xem hướng view':m?'Mặt bằng tham khảo · chưa có dữ liệu từng căn':'Chưa có mặt bằng tầng này';
  $('#unit-hint').textContent=m&&m.can.length?'Chọn căn để hiện hướng view và ảnh flycam.':m?'Mặt bằng tham khảo · chưa có dữ liệu từng căn.':'Mặt bằng tầng này chưa được cập nhật.';
+ if(!hasPlan())$('#map-hint').textContent='Mặt bằng Tháp '+STATE.tower+' tạm ẩn';
  for(const sel of ['#plan','#flat-plan']){
   const el=$(sel),shown=sel==='#plan'?roofPlan():m;
   if(renderedPlan!==m||!el.firstElementChild)el.innerHTML=shown?'<img src="'+shown.anh+'" alt="">'+unitSVG(shown):'<p class="empty">Chưa có mặt bằng tầng này.</p>';
   if(m)el.querySelector('img').alt='Mặt bằng Tháp '+STATE.tower+' tầng '+f.ten;
  }
  renderedPlan=m;
+ SolariaProfile.mountFloor($('.unit-section'),profileContext());
  if(m){const roof=roofPlan();$('#plan').style.width=roof.rong+'px';$('#plan').style.height=roof.cao+'px';$('#plan').style.display='';}else $('#plan').style.display='none';
  frameKey='';
- syncFacade();if(previous&&m?.can.some(c=>c.so===previous))chooseUnit(previous);
+ syncFacade();if(!compactReal()&&previous&&m?.can.some(c=>c.so===previous))chooseUnit(previous);updateChoice();
 }
 function syncFacade(){
- const f=$('#facade-frame');if(!matchMedia('(min-width:701px)').matches){if(f.getAttribute('src')!=='about:blank')f.src='about:blank';return;}
+ const f=$('#facade-frame');if(!hasPlan()||compactReal()||!$('.sr-facade-detail').open){if(f.getAttribute('src')!=='about:blank')f.src='about:blank';return;}
  if(f.getAttribute('src')==='about:blank'){f.src='mat-dung-chon-tang.html?face='+STATE.tower;return;}
  f.contentWindow?.postMessage({type:'sr-focus',tower:STATE.tower,floor:STATE.floor},location.origin);
 }
-addEventListener('resize',()=>{if(DL)syncFacade();});
+addEventListener('resize',()=>{if(DL){syncFacade();updateChoice();requestAnimationFrame(centerFloor);}});
+$('.sr-facade-detail').addEventListener('toggle',()=>{if(DL)syncFacade();});
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#facade-frame').contentWindow)return;if(e.data?.type==='sr-face-ready')syncFacade();else if(e.data?.type==='sr-floor'&&/^[ABCD]$/.test(e.data.tower)&&Number.isInteger(e.data.floor)){if(STATE.tower!==e.data.tower)chooseTower(e.data.tower);chooseFloor(e.data.floor);}});
-function clearUnit(){unit=null;$('#view-card').hidden=true;$('#clear-unit').hidden=true;document.querySelectorAll('.unit.selected').forEach(p=>p.classList.remove('selected'));document.querySelectorAll('.direction').forEach(g=>g.innerHTML='');}
+function clearUnit(){unit=null;SolariaProfile.clear();$('#view-card').hidden=true;$('#clear-unit').hidden=true;document.querySelectorAll('.unit.selected').forEach(p=>p.classList.remove('selected'));document.querySelectorAll('.direction').forEach(g=>g.innerHTML='');if(DL)updateChoice();}
 function direction(){return unit&&REAL.plans[floor().mb].directions[unit.so];}
 function drawDirection(){
  const d=direction();if(!d)return;const [x,y]=d.start,[dx,dy]=d.vector,len=90,wide=38,ex=x+dx*len,ey=y+dy*len;
@@ -74,14 +97,16 @@ function drawDirection(){
  if(warped){const [a,b,c]=warped.triangle,[s,e]=warped.line;$('#plan .direction').innerHTML='<path d="M '+a.join(' ')+' L '+b.join(' ')+' L '+c.join(' ')+' Z"/><line x1="'+s[0]+'" y1="'+s[1]+'" x2="'+e[0]+'" y2="'+e[1]+'"/><circle cx="'+s[0]+'" cy="'+s[1]+'" r="6"/>';}
 }
 function chooseUnit(no){
- unit=plan().can.find(c=>c.so===no);if(!unit)return;
+ unit=plan()?.can.find(c=>c.so===no)||null;if(!unit)return;
  document.querySelectorAll('.unit').forEach(p=>p.classList.toggle('selected',p.dataset.unit===no));drawDirection();
+ if(compactReal()&&!document.body.classList.contains('real-details')){SolariaProfile.clear();updateChoice();return;}
  $('#clear-unit').hidden=false;$('#view-card').hidden=false;
  const name=STATE.tower+'.'+floor().ten.padStart(2,'0')+'.'+no;$('#unit-title').textContent='Căn '+name;$('#unit-details').textContent=unit.dt_tt+' m² thông thủy · '+unit.dt_tim+' m² tim tường';
  const levels=Object.keys(REAL.photos[STATE.tower]||{}).map(Number);photoFloor=levels.sort((a,b)=>Math.abs(a-STATE.floor)-Math.abs(b-STATE.floor)||a-b)[0];
  $('#photo-floors').innerHTML=[5,10,15].filter(k=>REAL.photos[STATE.tower]?.[k]).map(k=>'<button data-photo-floor="'+k+'">Tầng '+k+'</button>').join('');
  choosePhotoFloor(photoFloor);
- if(matchMedia('(max-width:700px)').matches)$('#view-card').scrollIntoView({behavior:'smooth',block:'start'});
+ SolariaProfile.show(profileContext());
+ if(compactReal())requestAnimationFrame(()=>{const profile=$('.sr-profile'),section=$('.unit-section');if(profile)section.scrollTop+=profile.getBoundingClientRect().top-section.getBoundingClientRect().top;});
 }
 function compass(h){return ['Bắc','Đông Bắc','Đông','Đông Nam','Nam','Tây Nam','Tây','Tây Bắc'][Math.round(mod(h)/45)%8];}
 function choosePhotoFloor(k){
@@ -105,8 +130,15 @@ function homography(src,dst){const a=[],b=[];for(let i=0;i<4;i++){let [x,y]=src[
 function frame(){
  requestAnimationFrame(frame);if(!K||!REAL||!DL)return;const m=roofPlan(),el=$('#plan');if(!m||K.get('xml.scene')!=='real_'+STATE.tower){el.style.display='none';return;}
  const key=[STATE.tower,STATE.floor,K.get('view.hlookat'),K.get('view.vlookat'),K.get('view.camroll'),K.get('view.fov'),K.get('stagewidth'),K.get('stageheight'),$('#plan-layer').clientWidth,$('#plan-layer').clientHeight].join('|');if(key===frameKey)return;frameKey=key;
- const M=m.matrix||REAL.plans[floor().mb].matrix,src=[[0,0],[m.rong,0],[m.rong,m.cao],[0,m.cao]],sx=$('#plan-layer').clientWidth/K.get('stagewidth'),sy=$('#plan-layer').clientHeight/K.get('stageheight');
- const dst=src.map(p=>{const [h,v]=sphere(project(M,p)),q=K.spheretoscreen(h,v);return [q.x*sx,q.y*sy];});if(dst.flat().some(n=>!isFinite(n))){el.style.display='none';return;}
+ const M=m.matrix||REAL.plans[floor().mb].matrix,src=[[0,0],[m.rong,0],[m.rong,m.cao],[0,m.cao]];
+ // krpano 1.19 spheretoscreen can retain the previous camera matrix in WebKit.
+ // Use the current HFOV and camera angles, as the Nagomi editor does.
+ const width=$('#plan-layer').clientWidth,height=$('#plan-layer').clientHeight,rad=Math.PI/180;
+ const ah=K.get('view.hlookat')*rad,av=K.get('view.vlookat')*rad,f=width/2/Math.tan(K.get('view.fov')*rad/2);
+ const sh=Math.sin(ah),ch=Math.cos(ah),sv=Math.sin(av),cv=Math.cos(av);
+ const dst=src.map(p=>{const q=project(M,p),a=(q[0]+.5)/600-1,b=(q[1]+.5)/600-1,z=a*sh*cv+b*sv+ch*cv;
+  return z>.001?[width/2+f*(a*ch-sh)/z,height/2-f*(a*sh*sv-b*cv+ch*sv)/z]:[NaN,NaN];});
+ if(dst.flat().some(n=>!isFinite(n))){el.style.display='none';return;}
  const h=homography(src,dst);if(!h)return;el.style.display='';el.style.transform='matrix3d('+[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1].join(',')+')';
 }
 // Let krpano receive every finger, including those above a unit polygon.
@@ -132,7 +164,8 @@ addEventListener('pointerup',e=>{
  if(hit)chooseUnit(hit.so);
 },true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tower],[data-floor],[data-unit],[data-photo-floor]');if(!b||!DL)return;if(b.dataset.tower)chooseTower(b.dataset.tower);else if(b.dataset.floor)chooseFloor(+b.dataset.floor);else if(b.dataset.unit)chooseUnit(b.dataset.unit);else if(b.dataset.photoFloor)choosePhotoFloor(+b.dataset.photoFloor);});
-document.addEventListener('keydown',e=>{if(e.target.matches('.unit')&&['Enter',' '].includes(e.key)){e.preventDefault();chooseUnit(e.target.dataset.unit);}if(e.key==='Escape')clearUnit();});
+document.addEventListener('keydown',e=>{if(e.target.matches('.unit')&&['Enter',' '].includes(e.key)){e.preventDefault();chooseUnit(e.target.dataset.unit);}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){if(compactReal()&&document.body.classList.contains('real-details'))closeRealDetails();else clearUnit();}});
+$('#open-real-details').onclick=openRealDetails;$('#close-real-details').onclick=()=>{closeRealDetails();$('#open-real-details').focus({preventScroll:true});};$('#cancel-real-unit').onclick=clearUnit;
 $('#reset').onclick=home;$('#zoom-in').onclick=()=>K?.call('set(view.fov,'+Math.max(12,K.get('view.fov')*.8)+');');$('#zoom-out').onclick=()=>K?.call('set(view.fov,'+Math.min(110,K.get('view.fov')/ .8)+');');
 $('#opacity').oninput=e=>$('#plan').style.opacity=e.target.value/100;
 $('#clear-unit').onclick=clearUnit;$('#close-view').onclick=clearUnit;

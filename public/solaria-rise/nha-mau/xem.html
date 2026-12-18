@@ -16,18 +16,20 @@ button:focus-visible{outline:3px solid #E0B14A;outline-offset:-3px}
 <div id="pano"></div><div id="ds"></div>
 <script src="../krpano.js"></script>
 <script>
-var can = (new URLSearchParams(location.search).get('can') || '2pn').replace(/[^a-z0-9]/g, ''), K;
-embedpano({xml: can + '/tour.xml', target: 'pano', html5: 'only', onready: function (k) { K = k; cho(); }});
+var query=new URLSearchParams(location.search),can=['studio','1pn','2pn'].includes(query.get('can'))?query.get('can'):'2pn', K;
+embedpano({xml: can + '/tour.xml', target: 'pano', html5: 'only', mobilescale:1, onready: function (k) { K = k; cho(); }});
 function cho() {
   if (!K.get('scene.count')) return setTimeout(cho, 200);
   var n = K.get('scene.count'), h = '';
   for (var i = 0; i < n; i++) h += '<button data-i="' + i + '">' + K.get('scene[' + i + '].title') + '</button>';
   document.getElementById('ds').innerHTML = h; danh();
   K.set('events.onnewscene', 'js(danh())');
+  var point=Number(query.get('diem'));if(Number.isInteger(point)&&point>0&&point<n)K.call('loadscene(get(scene['+point+'].name),null,MERGE,BLEND(0.3))');
+  if(can!=='1pn')fetch(can+'/du-lieu.json').then(function(r){return r.json()}).then(function(d){document.querySelectorAll('#ds button').forEach(function(b,i){b.textContent=(i+1)+' · '+d.plan.diem_phong[i]})}).catch(function(){});
 }
 function danh() {
   var cur = K.get('xml.scene');
-  document.querySelectorAll('#ds button').forEach(function (b) { b.classList.toggle('on', K.get('scene[' + b.dataset.i + '].name') === cur); });
+  document.querySelectorAll('#ds button').forEach(function (b) { var active=K.get('scene[' + b.dataset.i + '].name') === cur;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));if(active){b.scrollIntoView({block:'nearest',inline:'center'});parent.postMessage({type:'sr-home-scene',index:Number(b.dataset.i)},location.origin)} });
 }
 document.getElementById('ds').onclick = function (e) {
   var b = e.target.closest('button'); if (b) K.call('loadscene(get(scene[' + b.dataset.i + '].name),null,MERGE,BLEND(0.6))');

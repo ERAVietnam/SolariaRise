@@ -21,7 +21,7 @@
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <image><cube url="panos/cong/pano_%s.jpg" /></image>
   </scene>
-  <scene name="vinh_harbor" title="Vịnh Harbor" nhom="tienich">
+  <scene name="vinh_harbor" title="Vịnh Harbour" nhom="tienich">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <image><cube url="panos/vinh_harbor/pano_%s.jpg" /></image>
   </scene>
@@ -33,88 +33,88 @@
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <image><cube url="panos/gym/pano_%s.jpg" /></image>
   </scene>
-  <scene name="view_b_t12_16_cp" title="Tầng 12–16 · Hướng Central Park" nhom="view_b">
+  <scene name="view_b_t12_16_cp" title="Tầng 12–16 · Hướng đường + Rivera" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t12_16_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t12_16_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t12_16_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t12_16_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t12_16_sau" title="Tầng 12–16 · Hướng Hồ Bơi" nhom="view_b">
+  <scene name="view_b_t12_16_sau" title="Tầng 12–16 · Hướng The Aqua" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t12_16_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t12_16_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t12_16_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t12_16_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t12_16_vinh" title="Tầng 12–16 · Hướng Vịnh" nhom="view_b">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_b_t12_16_vinh" title="Tầng 12–16 · Hướng Harbour" nhom="view_b">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t12_16_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t12_16_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t12_16_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t12_16_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t1_5_cp" title="Tầng 1–5 · Hướng Central Park" nhom="view_b">
+  <scene name="view_b_t1_5_cp" title="Tầng 1–5 · Hướng đường + Rivera" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t1_5_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t1_5_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t1_5_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t1_5_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t1_5_sau" title="Tầng 1–5 · Hướng Hồ Bơi" nhom="view_b">
+  <scene name="view_b_t1_5_sau" title="Tầng 1–5 · Hướng The Aqua" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t1_5_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t1_5_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t1_5_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t1_5_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t1_5_vinh" title="Tầng 1–5 · Hướng Vịnh" nhom="view_b">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_b_t1_5_vinh" title="Tầng 1–5 · Hướng Harbour" nhom="view_b">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t1_5_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t1_5_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t1_5_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t1_5_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t5_7_cp" title="Tầng 5–7 · Hướng Central Park" nhom="view_b">
+  <scene name="view_b_t5_7_cp" title="Tầng 5–7 · Hướng đường + Rivera" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t5_7_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t5_7_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t5_7_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t5_7_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t5_7_sau" title="Tầng 5–7 · Hướng Hồ Bơi" nhom="view_b">
+  <scene name="view_b_t5_7_sau" title="Tầng 5–7 · Hướng The Aqua" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t5_7_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t5_7_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t5_7_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t5_7_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t5_7_vinh" title="Tầng 5–7 · Hướng Vịnh" nhom="view_b">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_b_t5_7_vinh" title="Tầng 5–7 · Hướng Harbour" nhom="view_b">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t5_7_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t5_7_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t5_7_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t5_7_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t8_11_cp" title="Tầng 8–11 · Hướng Central Park" nhom="view_b">
+  <scene name="view_b_t8_11_cp" title="Tầng 8–11 · Hướng đường + Rivera" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t8_11_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t8_11_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t8_11_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t8_11_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t8_11_sau" title="Tầng 8–11 · Hướng Hồ Bơi" nhom="view_b">
+  <scene name="view_b_t8_11_sau" title="Tầng 8–11 · Hướng The Aqua" nhom="view_b">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t8_11_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t8_11_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t8_11_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t8_11_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_b_t8_11_vinh" title="Tầng 8–11 · Hướng Vịnh" nhom="view_b">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_b_t8_11_vinh" title="Tầng 8–11 · Hướng Harbour" nhom="view_b">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_b_t8_11_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_b_t8_11_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_b_t8_11_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_b_t8_11_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t1_5_cp" title="Tầng 1–5 · Hướng Central Park" nhom="view_c">
+  <scene name="view_c_t1_5_cp" title="Tầng 1–5 · Hướng đường + Rivera" nhom="view_c">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t1_5_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t1_5_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t1_5_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t1_5_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t1_5_sau" title="Tầng 1–5 · Hướng Hồ Bơi" nhom="view_c">
+  <scene name="view_c_t1_5_sau" title="Tầng 1–5 · Hướng The Aqua" nhom="view_c">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t1_5_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t1_5_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t1_5_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t1_5_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t1_5_vinh" title="Tầng 1–5 · Hướng Vịnh" nhom="view_c">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_c_t1_5_vinh" title="Tầng 1–5 · Hướng Harbour" nhom="view_c">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t1_5_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t1_5_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t1_5_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t1_5_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t5_7_cp" title="Tầng 5–7 · Hướng Central Park" nhom="view_c">
+  <scene name="view_c_t5_7_cp" title="Tầng 5–7 · Hướng đường + Rivera" nhom="view_c">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t5_7_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t5_7_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t5_7_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t5_7_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t5_7_sau" title="Tầng 5–7 · Hướng Hồ Bơi" nhom="view_c">
+  <scene name="view_c_t5_7_sau" title="Tầng 5–7 · Hướng The Aqua" nhom="view_c">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t5_7_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t5_7_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t5_7_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t5_7_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t5_7_vinh" title="Tầng 5–7 · Hướng Vịnh" nhom="view_c">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_c_t5_7_vinh" title="Tầng 5–7 · Hướng Harbour" nhom="view_c">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t5_7_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t5_7_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t5_7_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t5_7_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t8_11_cp" title="Tầng 8–11 · Hướng Central Park" nhom="view_c">
+  <scene name="view_c_t8_11_cp" title="Tầng 8–11 · Hướng đường + Rivera" nhom="view_c">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t8_11_cp/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t8_11_cp/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t8_11_cp/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t8_11_cp/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t8_11_sau" title="Tầng 8–11 · Hướng Hồ Bơi" nhom="view_c">
+  <scene name="view_c_t8_11_sau" title="Tầng 8–11 · Hướng The Aqua" nhom="view_c">
     <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t8_11_sau/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t8_11_sau/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t8_11_sau/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t8_11_sau/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
-  <scene name="view_c_t8_11_vinh" title="Tầng 8–11 · Hướng Vịnh" nhom="view_c">
-    <view hlookat="0" vlookat="0" fov="100" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
+  <scene name="view_c_t8_11_vinh" title="Tầng 8–11 · Hướng Harbour" nhom="view_c">
+    <view hlookat="55" vlookat="0" fov="85" fovmin="40" fovmax="120" maxpixelzoom="1.5" />
     <preview url="panos/view_c_t8_11_vinh/preview.jpg" /><image type="CUBE" multires="true" tilesize="512"><level tiledimagewidth="2048" tiledimageheight="2048"><cube url="panos/view_c_t8_11_vinh/l3/%s/%v/l3_%s_%v_%h.jpg" /></level><level tiledimagewidth="1024" tiledimageheight="1024"><cube url="panos/view_c_t8_11_vinh/l2/%s/%v/l2_%s_%v_%h.jpg" /></level><level tiledimagewidth="512" tiledimageheight="512"><cube url="panos/view_c_t8_11_vinh/l1/%s/%v/l1_%s_%v_%h.jpg" /></level></image>
   </scene>
 </krpano>

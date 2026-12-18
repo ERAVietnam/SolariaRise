@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tiện ích Solaria Rise</title>
+<link rel="icon" href="data:,"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="amenities.css?v=nen-giay"></head>
+<body><header><div><strong>SOLARIA RISE</strong><button id="listToggle" class="brandToggle" aria-controls="side" aria-expanded="true" aria-label="Danh sách tiện ích"><span>Tiện ích</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><button id="back" class="plainIcon" aria-label="Về mặt bằng" title="Về mặt bằng" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h14"/></svg></button><button id="edit" hidden>Chỉnh vị trí</button></header>
+<main><section id="stage" aria-label="Mặt bằng tiện ích tương tác"><div id="pano"></div><p id="notice" role="status">Đang tải mặt bằng…</p>
+<article id="infoCard" hidden aria-labelledby="infoName"><button id="closeInfo" class="close" aria-label="Đóng thông tin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="info-head"><img id="infoIcon" src="icons-lucide/markers/2.svg" alt=""><h2 id="infoName"></h2></div><img id="infoImage" src="hinh-anh/n03.webp" alt="" hidden><p id="infoNote"></p><button id="infoAction"></button></article>
+<span id="source">Phối cảnh minh họa của chủ đầu tư</span><button id="fullscreen" class="plainIcon" aria-label="Toàn màn hình" title="Toàn màn hình" aria-pressed="false"><svg id="expandIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+  <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+  <path d="M16 21h3a2 2 0 0 0 2-2v-3" /></svg><svg id="collapseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 3v3a2 2 0 0 1-2 2H3" />
+  <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+  <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+  <path d="M16 21v-3a2 2 0 0 1 2-2h3" /></svg></button></section>
+<div id="drawerShade" hidden></div><aside id="side" aria-label="Danh sách tiện ích"><div id="sideTop"><div><h1>Tiện ích Solaria Rise</h1><p>Chọn tiện ích để xem trên mặt bằng</p></div><button id="closeList" class="close" aria-label="Đóng danh sách"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><label for="search">Tìm tiện ích</label><input id="search" type="search" placeholder="Hồ bơi, Yoga, Gym…" autocomplete="off"></div><nav id="list" aria-label="Các tiện ích"></nav><p id="empty" hidden>Không tìm thấy tiện ích phù hợp.</p><p class="list-note">Biểu tượng 360° mở cảnh tương tác. Các tiện ích còn lại có ảnh minh họa.</p><div id="editTools" hidden><p>Chọn một trong 8 điểm 360, rồi chạm mặt bằng để chỉnh ghim.</p><button id="export">Tải tọa độ JSON</button><p id="saved"></p></div></aside></main>
+<script src="../krpano.js"></script><script src="amenities.js?v=nen-giay"></script></body></html>

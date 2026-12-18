@@ -1,0 +1,421 @@
+{
+  "source": "PRESENT_09APR_17-2.pdf",
+  "page": 23,
+  "source_url": "https://drive.google.com/file/d/15tRjcKKfOl3Qgy_dzhQZbQsZBASRY8Rs/view",
+  "note": "Ảnh phối cảnh minh họa trích brochure CĐT. Nguồn chỉ có hình nhỏ. Ghim đại diện theo nhãn trên sơ đồ; tiện ích lặp lại được nêu ở phần vị trí.",
+  "excluded_360": {
+    "ngoai-troi": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      13
+    ],
+    "trong-nha": [
+      8,
+      10
+    ]
+  },
+  "items": [
+    {
+      "id": "N03",
+      "name": "Khu thể dục",
+      "category": "ngoai-troi",
+      "source_number": 3,
+      "source_label": "3 cam",
+      "image": "hinh-anh/n03.webp",
+      "width": 197,
+      "height": 84,
+      "x": 59.613,
+      "y": 42.35,
+      "location": "Cạnh tháp B",
+      "source_crop": [
+        643.0,
+        143,
+        801.0,
+        210
+      ]
+    },
+    {
+      "id": "N06",
+      "name": "Khu đọc sách",
+      "category": "ngoai-troi",
+      "source_number": 6,
+      "source_label": "6 cam",
+      "image": "hinh-anh/n06.webp",
+      "width": 197,
+      "height": 84,
+      "x": 89.932,
+      "y": 39.16,
+      "location": "Cạnh tháp A",
+      "source_crop": [
+        1205.5,
+        143,
+        1363.5,
+        210
+      ]
+    },
+    {
+      "id": "N07",
+      "name": "Khu vườn Yoga",
+      "category": "ngoai-troi",
+      "source_number": 7,
+      "source_label": "7 cam",
+      "image": "hinh-anh/n07.webp",
+      "width": 198,
+      "height": 84,
+      "x": 86.396,
+      "y": 39.16,
+      "location": "Cạnh tháp A; còn có khu cùng loại cạnh tháp D",
+      "source_crop": [
+        1393.0,
+        143,
+        1551.0,
+        210
+      ]
+    },
+    {
+      "id": "N09",
+      "name": "Khu Drop Off",
+      "category": "ngoai-troi",
+      "source_number": 9,
+      "source_label": "9 cam",
+      "image": "hinh-anh/n09.webp",
+      "width": 197,
+      "height": 84,
+      "x": 78.222,
+      "y": 27.331,
+      "location": "Sảnh tháp A; các tháp B, C, D cũng có điểm đón trả",
+      "source_crop": [
+        268.0,
+        259,
+        426.0,
+        326
+      ]
+    },
+    {
+      "id": "N10",
+      "name": "Bãi đậu xe",
+      "category": "ngoai-troi",
+      "source_number": 10,
+      "source_label": "10 cam",
+      "image": "hinh-anh/n10.webp",
+      "width": 198,
+      "height": 84,
+      "x": 69.293,
+      "y": 58.604,
+      "location": "Một vị trí đại diện ở dải đậu xe phía ngoài",
+      "source_crop": [
+        455.5,
+        259,
+        613.5,
+        326
+      ]
+    },
+    {
+      "id": "N11",
+      "name": "Hẻm xanh cảnh quan",
+      "category": "ngoai-troi",
+      "source_number": 11,
+      "source_label": "11 cam",
+      "image": "hinh-anh/n11.webp",
+      "width": 197,
+      "height": 84,
+      "x": 83.033,
+      "y": 47.184,
+      "location": "Cụm phía tháp A; sơ đồ có nhiều vị trí cùng loại",
+      "source_crop": [
+        643.0,
+        259,
+        801.0,
+        326
+      ]
+    },
+    {
+      "id": "N12",
+      "name": "Cầu cảnh quan",
+      "category": "ngoai-troi",
+      "source_number": 12,
+      "source_label": "12 cam",
+      "image": "hinh-anh/n12.webp",
+      "width": 198,
+      "height": 84,
+      "x": 10.69,
+      "y": 41.324,
+      "location": "Phía tháp D",
+      "source_crop": [
+        830.5,
+        259,
+        988.5,
+        326
+      ]
+    },
+    {
+      "id": "N14",
+      "name": "Khu bãi cỏ sự kiện",
+      "category": "ngoai-troi",
+      "source_number": 14,
+      "source_label": "14 cam",
+      "image": "hinh-anh/n14.webp",
+      "width": 197,
+      "height": 84,
+      "x": 74.859,
+      "y": 39.058,
+      "location": "Cạnh tháp B; sơ đồ có nhiều vị trí cùng loại",
+      "source_crop": [
+        1205.5,
+        259,
+        1363.5,
+        326
+      ]
+    },
+    {
+      "id": "N15",
+      "name": "Khu làm việc ngoài trời",
+      "category": "ngoai-troi",
+      "source_number": 15,
+      "source_label": "15 cam",
+      "image": "hinh-anh/n15.webp",
+      "width": 198,
+      "height": 84,
+      "x": 38.629,
+      "y": 42.454,
+      "location": "Cạnh tháp C",
+      "source_crop": [
+        1393.0,
+        259,
+        1551.0,
+        326
+      ]
+    },
+    {
+      "id": "N16",
+      "name": "Điểm hóa vàng",
+      "category": "ngoai-troi",
+      "source_number": 16,
+      "source_label": "16 cam",
+      "image": "hinh-anh/n16.webp",
+      "width": 197,
+      "height": 84,
+      "x": 91.787,
+      "y": 22.187,
+      "location": "Góc ngoài phía tháp A",
+      "source_crop": [
+        1580.5,
+        259,
+        1738.5,
+        326
+      ]
+    },
+    {
+      "id": "T01",
+      "name": "Sảnh đón khách",
+      "category": "trong-nha",
+      "source_number": 1,
+      "source_label": "1 xanh",
+      "image": "hinh-anh/t01.webp",
+      "width": 197,
+      "height": 83,
+      "x": 80.888,
+      "y": 33.606,
+      "location": "Tháp A; các tháp còn lại cũng có sảnh",
+      "source_crop": [
+        268.0,
+        1064,
+        426.0,
+        1131
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Không gian làm việc",
+      "category": "trong-nha",
+      "source_number": 2,
+      "source_label": "2 xanh",
+      "image": "hinh-anh/t02.webp",
+      "width": 198,
+      "height": 83,
+      "x": 78.917,
+      "y": 33.606,
+      "location": "Tháp A; sơ đồ còn các vị trí ở B, C, D",
+      "source_crop": [
+        455.5,
+        1064,
+        613.5,
+        1131
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Phòng vệ sinh công cộng",
+      "category": "trong-nha",
+      "source_number": 3,
+      "source_label": "3 xanh",
+      "image": "hinh-anh/t03.webp",
+      "width": 197,
+      "height": 83,
+      "x": 83.497,
+      "y": 32.371,
+      "location": "Tháp A; sơ đồ có nhiều vị trí cùng loại",
+      "source_crop": [
+        643.0,
+        1064,
+        801.0,
+        1131
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Phòng xông hơi",
+      "category": "trong-nha",
+      "source_number": 4,
+      "source_label": "4 xanh",
+      "image": "hinh-anh/t04.webp",
+      "width": 198,
+      "height": 83,
+      "x": 64.019,
+      "y": 35.87,
+      "location": "Tháp B",
+      "source_crop": [
+        830.5,
+        1064,
+        988.5,
+        1131
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Khu Salon",
+      "category": "trong-nha",
+      "source_number": 5,
+      "source_label": "5 xanh",
+      "image": "hinh-anh/t05.webp",
+      "width": 198,
+      "height": 83,
+      "x": 70.338,
+      "y": 34.635,
+      "location": "Tháp B",
+      "source_crop": [
+        1018.0,
+        1064,
+        1176.0,
+        1131
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Văn phòng Ban quản lý",
+      "category": "trong-nha",
+      "source_number": 6,
+      "source_label": "6 xanh",
+      "image": "hinh-anh/t06.webp",
+      "width": 197,
+      "height": 83,
+      "x": 68.483,
+      "y": 34.635,
+      "location": "Tháp B; sơ đồ còn vị trí cùng số tại tháp C",
+      "source_crop": [
+        1205.5,
+        1064,
+        1363.5,
+        1131
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "Không gian sinh hoạt gia đình",
+      "category": "trong-nha",
+      "source_number": 7,
+      "source_label": "7 xanh",
+      "image": "hinh-anh/t07.webp",
+      "width": 198,
+      "height": 83,
+      "x": 64.83,
+      "y": 38.647,
+      "location": "Tháp B",
+      "source_crop": [
+        1393.0,
+        1064,
+        1551.0,
+        1131
+      ]
+    },
+    {
+      "id": "T09",
+      "name": "Khu tập Yoga",
+      "category": "trong-nha",
+      "source_number": 9,
+      "source_label": "9 xanh",
+      "image": "hinh-anh/t09.webp",
+      "width": 198,
+      "height": 84,
+      "x": 61.643,
+      "y": 32.681,
+      "location": "Tháp B",
+      "source_crop": [
+        455.5,
+        1177,
+        613.5,
+        1244
+      ]
+    },
+    {
+      "id": "T11",
+      "name": "Phòng tiếp khách",
+      "category": "trong-nha",
+      "source_number": 11,
+      "source_label": "11 xanh",
+      "image": "hinh-anh/t11.webp",
+      "width": 198,
+      "height": 84,
+      "x": 39.035,
+      "y": 38.751,
+      "location": "Tháp C",
+      "source_crop": [
+        830.5,
+        1177,
+        988.5,
+        1244
+      ]
+    },
+    {
+      "id": "T12",
+      "name": "Khu giặt ủi",
+      "category": "trong-nha",
+      "source_number": 12,
+      "source_label": "12 xanh",
+      "image": "hinh-anh/t12.webp",
+      "width": 198,
+      "height": 84,
+      "x": 34.514,
+      "y": 33.711,
+      "location": "Tháp C",
+      "source_crop": [
+        1018.0,
+        1177,
+        1176.0,
+        1244
+      ]
+    },
+    {
+      "id": "T13",
+      "name": "Không gian tổ chức sự kiện",
+      "category": "trong-nha",
+      "source_number": 13,
+      "source_label": "13 xanh",
+      "image": "hinh-anh/t13.webp",
+      "width": 197,
+      "height": 84,
+      "x": 32.717,
+      "y": 33.711,
+      "location": "Tháp C",
+      "source_crop": [
+        1205.5,
+        1177,
+        1363.5,
+        1244
+      ]
+    }
+  ]
+}

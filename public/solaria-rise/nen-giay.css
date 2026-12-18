@@ -1,0 +1,5 @@
+/* Empty image areas share a white paper surface. */
+:root{--paper:url("assets/giay-nhau-nhe.svg")}
+html,body,#phu{background:#fff var(--paper) repeat;background-size:640px 640px}
+#phu.tien-ich #phu-ten{display:none}
+#phu.tien-ich>.dong{width:36px;height:36px;min-height:36px;top:14px;right:14px;border:0;background:transparent;color:#0c0c44;font-size:26px}

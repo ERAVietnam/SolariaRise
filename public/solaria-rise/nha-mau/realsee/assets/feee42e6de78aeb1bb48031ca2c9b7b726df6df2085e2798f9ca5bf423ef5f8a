@@ -1,0 +1,55 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,33,e=>{"use strict";var i=e.i(843476),a=e.i(770703),t=e.i(208778),r=e.i(157316),o=e.i(345856),n=e.i(353662),d=e.i(98175),l=e.i(250433);let s=({loading:e,error:a,className:t,children:r})=>{let{t:o}=(0,d.useTranslation)();return e?(0,i.jsxs)("div",{className:t,style:{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(0, 0, 0, 0.3)",isolation:"isolate"},children:[(0,i.jsx)("div",{style:{width:"2.25rem",height:"2.25rem",backgroundImage:(0,l.f)("/public/loading/loading@3x.2e2e9ea8.png"),backgroundPosition:"center",backgroundSize:"100% 100%",backgroundRepeat:"no-repeat",animation:"secondaryVRLoaderSpin 1s linear infinite"}}),(0,i.jsx)("div",{style:{marginTop:5,fontSize:14,color:"#fff",textAlign:"center"},"data-secondary-loading-text":!0,children:o("loading")}),(0,i.jsx)("style",{children:`
+          @keyframes secondaryVRLoaderSpin { to { transform: rotate(360deg); } }
+          [data-secondary-loading-text] { color: #fff !important; }
+        `})]}):a?(0,i.jsx)("div",{className:t,style:{display:"flex",alignItems:"center",justifyContent:"center",color:"#fff"},children:"加载失败"}):(0,i.jsx)(i.Fragment,{children:r})},c=({secondaryResourceCode:e,secondaryLinkCode:a,SceneApp:d,templateProps:l,className:c,templateKind:p})=>{let m=(0,t.M)(e=>e.historyRestoreSequence),{initialValue:f,loading:g,error:h}=(0,o.R)(e,a||""),x=f&&f.vr&&f.vrConfig?.config,{locale:u,accountInitial:y,fiveInitial:v}=l;return(0,i.jsx)(r.f,{resourceCode:e,level:"secondary",className:c,initialValue:f??void 0,children:(0,i.jsx)(s,{loading:g,error:h,children:x?(0,i.jsx)(n.Provider,{locale:u||"zh",fiveInitial:v,hdrShow:f.loadingInfo?.info?.hdr_show,scene:"fangchan"===p?"46fa":void 0,accountInitial:y,children:(0,i.jsx)(d,{initialData:f,safeArea:{insetTop:0},enableUpdatedLogo:!0,templateKind:p})},m):null})})};var p=e.i(521491);let m=(0,a.default)(()=>(0,p.f)("default"),{ssr:!1});e.s(["CompareModeOverlay",0,({templateProps:e})=>{let a=(0,t.M)(e=>e.isCompareMode),r=(0,t.M)(e=>e.secondaryResourceCode),o=(0,t.M)(e=>e.secondaryLinkCode),n=e.initialValue?.vr?.tplCode?.[0]||"default";return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)("div",{className:"compare-mode-secondary",style:{position:"fixed",zIndex:50,display:a?"block":"none"},children:r&&(0,i.jsx)(c,{secondaryResourceCode:r,secondaryLinkCode:o||"",SceneApp:m,templateProps:e,templateKind:"46fa"===n?"fangchan":"default",className:"h-full w-full"})}),(0,i.jsx)("div",{className:"compare-mode-divider",style:{position:"fixed",zIndex:51,pointerEvents:"none",display:a?"block":"none"},"aria-hidden":!0}),(0,i.jsx)("style",{children:`
+        /* 次视口覆盖层：PC 右半屏 */
+        .compare-mode-secondary {
+          top: 0;
+          left: 50%;
+          width: 50%;
+          height: 100%;
+        }
+        @media (max-width: 500px) {
+          .compare-mode-secondary {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+          }
+        }
+        /* 分隔线：PC 竖线 */
+        .compare-mode-divider {
+          left: 50%;
+          top: 0;
+          width: 1px;
+          height: 100%;
+          margin-left: -0.5px;
+          background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.4) 35%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.4) 65%, transparent 100%);
+        }
+        @media (max-width: 500px) {
+          .compare-mode-divider {
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            margin-top: -0.5px;
+            margin-left: 0;
+            background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.4) 35%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.4) 65%, transparent 100%);
+          }
+        }
+        /* 主视口：PC 左半屏 */
+        .compare-mode-active .viewport-primary {
+          width: 50% !important;
+        }
+        @media (max-width: 500px) {
+          .viewport-orchestrator-wrapper.compare-mode-active {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .compare-mode-active .viewport-primary {
+            width: 100% !important;
+            flex: 0 0 50% !important;
+            height: 50% !important;
+          }
+        }
+      `})]})}],33)},275114,function(e){e.n(e.i(33))}]);

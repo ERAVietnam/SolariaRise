@@ -1,0 +1,496 @@
+{
+  "description": "Xoay/đối xứng layout gốc theo mặt bằng tầng, đối chiếu cửa vào, phòng khách, vệ sinh và ban công. CSS rotate(rotation) scaleX(mirror ? -1 : 1). Không phải hướng Bắc địa lý.",
+  "plans": {
+    "B-2": {
+      "01": {
+        "type": "C5.1",
+        "rotation": 0,
+        "mirror": false
+      },
+      "02": {
+        "type": "B2.1",
+        "rotation": 0,
+        "mirror": false
+      },
+      "03": {
+        "type": "B2.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "04": {
+        "type": "C4.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "05": {
+        "type": "C4.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "06": {
+        "type": "B2.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "07": {
+        "type": "A1.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "08": {
+        "type": "C5.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "09": {
+        "type": "B2.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "10": {
+        "type": "B2.1",
+        "rotation": 180,
+        "mirror": true
+      },
+      "11": {
+        "type": "C4.1",
+        "rotation": 180,
+        "mirror": true
+      },
+      "12": {
+        "type": "C4.1",
+        "rotation": 0,
+        "mirror": false
+      },
+      "14": {
+        "type": "B2.1",
+        "rotation": 0,
+        "mirror": false
+      },
+      "15": {
+        "type": "A1.1",
+        "rotation": 0,
+        "mirror": false
+      }
+    },
+    "B-3": {
+      "01": {
+        "type": "C5.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "02": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "03": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "04": {
+        "type": "C4.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "05": {
+        "type": "C4.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "06": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "07": {
+        "type": "A1.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "08": {
+        "type": "C5.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "09": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "10": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "11": {
+        "type": "C4.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "12": {
+        "type": "C4.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "14": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "15": {
+        "type": "A1.2",
+        "rotation": 0,
+        "mirror": false
+      }
+    },
+    "B-4": {
+      "01": {
+        "type": "C5.3",
+        "rotation": 0,
+        "mirror": false
+      },
+      "02": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "03": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "04": {
+        "type": "C4.3",
+        "rotation": 0,
+        "mirror": true
+      },
+      "05": {
+        "type": "C4.3",
+        "rotation": 180,
+        "mirror": false
+      },
+      "06": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "07": {
+        "type": "A1.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "08": {
+        "type": "C5.3",
+        "rotation": 180,
+        "mirror": false
+      },
+      "09": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "10": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "11": {
+        "type": "C4.3",
+        "rotation": 180,
+        "mirror": true
+      },
+      "12": {
+        "type": "C4.3",
+        "rotation": 0,
+        "mirror": false
+      },
+      "14": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "15": {
+        "type": "A1.2",
+        "rotation": 0,
+        "mirror": false
+      }
+    },
+    "B-17": {
+      "01": {
+        "type": "C6_TH",
+        "rotation": 0,
+        "mirror": false
+      },
+      "02": {
+        "type": "D4_TH",
+        "rotation": 0,
+        "mirror": false
+      },
+      "03": {
+        "type": "C6_TH",
+        "rotation": 0,
+        "mirror": true
+      },
+      "04": {
+        "type": "C6_TH",
+        "rotation": 0,
+        "mirror": true
+      },
+      "05": {
+        "type": "D4_TH",
+        "rotation": 180,
+        "mirror": false
+      }
+    },
+    "C-2": {
+      "01": {
+        "type": "A1.1",
+        "rotation": 180,
+        "mirror": true
+      },
+      "02": {
+        "type": "B2.1",
+        "rotation": 180,
+        "mirror": true
+      },
+      "03": {
+        "type": "C4.1",
+        "rotation": 180,
+        "mirror": true
+      },
+      "04": {
+        "type": "C4.1",
+        "rotation": 0,
+        "mirror": false
+      },
+      "05": {
+        "type": "B2.1",
+        "rotation": 0,
+        "mirror": false
+      },
+      "06": {
+        "type": "B2.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "07": {
+        "type": "C5.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "08": {
+        "type": "A1.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "09": {
+        "type": "B2.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "10": {
+        "type": "C4.1",
+        "rotation": 0,
+        "mirror": true
+      },
+      "11": {
+        "type": "C4.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "12": {
+        "type": "B2.1",
+        "rotation": 180,
+        "mirror": false
+      },
+      "14": {
+        "type": "B2.1",
+        "rotation": 180,
+        "mirror": true
+      },
+      "15": {
+        "type": "C5.1",
+        "rotation": 180,
+        "mirror": true
+      }
+    },
+    "C-3": {
+      "01": {
+        "type": "A1.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "02": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "03": {
+        "type": "C4.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "04": {
+        "type": "C4.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "05": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "06": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "07": {
+        "type": "C5.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "08": {
+        "type": "A1.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "09": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "10": {
+        "type": "C4.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "11": {
+        "type": "C4.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "12": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "14": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "15": {
+        "type": "C5.2",
+        "rotation": 180,
+        "mirror": true
+      }
+    },
+    "C-4": {
+      "01": {
+        "type": "A1.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "02": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "03": {
+        "type": "C4.3",
+        "rotation": 180,
+        "mirror": true
+      },
+      "04": {
+        "type": "C4.3",
+        "rotation": 0,
+        "mirror": false
+      },
+      "05": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": false
+      },
+      "06": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "07": {
+        "type": "C5.3",
+        "rotation": 0,
+        "mirror": true
+      },
+      "08": {
+        "type": "A1.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "09": {
+        "type": "B2.2",
+        "rotation": 0,
+        "mirror": true
+      },
+      "10": {
+        "type": "C4.3",
+        "rotation": 0,
+        "mirror": true
+      },
+      "11": {
+        "type": "C4.3",
+        "rotation": 180,
+        "mirror": false
+      },
+      "12": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": false
+      },
+      "14": {
+        "type": "B2.2",
+        "rotation": 180,
+        "mirror": true
+      },
+      "15": {
+        "type": "C5.3",
+        "rotation": 180,
+        "mirror": true
+      }
+    },
+    "C-14": {
+      "01": {
+        "type": "D4_TH",
+        "rotation": 180,
+        "mirror": true
+      },
+      "02": {
+        "type": "C6_TH",
+        "rotation": 180,
+        "mirror": true
+      },
+      "03": {
+        "type": "C6_TH",
+        "rotation": 180,
+        "mirror": true
+      },
+      "04": {
+        "type": "D4_TH",
+        "rotation": 0,
+        "mirror": false
+      },
+      "05": {
+        "type": "C6_TH",
+        "rotation": 0,
+        "mirror": false
+      },
+      "06": {
+        "type": "C6_TH",
+        "rotation": 0,
+        "mirror": true
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@ button:focus-visible{outline:3px solid #E0B14A;outline-offset:-3px}
 <script src="../krpano.js"></script>
 <script>
 var dau = (new URLSearchParams(location.search).get('scene') || 'hem_xanh').replace(/[^a-z0-9_]/g, ''), K;
+var theoCan = new URLSearchParams(location.search).get('can');
 embedpano({xml: 'tour.xml', target: 'pano', html5: 'only', vars: {startscene: dau}, onready: function (k) { K = k; cho(); }});
 function nhom(i) {  // view: cung dai tang (view_b_t1_5_*), tien ich: ca nhom
   var n = K.get('scene[' + i + '].name');
@@ -27,10 +28,12 @@ function nhom(i) {  // view: cung dai tang (view_b_t1_5_*), tien ich: ca nhom
 }
 function cho() {
   if (!K.get('scene.count') || !K.get('xml.scene')) return setTimeout(cho, 200);
+  // Embedded unit view stays on its assigned scene; dragging still explores its full panorama.
+  if (theoCan) { document.getElementById('ghi').textContent='Phối cảnh tham khảo · Căn '+theoCan; return; }
   var n = K.get('scene.count'), cur = K.get('xml.scene'), g = null, h = '';
   for (var i = 0; i < n; i++) if (K.get('scene[' + i + '].name') === cur) g = nhom(i);
   for (i = 0; i < n; i++) if (nhom(i) === g)
-    h += '<button data-i="' + i + '">' + K.get('scene[' + i + '].title').split(' · ').pop() + '</button>';
+    h += '<button data-i="' + i + '">' + K.get('scene[' + i + '].title').replace(/^[^·]+ · /, '') + '</button>';
   document.getElementById('ds').innerHTML = h; danh();
   K.set('events.onnewscene', 'js(danh())');
 }

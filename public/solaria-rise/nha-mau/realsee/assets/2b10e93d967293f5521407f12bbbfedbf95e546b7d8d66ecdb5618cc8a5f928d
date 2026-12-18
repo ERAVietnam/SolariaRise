@@ -1,0 +1,467 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,567712,e=>{"use strict";var a=e.i(244748),t=e.i(647848),r=e.i(334190),i=e.i(865477),s=e.i(190072),o=e.i(843662),n=e.i(290571),b=class{constructor(e,a){this.disposed=!1,this.pool=a,this.workerCreator=e,this.queue=[],this.workers=[],this.workerResolvers=[],this.workerStatus=0}setWorkerCreator(e){this.workerCreator=e}initWorker(e){if(!this.workerCreator)throw Error("workerCreator is not defined");if(!this.workers[e]){let a=this.workerCreator(e);a.addEventListener("message",this.onMessage.bind(this,e)),this.workers[e]=a}}getIdleWorker(){for(let e=0;e<this.pool;e++)if(!(this.workerStatus&1<<e))return e;return -1}onMessage(e,a){let t=this.workerResolvers[e];if(a.data&&"$$error"in a.data?null==t||t.reject(a.data.$$error):null==t||t.resolve(a.data),this.workerResolvers[e]=void 0,this.queue.length){let{resolve:a,reject:t,input:r,transfer:i}=this.queue.shift();this.workerResolvers[e]={resolve:a,reject:t},this.workers[e].postMessage(r,i)}else this.workerStatus^=1<<e}postMessage(e,a=[]){return new Promise((t,r)=>{if(this.disposed)return void r(Error("disposed"));let i=this.getIdleWorker();-1===i?this.queue.push({resolve:t,reject:r,input:e,transfer:a}):(this.initWorker(i),this.workerStatus|=1<<i,this.workerResolvers[i]={resolve:t,reject:r},this.workers[i].postMessage(e,a))})}dispose(){this.disposed=!0,this.workers.forEach(e=>{e.terminate()}),this.workers.length=0,this.workerResolvers.forEach(e=>{null==e||e.reject(Error("disposed"))}),this.workerResolvers.length=0,this.queue.forEach(e=>{e.reject(Error("disposed"))}),this.queue.length=0,this.workerStatus=0}};function c(e){if("u">typeof TextDecoder)return new TextDecoder().decode(e);let a="";for(let t=0,r=e.length;t<r;t++)a+=String.fromCharCode(e[t]);try{return decodeURIComponent(escape(a))}catch(e){return a}}var l={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},d={9728:s.r8,9729:s.VV,9984:s.o8,9985:s._j,9986:s.Iy,9987:s.Q4},p={33071:s.Jr,33648:s.p2,10497:s.FP},f={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT2:4,MAT3:9,MAT4:16},h={POSITION:"position",NORMAL:"normal",TANGENT:"tangent",TEXCOORD_0:"uv",TEXCOORD_1:"uv1",TEXCOORD_2:"uv2",TEXCOORD_3:"uv3",COLOR_0:"color",WEIGHTS_0:"skinWeight",JOINTS_0:"skinIndex"},m={scale:"scale",translation:"position",rotation:"quaternion",weights:"morphTargetInfluences"},u={CUBICSPLINE:void 0,LINEAR:s.cf,STEP:s.wu},g="OPAQUE",x="MASK",k="BLEND";function w(e){let a=[];for(let t in e)a.push(e[t]);return a}function v(e,a,t){var r;return(r=Math.min(Math.max(a||e>1?e/t:e,0),1))<=.04045?r/12.92:Math.pow((r+.055)/1.055,2.4)}var T=class{constructor(e,a,t){if(this.json=e,this.json.materials){let e=new Set;for(let a of this.json.materials){if("string"!=typeof a.name)continue;let t=0;for(;a.name;){let r=a.name+(t>0?`__${t}`:"");if(!e.has(r)){e.add(r),a.name=r;break}console.warn(`glTF: material name "${a.name}" duplicated.`),t++}}e.clear()}if(this.json.nodes){let e=new Set;for(let a of this.json.nodes){if("string"!=typeof a.name)continue;let t=0;for(;a.name;){let r=a.name+(t>0?`__${t}`:"");if(!e.has(r)){e.add(r),a.name=r;break}console.warn(`glTF: node name "${a.name}" duplicated.`),t++}}e.clear()}this.extensions=a,this.options=t,this.cache=new Map,this.disposeSet=new Set,this.textureSet=new Set,this.nodeNamesUsed={}}dispose(){this.cache.clear(),this.disposeSet.forEach(e=>{"function"==typeof e.dispose&&e.dispose(),"function"==typeof e.close&&e.close()}),this.disposeSet.clear(),this.textureSet.clear(),this.extensions={},this.json={asset:{version:"unknown"}}}markDefs(){let e=this.json.nodes||[],a=this.json.skins||[],t=this.json.meshes||[];for(let t=0,r=a.length;t<r;t++){let r=a[t].joints;for(let a=0,t=r.length;a<t;a++)e[r[a]].isBone=!0}for(let a=0,r=e.length;a<r;a++){let r=e[a];void 0!==r.mesh&&void 0!==r.skin&&(t[r.mesh].isSkinnedMesh=!0)}}parse(){let e=this.json,a=this.extensions;for(let e of(this.markDefs(),w(a)))e.markDefs(this);return Promise.all(w(a).map(e=>e.prepare(this))).then(()=>{var a,t,r;return Promise.all([Promise.all((null==(a=e.scenes)?[]:a).map((e,a)=>this.loadScene(a))),Promise.all((null==(t=e.cameras)?[]:t).map((e,a)=>this.loadCamera(a))),Promise.all((null==(r=e.animations)?[]:r).map((e,a)=>this.loadAnimation(a)))])}).then(([a,r,i])=>({json:e,scene:a[e.scene||0],scenes:a,animations:i,cameras:r,textures:[],dispose:t.d})).then(e=>Promise.all(w(a).map(a=>a.emitResult(e,this))).then(()=>e)).then(e=>{let a,t=Array.from(this.textureSet);return!function(e,a){var t;let r=new Map;for(let a of e){if(!a.isCompressedTexture||!function(e){let a=e.mipmaps;return!!a&&a.some(e=>e&&e.data&&ArrayBuffer.isView(e.data))}(a))continue;let e=r.get(a.source);e||r.set(a.source,e={pending:new Set,all:new Set}),e.pending.add(a),e.all.add(a)}if(0!==r.size){for(let e of a)e&&e.isTexture&&null!=(t=r.get(e.source))&&t.all.add(e);for(let e of r.values())for(let a of e.pending){let t=a.onUpdate;a.onUpdate=function(r){if(a.onUpdate=t,null==t||t.call(this,r),!(!e.pending.delete(a)||e.pending.size>0))for(let a of e.all)a.mipmaps=a.mipmaps.map(e=>({data:null,width:e.width,height:e.height}))}}}}(t,this.disposeSet),Object.assign(e,{textures:t,dispose:(a=Array.from(this.disposeSet),()=>{for(let e of a)"function"==typeof e.dispose&&e.dispose(),"function"==typeof e.close&&e.close()})}),this.textureSet.clear(),this.disposeSet.clear(),this.dispose(),e})}loadCamera(e){let a="camera:"+e,t=this.cache.get(a);if(t)return t;let r=null;for(let a of w(this.extensions))if(r=a.loadCamera(e,this))break;if(!r){let a,t=this.json.cameras[e],i=t[t.type];i?"perspective"===t.type?a=new s.zm(s.rB.radToDeg(i.yfov),i.aspectRatio||1,i.znear||1,i.zfar||2e6):"orthographic"===t.type?a=new s.Sc(-i.xmag,i.xmag,i.ymag,-i.ymag,i.znear,i.zfar):(console.warn(`glTF: Invalid camera type ${t.type}.`),a=new s.VT):(console.warn("glTF: Missing camera parameters."),a=new s.VT),t.name&&(a.name=t.name),r=Promise.resolve(a)}return this.cache.set(a,r),r}loadSkin(e){let a="skin:"+e,t=this.cache.get(a);if(t)return t;let r,i=this.json.skins[e],s={joints:i.joints};return r=void 0===i.inverseBindMatrices?Promise.resolve(s):this.loadAccessor(i.inverseBindMatrices).then(e=>(e&&(s.inverseBindMatrices=e),s)),this.cache.set(a,r),r}loadAnimation(e){var a;let t="animation:"+e,r=this.cache.get(t);if(r)return r;let i=null;for(let a of w(this.extensions))if(i=a.loadAnimation(e,this))break;if(!i){let t=this.json.animations[e],r=t.name?t.name:"animation_"+e,o=[],n=[],b=[],c=[],l=[];for(let e=0,r=t.channels.length;e<r;e++){let r=t.channels[e],i=t.samplers[r.sampler],s=r.target,d=void 0===s.node?s.id:s.node,p=void 0===t.parameters?i.input:t.parameters[i.input],f=void 0===t.parameters?i.output:t.parameters[i.output],h=null==(a=s.extensions)?{}:a;if("pointer"===s.path&&h.KHR_animation_pointer&&h.KHR_animation_pointer.pointer&&/^\/nodes\/\d+\//.test(h.KHR_animation_pointer.pointer)){let e=Number(h.KHR_animation_pointer.pointer.slice(1).split("/")[1]);o.push(this.loadNode(e))}else void 0===d?o.push(Promise.resolve(null)):o.push(this.loadNode(d));n.push(this.loadAccessor(p)),b.push(this.loadAccessor(f)),c.push(i),l.push(s)}i=Promise.all([Promise.all(o),Promise.all(n),Promise.all(b),Promise.all(c),Promise.all(l)]).then(([e,a,t,i,o])=>{var n;let b=[];for(let r=0,c=e.length;r<c;r++){let c=e[r],l=a[r],d=t[r],p=i[r],f=o[r];c&&(c.updateMatrix(),c.matrixAutoUpdate=!0);let h=d.array;if(d.normalized){let e=F(h.constructor),a=new Float32Array(h.length);for(let t=0,r=h.length;t<r;t++)a[t]=h[t]*e;h=a}let g=void 0===p.interpolation?s.cf:u[p.interpolation],x=null==(n=f.extensions)?{}:n;if(x.KHR_animation_pointer&&f.path&&"pointer"===f.path){let e=x.KHR_animation_pointer.pointer;if(0===e.indexOf("/nodes/")){let a=e.match(/^\/nodes\/(\d+)\/(.+)/);if(!a)continue;a[1];let t=a[2],r;switch(t){case"weights":t="morphTargetInfluences",r=s.KC;break;case"rotation":t="quaternion",r=s.eb;break;case"translation":t="position",r=s.EA;break;case"scale":t="scale",r=s.EA;break;case"extensions/KHR_node_visibility/visible":t="visible",r=s.CA}if(!r)continue;let i=[];if(c){let e=c.name?c.name:c.uuid;"morphTargetInfluences"===t?c.traverse(e=>{e.morphTargetInfluences&&i.push(e.name?e.name:e.uuid)}):i.push(e)}for(let e=0,a=i.length;e<a;e++){let a=new r(`.nodes.${i[e]}.${t}`,l.array,r===s.CA?Array.from(h).map(e=>e>0):h,g);b.push(a)}}else if(0===e.indexOf("/materials/")){let a=e.match(/^\/materials\/(\d+)\/(.+)/);if(!a)continue;let t=Number(a[1]),r=a[2],i=this.json.materials[t].name,o;switch(r){case"pbrMetallicRoughness/baseColorFactor":r="color",o=s.Hw;break;case"pbrMetallicRoughness/roughnessFactor":r="roughness",o=s.KC;break;case"pbrMetallicRoughness/metallicFactor":r="metalness",o=s.KC;break;case"emissiveFactor":r="emissive",o=s.KC;break;case"alphaCutoff":r="alphaTest",o=s.KC;break;case"occlusionTexture/strength":r="aoMapIntensity",o=s.KC;break;case"normalTexture/scale":r="normalScale",o=s.EA;break;case"pbrMetallicRoughness/baseColorTexture/extensions/KHR_texture_transform/scale":r="map.repeat",o=s.EA;break;case"pbrMetallicRoughness/baseColorTexture/extensions/KHR_texture_transform/offset":r="map.offset",o=s.EA;break;case"pbrMetallicRoughness/baseColorTexture/extensions/KHR_texture_transform/rotation":r="map.rotation",o=s.KC;break;case"normalTexture/extensions/KHR_texture_transform/scale":r="normalMap.repeat",o=s.EA;break;case"normalTexture/extensions/KHR_texture_transform/offset":r="normalMap.offset",o=s.EA;break;case"normalTexture/extensions/KHR_texture_transform/rotation":r="normalMap.rotation",o=s.KC;break;case"emissiveTexture/extensions/KHR_texture_transform/scale":r="emissiveMap.repeat",o=s.EA;break;case"emissiveTexture/extensions/KHR_texture_transform/offset":r="emissiveMap.offset",o=s.EA;break;case"emissiveTexture/extensions/KHR_texture_transform/rotation":r="emissiveMap.rotation",o=s.KC;break;case"occlusionTexture/extensions/KHR_texture_transform/scale":r="aoMap.repeat",o=s.EA;break;case"occlusionTexture/extensions/KHR_texture_transform/offset":r="aoMap.offset",o=s.EA;break;case"occlusionTexture/extensions/KHR_texture_transform/rotation":r="aoMap.rotation",o=s.KC;break;case"extensions/KHR_materials_clearcoat/clearcoatNormalTexture/extensions/KHR_texture_transform/scale":r="clearcoatNormalMap.scale",o=s.KC;break;case"extensions/KHR_materials_clearcoat/clearcoatNormalTexture/extensions/KHR_texture_transform/offset":r="clearcoatNormalMap.offset",o=s.EA;break;case"extensions/KHR_materials_clearcoat/clearcoatNormalTexture/extensions/KHR_texture_transform/rotation":r="clearcoatNormalMap.rotation",o=s.KC}if(!o)continue;let n=new o(`.materials.${i}.${r}`,l.array,h,g);if(b.push(n),"color"===r&&4===d.itemSize){let e=new Float32Array(h.length/4);for(let a=0,t=h.length/4;a<t;a+=1)e[a]=h[4*a+3];let a=new s.KC(`.materials.${i}.opacity`,l.array,e,g);b.push(a)}}else if(0===e.indexOf("/cameras/")){let a=e.match(/^\/cameras\/(\d+)\/(.+)/);if(!a)continue;let t=Number(a[1]),r=a[2],i=this.json.cameras[t].name,o;switch(r){case"perspective/yfov":r="fov",o=s.KC;break;case"perspective/znear":case"orthographic/znear":r="near",o=s.KC;break;case"perspective/zfar":case"orthographic/zfar":r="far",o=s.KC;break;case"perspective/aspect":r="aspect",o=s.KC}if(!o)continue;let n=new o(`.cameras.${i}.${r}`,l.array,h,g);b.push(n)}}else{let e;switch(m[f.path]){case m.weights:e=s.KC;break;case m.rotation:e=s.eb;break;case m.position:case m.scale:default:e=s.EA}let a=[];if(c){let e=c.name?c.name:c.uuid;m[f.path]===m.weights?c.traverse(e=>{e.morphTargetInfluences&&a.push(e.name?e.name:e.uuid)}):a.push(e)}let t=d.array;if(d.normalized){let e=F(t.constructor),a=new Float32Array(t.length);for(let r=0,i=t.length;r<i;r++)a[r]=t[r]*e;t=a}for(let r=0,i=a.length;r<i;r++){let i=new e(a[r]+"."+m[f.path],l.array,t,g);b.push(i)}}}return new s.a7(r,void 0,b)})}return this.cache.set(t,i),i}loadBuffer(e){let a=this.json.buffers[e];if(a.type&&"arraybuffer"!==a.type)throw Error("glTF: "+a.type+" buffer type is not supported.");let t="buffer:"+e,r=this.cache.get(t);if(r)return r;let i=null;for(let a of w(this.extensions))if(i=a.loadBuffer(e,this))break;if(!i){let a=this.json.buffers[e];i=this.options.fetcher.ajax(this.resolveResouce(a.uri),{responseType:"arraybuffer"}).then(e=>e.body)}return this.cache.set(t,i),i}loadBufferView(e){let a="bufferView:"+e,t=this.cache.get(a);if(t)return t;let r=null;for(let a of w(this.extensions))if(r=a.loadBufferView(e,this))break;if(!r){let a=this.json.bufferViews[e];r=this.loadBuffer(a.buffer).then(e=>{let t=a.byteLength||0,r=a.byteOffset||0;return e.slice(r,r+t)})}return this.cache.set(a,r),r}loadAccessor(e){let a="accessor:"+e,t=this.cache.get(a);if(t)return t;let r=null;{let a=this.json.accessors[e];if(void 0===a.bufferView&&void 0===a.sparse)r=Promise.resolve(null);else{let e=[];void 0===a.bufferView?e.push(Promise.resolve(null)):e.push(this.loadBufferView(a.bufferView)),void 0!==a.sparse&&(e.push(this.loadBufferView(a.sparse.indices.bufferView)),e.push(this.loadBufferView(a.sparse.values.bufferView))),r=Promise.all(e).then(e=>{let t=e[0],r=f[a.type],i=l[a.componentType],o=i.BYTES_PER_ELEMENT,n=o*r,b=a.byteOffset||0,c=void 0===a.bufferView?void 0:this.json.bufferViews[a.bufferView].byteStride,d=!0===a.normalized,p,h;if(c&&c!==n){let e=Math.floor(b/c),n="InterleavedBuffer:"+a.bufferView+":"+a.componentType+":"+e+":"+a.count,l=this.cache.get(n);l||(p=new i(t,e*c,a.count*c/o),l=new s.k4(p,c/o),this.cache.set(n,l)),h=new s.Zq(l,r,b%c/o,d)}else p=null===t?new i(a.count*r):new i(t,b,a.count*r),h=new s.f5(p,r,d);if(void 0!==a.sparse){let o=f.SCALAR,n=l[a.sparse.indices.componentType],b=a.sparse.indices.byteOffset||0,c=a.sparse.values.byteOffset||0,d=new n(e[1],b,a.sparse.count*o),p=new i(e[2],c,a.sparse.count*r);null!==t&&(h=new s.f5(h.array.slice(),h.itemSize,h.normalized));for(let e=0,a=d.length;e<a;e++){let a=d[e];if(h.setX(a,p[e*r]),r>=2&&h.setY(a,p[e*r+1]),r>=3&&h.setZ(a,p[e*r+2]),r>=4&&h.setW(a,p[e*r+3]),r>=5)throw Error("THREE.GLTFLoader: Unsupported itemSize in sparse BufferAttribute.")}}return h})}}return this.cache.set(a,r),r}createPrimitiveKey(e){for(let a of w(this.extensions)){let t=a.createPrimitiveKey(e,this);if(t)return t}let a="",t=Object.keys(e.attributes).sort();for(let r=0,i=t.length;r<i;r++)a+=t[r]+":"+e.attributes[t[r]]+";";return e.indices+":"+a+":"+e.mode}loadGeometry(e){let a=null;for(let t of w(this.extensions))if(a=t.loadGeometry(e,this))break;return a||(a=this.addGeometryPrimitiveAttributes(new s.ld,e)),a=a.then(e=>(this.disposeSet.add(e),e))}loadImage(e){let a=null;for(let t of w(this.extensions))if(a=t.loadImage(e,this))break;if(!a){let t=this.json.images[e];if(void 0!==t.bufferView){let e=this.json.bufferViews[t.bufferView];a=this.loadBuffer(e.buffer).then(a=>{let i=new Uint8Array(a,e.byteOffset||0,e.byteLength||0);return(0,r.n)(new Blob([i],{type:t.mimeType}))})}else if(t.uri){let e=this.resolveResouce(t.uri);a=(0,r.t)()?this.options.fetcher.ajax(e,{responseType:"blob"}).then(e=>{let a=e.body;return(0,r.n)(a)}):this.options.fetcher.loadImage(e,{},void 0,void 0,void 0,(0,r.r)()).then(e=>e.body)}else throw Error("glTF: Invalid image defs.")}return a.then(e=>(this.disposeSet.add(e),e))}loadMeshPrimitive(e,r){let i=null;for(let a of w(this.extensions))if(i=a.loadMeshPrimitive(e,r,this))break;return i||(i=Promise.all([this.loadGeometry(r),this.loadMaterial(r)]).then(([i,o])=>{var n,b,c,l,d,p,f,h,m,u,g,x,k,w,T;let F=null==(n=r.mode)?4:n,A;if(4===F||5===F||6===F)if(5===F?i=this.toGeometryTrianglesDrawMode(i,s.ol):6===F&&(i=this.toGeometryTrianglesDrawMode(i,s.wD)),i.clearGroups(),i.addGroup(0,i.index?i.index.count:i.attributes.position.count,0),this.disposeSet.add(i),e.isSkinnedMesh){let e=new a.s(i,[o]);this.normalizeSkinWeights(e),A=e}else A=new a.o(i,[o]);else if(1===F)A=new s.a1(i,o);else if(3===F)A=new s.DL(i,o);else if(2===F)A=new s.XK(i,o);else if(0===F){let e=i.getAttribute("position"),a=i.getAttribute("color"),r=null==(b=null==e?void 0:e.count)?0:b,s=new Float32Array;if(e&&e.array instanceof Float32Array&&3===e.itemSize)s=e.array;else if(e){s=new Float32Array(3*r);let a=e.array,t=Math.max(1,e.itemSize);for(let e=0;e<r;e++){let r=e*t,i=3*e;s[i]=null==(c=a[r])?0:c,s[i+1]=null==(l=a[r+1])?0:l,s[i+2]=null==(d=a[r+2])?0:d}}let o=new Float32Array(3*r);if(a&&a.array instanceof Float32Array&&3===a.itemSize&&!0!==a.normalized)o=a.array;else if(a){let e=a.array,t=Math.max(1,a.itemSize);if(a.normalized&&e.length>0){let i=a.array,s=Math.pow(2,8*("BYTES_PER_ELEMENT"in i?i.BYTES_PER_ELEMENT:1))-1;for(let a=0;a<r;a++){let r=a*t,i=3*a;o[i]=v(null==(p=e[r])?0:p,!0,s),o[i+1]=v(null==(h=null==(f=e[r+1])?e[r]:f)?0:h,!0,s),o[i+2]=v(null==(u=null==(m=e[r+2])?e[r]:m)?0:u,!0,s)}}else{let i=a.array,s=Math.pow(2,8*("BYTES_PER_ELEMENT"in i?i.BYTES_PER_ELEMENT:1))-1;for(let a=0;a<r;a++){let r=a*t,i=3*a;o[i]=v(null==(g=e[r])?0:g,!1,s),o[i+1]=v(null==(k=null==(x=e[r+1])?e[r]:x)?0:k,!1,s),o[i+2]=v(null==(T=null==(w=e[r+2])?e[r]:w)?0:T,!1,s)}}}let n=i.getAttribute("normal"),F=n?(0,t.g)({array:n.array,itemSize:n.itemSize,normalized:n.normalized},r):null;A=new t.m({numPoints:r,positions:s,colors:o,normals:F})}else throw Error("glTF: Primitive mode unsupported: "+F);if(!(A instanceof t.m)&&Object.keys(i.morphAttributes).length>0){if(void 0!==e.weights)for(let a=0,t=e.weights.length;a<t;a++)A.morphTargetInfluences[a]=e.weights[a];if(e.extras&&Array.isArray(e.extras.targetNames)){let a=e.extras.targetNames;if(A.morphTargetInfluences.length===a.length){A.morphTargetDictionary={};for(let e=0,t=a.length;e<t;e++)A.morphTargetDictionary[a[e]]=e}else console.warn("glTF: Invalid extras.targetNames length. Ignoring names.")}}return A})),i}loadMesh(e){let a=null;for(let t of w(this.extensions))if(a=t.loadMesh(e,this))break;if(!a){let r=this.json.meshes[e],i=r.primitives;a=Promise.all(i.map(e=>this.loadMeshPrimitive(r,e))).then(a=>{for(let s=0;s<i.length;s++){let i=a[s];i.name=r.name||"mesh_"+e,i instanceof t.m||this.assignFinalMaterial(i),a.push(i)}if(1===a.length)return a[0];let o=new s.C9;for(let e of(o.name=r.name,a))o.add(e);return o})}return a}loadMaterial(e){var a;let t=null==(a=e.mode)?4:a,r="material:"+this.createPrimitiveKey(e),i=this.cache.get(r);if(i)return i;let s=null;for(let a of w(this.extensions))if(s=a.loadMaterial(e,this))break;if(!s){if(4===t||5===t||6===t)s=this.loadMaterialAsPBMMeshMaterial(e);else if(1===t||3===t||2===t)s=this.loadMaterialAsLineBasicMaterial(e);else if(0===t)s=this.loadMaterialAsPointsMaterial(e);else throw Error("glTF: Primitive mode unsupported: "+t);s=s.then(a=>Promise.all(w(this.extensions).map(t=>t.extendMaterial(a,e,this))).then(()=>a))}return s}loadMaterialAsPointsMaterial(e){let a=new s.Zg;return this.disposeSet.add(a),Promise.resolve(a)}loadMaterialAsPBMMeshMaterial(e){let t=[],r=void 0===e.material?void 0:this.json.materials[e.material],i=null!=r&&r.extensions&&r.extensions.KHR_materials_unlit?new a.t:new a.i;if(i.color=new s.Es(1,1,1),i.opacity=1,i.colorAlpha=1,r){r.name&&(i.name=r.name);let e=r.pbrMetallicRoughness||{};if(Array.isArray(e.baseColorFactor)){let a=e.baseColorFactor;i.color=new s.Es().fromArray(a),i.colorAlpha=a[3],i.opacity=a[3]}void 0!==e.baseColorTexture&&t.push(this.createMaterialTexture(e.baseColorTexture).then(e=>{e.colorSpace=s.nj,i.map=e,r.alphaMode!==x||e instanceof s.ZR||e.minFilter===s.Q4||(e.minFilter=s.Q4,e.generateMipmaps=!0),this.disposeSet.add(e)})),i instanceof a.i&&(i.metalness=void 0===e.metallicFactor?1:e.metallicFactor,i.roughness=void 0===e.roughnessFactor?1:e.roughnessFactor,void 0!==e.metallicRoughnessTexture&&t.push(this.createMaterialTexture(e.metallicRoughnessTexture).then(e=>{i.roughnessMap=e,i.metalnessMap=e,this.disposeSet.add(e)}))),!0===r.doubleSided&&(i.side=s.Vs);let o=r.alphaMode||g;if(i.alphaMode="OPAQUE",o===k?(i.alphaMode="BLEND",i.transparent=!0,i.depthWrite=!1):(i.transparent=!1,o===x&&(i.alphaMode="MASK",i.alphaTest=void 0===r.alphaCutoff?.5:r.alphaCutoff)),i instanceof a.i){if(void 0!==r.normalTexture&&(t.push(this.createMaterialTexture(r.normalTexture).then(e=>{this.disposeSet.add(e),i.normalMap=e})),i.normalScale=new s.wq(1,1),void 0!==r.normalTexture.scale)){let e=r.normalTexture.scale;i.normalScale.set(e,e)}void 0!==r.occlusionTexture&&(t.push(this.createMaterialTexture(r.occlusionTexture).then(e=>{i.aoMap=e,this.disposeSet.add(e)})),void 0!==r.occlusionTexture.strength&&(i.aoMapIntensity=r.occlusionTexture.strength)),void 0!==r.emissiveFactor&&(i.emissive=new s.Es().fromArray(r.emissiveFactor)),void 0!==r.emissiveTexture&&t.push(this.createMaterialTexture(r.emissiveTexture).then(e=>{e.colorSpace=s.nj,i.emissiveMap=e,this.disposeSet.add(e)}))}}return this.disposeSet.add(i),Promise.all(t).then(()=>i)}loadMaterialAsLineBasicMaterial(e){let a=new s.NQ;if(a.color=new s.Es(1,1,1),a.opacity=1,void 0!==e.material){let t=this.json.materials[e.material];t.name&&(a.name=t.name);let r=t.pbrMetallicRoughness||{};if(Array.isArray(r.baseColorFactor)){let e=r.baseColorFactor;a.color.fromArray(e),a.opacity=e[3]}!0===t.doubleSided&&(a.side=s.Vs);let i=t.alphaMode||g;i===k?(a.transparent=!0,a.depthWrite=!1):(a.transparent=!1,i===x&&(a.alphaTest=void 0===t.alphaCutoff?.5:t.alphaCutoff))}return this.disposeSet.add(a),Promise.all([]).then(()=>a)}loadTexture(e){let a="texture:"+e,t=this.cache.get(a);if(t)return t;let r=null;for(let a of w(this.extensions))if(r=a.loadTexture(e,this))break;if(!r){let a=this.json.textures[e];r=this.loadImage(a.source).then(e=>{let t=new s.Sk(e);t.needsUpdate=!0,t.flipY=!1,a.name&&(t.name=a.name);let r=(this.json.samplers||{})[a.sampler]||{};return t.magFilter=d[r.magFilter]||s.VV,t.minFilter=d[r.minFilter]||s.Q4,t.wrapS=p[r.wrapS]||s.FP,t.wrapT=p[r.wrapT]||s.FP,t.onUpdate=function(){e.close()},t})}return r=r.then(e=>(this.disposeSet.add(e),e)),this.cache.set(a,r),r}normalizeSkinWeights(e){let a=e.geometry,t=a.attributes.skinWeight,r=1;if(t.array instanceof Uint8Array?r=255:t.array instanceof Uint16Array?r=65535:t.array instanceof Uint32Array&&(r=0xffffffff),r>1){let e=t.count,i=t.itemSize,o=t.normalized,n=new s.f5(new Float32Array(e*i),i,o);for(let a=0;a<e;a++)n.setX(a,t.getX(a)/r),n.setY(a,t.getY(a)/r),n.setZ(a,t.getZ(a)/r),n.setW(a,t.getW(a)/r);a.attributes.skinWeight=n}t.normalized||e.normalizeSkinWeights()}assignFinalMaterial(e){let a=e.geometry,t=[].concat(e.material),r=void 0!==a.attributes.tangent,i=void 0!==a.attributes.color,s=void 0===a.attributes.normal;t=t.map(e=>{if(r||i||s){let a="cloned-material:"+e.uuid+":";r&&(a+="vertex-tangents:"),i&&(a+="vertex-colors:"),s&&(a+="flat-shading:");let t=this.cache.get(a);t||(t=e.clone(),i&&(t.vertexColors=!0),s&&"flatShading"in t&&(t.flatShading=!0),r&&(t.normalScale&&(t.normalScale.y*=-1),t.clearcoatNormalScale&&(t.clearcoatNormalScale.y*=-1)),this.cache.set(a,t)),e=t}return e}),Array.isArray(e.material)?e.material=t:e.material=t[0]}loadNodeAttachments(e){let a=[];for(let t of w(this.extensions)){let r=t.loadNodeAttachments(e,this);r&&a.push(r)}return a}loadNode(e){let a="node:"+e,t=this.cache.get(a);if(t)return t;let r=this.json.nodes[e],i=[];for(let a of(void 0!==r.mesh&&i.push(this.loadMesh(r.mesh).then(e=>{if(void 0!==r.weights){let a=r.weights;e.traverse(e=>{if(e instanceof s.kE||e instanceof s.DL||e instanceof s.sy)for(let t=0,r=a.length;t<r;t++)e.morphTargetInfluences[t]=a[t]})}return e})),void 0!==r.camera&&i.push(this.loadCamera(r.camera)),this.loadNodeAttachments(e)))i.push(a);let o=Promise.all(i).then(e=>{let a;if((a=!0===r.isBone?new s.So:e.length>1?new s.C9:1===e.length?e[0]:new s.t)!==e[0])for(let t=0,r=e.length;t<r;t++)a.add(e[t]);if(r.name&&(a.userData.name=r.name,a.name=s.lx.sanitizeNodeName(r.name)),void 0!==r.matrix){let e=new s.nd;e.fromArray(r.matrix),a.applyMatrix4(e)}else void 0!==r.translation&&a.position.fromArray(r.translation),void 0!==r.rotation&&a.quaternion.fromArray(r.rotation),void 0!==r.scale&&a.scale.fromArray(r.scale);return o=o.then(e=>Promise.all(w(this.extensions).map(a=>a.extendNode(e,r,this))).then(()=>e)),a});return this.cache.set(a,o),o}loadScene(e){let a=this.json.scenes[e],t=new s.C9;a.name&&(t.name=a.name);let r=a.nodes||[],i=[];for(let e=0,a=r.length;e<a;e++)i.push(this.buildNodeHierarchy(r[e],t));return Promise.all(i).then(()=>t)}createMaterialTexture(e){return this.loadTexture(e.index).then(a=>{for(let t of(a instanceof s.ZR||(a.minFilter=s.VV,a.magFilter=s.VV,a.generateMipmaps=!1),void 0!==e.texCoord&&e.texCoord>0&&(a.channel=e.texCoord),w(this.extensions))){let r=t.extendTexture(a,e,this);r&&(a=r)}return this.textureSet.add(a),this.disposeSet.add(a),a})}addGeometryPrimitiveAttributes(e,a){let t=a.attributes,r=[];for(let a in t){let i=h[a]||a.toLowerCase();i in e.attributes||r.push(this.loadAccessor(t[a]).then(a=>{a&&e.setAttribute(i,a)}))}void 0===a.indices||e.index||r.push(this.loadAccessor(a.indices).then(a=>{a&&e.setIndex(a)}));let i=new s.VQ;if(void 0!==t.POSITION){let e=this.json.accessors[t.POSITION],a=e.min,r=e.max;if(void 0!==a&&void 0!==r){if(i.set(new s.cE(a[0],a[1],a[2]),new s.cE(r[0],r[1],r[2])),e.normalized){let a=F(l[e.componentType]);i.min.multiplyScalar(a),i.max.multiplyScalar(a)}}else console.warn("glTF: Missing min/max properties for accessor POSITION.")}let o=a.targets;if(void 0!==o){let e=new s.cE,a=new s.cE;for(let t=0,r=o.length;t<r;t++){let r=o[t];if(void 0!==r.POSITION){let t=this.json.accessors[r.POSITION],i=t.min,s=t.max;if(void 0!==i&&void 0!==s){if(a.setX(Math.max(Math.abs(i[0]),Math.abs(s[0]))),a.setY(Math.max(Math.abs(i[1]),Math.abs(s[1]))),a.setZ(Math.max(Math.abs(i[2]),Math.abs(s[2]))),t.normalized){let e=F(l[t.componentType]);a.multiplyScalar(e)}e.max(a)}else console.warn("glTF: Missing min/max properties for accessor POSITION.")}}i.expandByVector(e)}e.boundingBox=i;let n=new s.L0;return i.getCenter(n.center),n.radius=i.min.distanceTo(i.max)/2,e.boundingSphere=n,Promise.all(r).then(()=>{var t;let r=!1;if(void 0!==a.material){let e=this.json.materials[a.material];e.occlusionTexture&&(null==(t=e.occlusionTexture.texCoord)?0:t)>0&&(r=!0)}if((r||this.options.copyUV2)&&e.attributes.uv&&!e.attributes.uv1&&e.setAttribute("uv1",e.attributes.uv),!a.targets)return e;{let t=!1,r=!1;for(let e=0,i=a.targets.length;e<i;e++){let i=a.targets[e];if(void 0!==i.POSITION&&(t=!0),void 0!==i.NORMAL&&(r=!0),t&&r)break}if(!t&&!r)return e;let i=[];e.morphTargetsRelative=!0;for(let s=0,o=a.targets.length;s<o;s++){let o=a.targets[s];t?i.push(this.loadAccessor(o.POSITION).then(a=>{a&&(e.morphAttributes.position=e.morphAttributes.position||[],e.morphAttributes.position[s]=a)})):e.attributes.position&&(e.morphAttributes.position=e.morphAttributes.position||[],e.morphAttributes.position[s]=e.attributes.position),r?i.push(this.loadAccessor(o.NORMAL).then(a=>{a&&(e.morphAttributes.normal=e.morphAttributes.normal||[],e.morphAttributes.normal[s]=a)})):e.attributes.normal&&(e.morphAttributes.normal=e.morphAttributes.normal||[],e.morphAttributes.normal[s]=e.attributes.normal)}return Promise.all(i).then(()=>e)}})}buildNodeHierarchy(e,a){let t=this.json.nodes[e];return this.loadNode(e).then(e=>{let a;return void 0===t.skin?e:this.loadSkin(t.skin).then(e=>{a=e;let t=[];for(let e=0,r=a.joints.length;e<r;e++)t.push(this.loadNode(a.joints[e]));return Promise.all(t)}).then(t=>(e.traverse(e=>{if(!(e instanceof s.mN))return;let r=[],i=[];for(let e=0,o=t.length;e<o;e++){let o=t[e];if(o instanceof s.So){r.push(o);let t=new s.nd;void 0!==a.inverseBindMatrices&&t.fromArray(a.inverseBindMatrices.array,16*e),i.push(t)}else console.warn('glTF: Joint "%s" could not be found.',a.joints[e])}let o=new s.S$(r,i);e.bind(o,e.matrixWorld)}),e))}).then(e=>{a.add(e);let r=[];if(t.children){let a=t.children;for(let t=0,i=a.length;t<i;t++){let i=a[t];r.push(this.buildNodeHierarchy(i,e))}}return Promise.all(r).then(()=>e)})}resolveResouce(e){return/^[a-z]{0,8}\:/i.test(e)?e:(0,r.p)(this.options.resourcePath,(0,r.c)(e,this.options.search))}toGeometryTrianglesDrawMode(e,a){let t=e.getIndex();if(null===t){let a=[],r=e.getAttribute("position");if(void 0!==r){for(let e=0;e<r.count;e++)a.push(e);e.setIndex(a),t=e.getIndex()}}if(null===t)return console.error("glTF: Undefined position attribute. Processing not possible."),e;let r=t.count-2,i=[];if(a===s.wD)for(let e=1;e<=r;e++)i.push(t.getX(0)),i.push(t.getX(e)),i.push(t.getX(e+1));else for(let e=0;e<r;e++)e%2==0?(i.push(t.getX(e)),i.push(t.getX(e+1)),i.push(t.getX(e+2))):(i.push(t.getX(e+2)),i.push(t.getX(e+1)),i.push(t.getX(e)));i.length/3!==r&&console.error("glTF: Unable to generate correct amount of triangles.");let o=e.clone();return o.setIndex(i),this.disposeSet.add(o),o}};function F(e){switch(e){case Int8Array:return 1/127;case Uint8Array:return 1/255;case Int16Array:return 1/32767;case Uint16Array:return 1/65535;default:throw Error("glTF: Unsupported normalized accessor component type.")}}var A=!1,y=null;!function(){if(A)return;A=!0;let e=y||(y=s.lx.findNode);s.lx.findNode=function(a,t){if(!t||"string"!=typeof t)return e(a,t);if(t.startsWith(".materials.")){let e=t.substring(11).substring(t.indexOf(".")),r=e.indexOf("."),i=r<0?e:e.substring(0,r),s=r<0?null:e.slice(r+1),o=null;return a.traverse(e=>{if(null===o&&("Mesh"===e.type||"SkinnedMesh"===e.type))for(let a of[].concat(e.material))a&&(a.uuid===i||a.name===i)&&null!==(o=a)&&s&&(o=o[s])}),o}if(t.startsWith(".nodes.")||t.startsWith(".lights.")||t.startsWith(".cameras.")){let r=t.split("."),i;for(let e=1;e<r.length;e++){let t=r[e];if(36==t.length)i=a.getObjectByProperty("uuid",t);else if(i&&i[t]){let e=Number.parseInt(t),a=t;e>=0&&(a=e),i=i[a]}else{let e=a.getObjectByName(t);e&&(i=e)}}if(!i){let i=e(a,r[2]);return i||console.warn("KHR_animation_pointer: Property binding not found",t,a,a.name,r),i}return i}let r=e(a,t);if(!r){console.error("THREE.PropertyBinding: Trying to update node for track: "+t+" but it wasn't found.");let e=new s.t;e.name=t,e.visible=!1,a.add(e),r=e}return e(a,t)}}();var j=class{markDefs(e){}prepare(e){}emitResult(e,a){}createPrimitiveKey(e,a){}extendTexture(e,a,t){return null}loadBuffer(e,a){return null}loadBufferView(e,a){return null}loadImage(e,a){return null}loadTexture(e,a){return null}loadGeometry(e,a){return null}loadMaterial(e,a){return null}loadMeshPrimitive(e,a,t){return null}extendMaterial(e,a,t){return Promise.resolve()}loadMesh(e,a){return null}extendNode(e,a,t){return Promise.resolve()}loadNodeAttachments(e,a){return null}loadCamera(e,a){return null}loadAnimation(e,a){return null}},S=class e extends j{static getMagic(e){return c(new Uint8Array(e.slice(0,4)))}constructor(){super(),this.header={magic:"",version:0,length:0},this.content="",this.body=null}loadGlbBinary(a){let t=new DataView(a,0,e.HEADER_LENGTH);if(this.header={magic:e.getMagic(a),version:t.getUint32(4,!0),length:t.getUint32(8,!0)},this.header.magic!==e.HEADER_MAGIC)throw Error("glTF:KHR_binary_glTF: Unsupported.");if(this.header.version<2)throw Error("glTF:KHR_binary_glTF: Legacy binary file detected.");let r=new DataView(a,e.HEADER_LENGTH),i=0,s=null,o=null;for(;i<r.byteLength;){let t=r.getUint32(i,!0);if(i+=4,0===t)continue;let n=r.getUint32(i,!0);if(i+=4,n===e.CHUNK_TYPES.JSON)s=c(new Uint8Array(a,e.HEADER_LENGTH+i,t));else if(n===e.CHUNK_TYPES.BIN){let r=e.HEADER_LENGTH+i;o=a.slice(r,r+t)}i+=t}if(null===s)throw Error("glTF:KHR_binary_glTF: JSON content not found.");this.content=s,this.body=o}loadBuffer(e,a){return void 0===a.json.buffers[e].uri&&0===e&&this.body?Promise.resolve(this.body):null}clear(){this.body=null,this.content=""}};S.HEADER_MAGIC="glTF",S.HEADER_LENGTH=12,S.CHUNK_TYPES={JSON:0x4e4f534a,BIN:5130562};var _={position:"POSITION",normal:"NORMAL",color:"COLOR",uv:"TEX_COORD"},R={position:"Float32Array",normal:"Float32Array",color:"Float32Array",uv:"Float32Array"},E=new class{constructor(){this.decoderPath="https://vr-public.realsee-cdn.cn/release/static/image/release/five/resource/draco/1.5.6/",this.decoderConfig={},this.decoderPending=null,this.workerLimit=4,this.workerPool=[],this.workerNextTaskID=1,this.workerSourceURL=""}setDecoderPath(e){this.decoderPath=e}setDecoderConfig(e){return this.decoderConfig=e,this}setWorkerLimit(e){return this.workerLimit=e,this}decodeDracoFile(e,a,t,r){this.decodeGeometry(e,{attributeIDs:t||_,attributeTypes:r||R,useUniqueIDs:!!t}).then(a)}decodeGeometry(e,a={attributeIDs:_,attributeTypes:R,useUniqueIDs:!1}){for(let e in a.attributeTypes){let t=a.attributeTypes[e];void 0!==t.BYTES_PER_ELEMENT&&(a.attributeTypes[e]=t.name)}let t,r=this.workerNextTaskID++,i=e.byteLength,s=this._getWorker(r,i).then(i=>(t=i,new Promise((i,s)=>{t._callbacks[r]={resolve:i,reject:s},t.postMessage({type:"decode",id:r,taskConfig:a,buffer:e},[e])}))).then(e=>this._createGeometry(e.geometry));return s.catch(()=>!0).then(()=>{t&&r&&this._releaseTask(t,r)}),s}_createGeometry(e){let a=new s.ld;e.index&&a.setIndex(new s.f5(e.index.array,1));for(let t=0;t<e.attributes.length;t++){let r=e.attributes[t],i=r.name,o=r.array,n=r.itemSize,b=!(o instanceof Float32Array||o instanceof Float64Array);a.setAttribute(i,new s.f5(o,n,b))}return a}_initDecoder(){if(this.decoderPending)return this.decoderPending;if("object"!=typeof WebAssembly||"js"===this.decoderConfig.type){let e=t.u.ajax(this.decoderPath+"draco_decoder.js",{responseType:"text"}).then(e=>e.body);this.decoderPending=e.then(e=>{let a=["/* draco decoder */",e,"","/* worker */",P].join(`
+`);this.workerSourceURL=URL.createObjectURL(new Blob([a]))})}else{let e=t.u.ajax(this.decoderPath+"draco_wasm_wrapper.js",{responseType:"text"}).then(e=>e.body),a=t.u.ajax(this.decoderPath+"draco_decoder.wasm",{responseType:"arraybuffer"}).then(e=>e.body);this.decoderPending=Promise.all([e,a]).then(([e,a])=>{this.decoderConfig.wasmBinary=a;let t=["/* draco decoder */",e,"","/* worker */",P].join(`
+`);this.workerSourceURL=URL.createObjectURL(new Blob([t]))})}return this.decoderPending}_getWorker(e,a){return this._initDecoder().then(()=>{if(this.workerPool.length<this.workerLimit){let e=new Worker(this.workerSourceURL);e._callbacks={},e._taskCosts={},e._taskLoad=0,e.postMessage({type:"init",decoderConfig:this.decoderConfig}),e.onmessage=a=>{let t=a.data;switch(t.type){case"decode":e._callbacks[t.id].resolve(t);break;case"error":e._callbacks[t.id].reject(t);break;default:console.error('DRACO: Unexpected message, "'+t.type+'"')}},this.workerPool.push(e)}else this.workerPool.sort((e,a)=>e._taskLoad>a._taskLoad?-1:1);let t=this.workerPool[this.workerPool.length-1];return t._taskCosts[e]=a,t._taskLoad+=a,t})}_releaseTask(e,a){e._taskLoad-=e._taskCosts[a],delete e._callbacks[a],delete e._taskCosts[a]}dispose(){for(let e=0;e<this.workerPool.length;++e)this.workerPool[e].terminate();return this.workerPool.length=0,this}},P=`
+  let decoderConfig;
+  let decoderPending;
+
+  onmessage = function ( e ) {
+
+    const message = e.data;
+
+    switch ( message.type ) {
+
+      case 'init':
+        decoderConfig = message.decoderConfig;
+        decoderPending = new Promise( function ( resolve/*, reject*/ ) {
+
+          decoderConfig.onModuleLoaded = function ( draco ) {
+
+            // Module is Promise-like. Wrap before resolving to avoid loop.
+            resolve( { draco: draco } );
+
+          };
+
+          DracoDecoderModule( decoderConfig ); // eslint-disable-line no-undef
+
+        } );
+        break;
+
+      case 'decode':
+        const buffer = message.buffer;
+        const taskConfig = message.taskConfig;
+        decoderPending.then( ( module ) => {
+
+          const draco = module.draco;
+          const decoder = new draco.Decoder();
+          const decoderBuffer = new draco.DecoderBuffer();
+          decoderBuffer.Init( new Int8Array( buffer ), buffer.byteLength );
+
+          try {
+
+            const geometry = decodeGeometry( draco, decoder, decoderBuffer, taskConfig );
+
+            const buffers = geometry.attributes.map( ( attr ) => attr.array.buffer );
+
+            if ( geometry.index ) buffers.push( geometry.index.array.buffer );
+
+            self.postMessage( { type: 'decode', id: message.id, geometry }, buffers );
+
+          } catch ( error ) {
+
+            console.error( error );
+
+            self.postMessage( { type: 'error', id: message.id, error: error.message } );
+
+          } finally {
+
+            draco.destroy( decoderBuffer );
+            draco.destroy( decoder );
+
+          }
+
+        } );
+        break;
+
+    }
+
+  };
+
+  function decodeGeometry( draco, decoder, decoderBuffer, taskConfig ) {
+
+    const attributeIDs = taskConfig.attributeIDs;
+    const attributeTypes = taskConfig.attributeTypes;
+
+    let dracoGeometry;
+    let decodingStatus;
+
+    const geometryType = decoder.GetEncodedGeometryType( decoderBuffer );
+
+    if ( geometryType === draco.TRIANGULAR_MESH ) {
+
+      dracoGeometry = new draco.Mesh();
+      decodingStatus = decoder.DecodeBufferToMesh( decoderBuffer, dracoGeometry );
+
+    } else if ( geometryType === draco.POINT_CLOUD ) {
+
+      dracoGeometry = new draco.PointCloud();
+      decodingStatus = decoder.DecodeBufferToPointCloud( decoderBuffer, dracoGeometry );
+
+    } else {
+
+      throw new Error( 'THREE.DRACOLoader: Unexpected geometry type.' );
+
+    }
+
+    if ( ! decodingStatus.ok() || dracoGeometry.ptr === 0 ) {
+
+      throw new Error( 'THREE.DRACOLoader: Decoding failed: ' + decodingStatus.error_msg() );
+
+    }
+
+    const geometry = { index: null, attributes: [] };
+
+    // Gather all vertex attributes.
+    for ( const attributeName in attributeIDs ) {
+
+      const attributeType = self[ attributeTypes[ attributeName ] ];
+
+      let attribute;
+      let attributeID;
+
+      // A Draco file may be created with default vertex attributes, whose attribute IDs
+      // are mapped 1:1 from their semantic name (POSITION, NORMAL, ...). Alternatively,
+      // a Draco file may contain a custom set of attributes, identified by known unique
+      // IDs. glTF files always do the latter, and .drc files typically do the former.
+      if ( taskConfig.useUniqueIDs ) {
+
+        attributeID = attributeIDs[ attributeName ];
+        attribute = decoder.GetAttributeByUniqueId( dracoGeometry, attributeID );
+
+      } else {
+
+        attributeID = decoder.GetAttributeId( dracoGeometry, draco[ attributeIDs[ attributeName ] ] );
+
+        if ( attributeID === - 1 ) continue;
+
+        attribute = decoder.GetAttribute( dracoGeometry, attributeID );
+
+      }
+
+      geometry.attributes.push( decodeAttribute( draco, decoder, dracoGeometry, attributeName, attributeType, attribute ) );
+
+    }
+
+    // Add index.
+    if ( geometryType === draco.TRIANGULAR_MESH ) {
+
+      geometry.index = decodeIndex( draco, decoder, dracoGeometry );
+
+    }
+
+    draco.destroy( dracoGeometry );
+
+    return geometry;
+
+  }
+
+  function decodeIndex( draco, decoder, dracoGeometry ) {
+
+    const numFaces = dracoGeometry.num_faces();
+    const numIndices = numFaces * 3;
+    const byteLength = numIndices * 4;
+
+    const ptr = draco._malloc( byteLength );
+    decoder.GetTrianglesUInt32Array( dracoGeometry, byteLength, ptr );
+    const index = new Uint32Array( draco.HEAPF32.buffer, ptr, numIndices ).slice();
+    draco._free( ptr );
+
+    return { array: index, itemSize: 1 };
+
+  }
+
+  function decodeAttribute( draco, decoder, dracoGeometry, attributeName, attributeType, attribute ) {
+
+    const numComponents = attribute.num_components();
+    const numPoints = dracoGeometry.num_points();
+    const numValues = numPoints * numComponents;
+    const byteLength = numValues * attributeType.BYTES_PER_ELEMENT;
+    const dataType = getDracoDataType( draco, attributeType );
+
+    const ptr = draco._malloc( byteLength );
+    decoder.GetAttributeDataArrayForAllPoints( dracoGeometry, attribute, dataType, byteLength, ptr );
+    const array = new attributeType( draco.HEAPF32.buffer, ptr, numValues ).slice();
+    draco._free( ptr );
+
+    return {
+      name: attributeName,
+      array: array,
+      itemSize: numComponents
+    };
+
+  }
+
+  function getDracoDataType( draco, attributeType ) {
+
+    switch ( attributeType ) {
+
+      case Float32Array: return draco.DT_FLOAT32;
+      case Int8Array: return draco.DT_INT8;
+      case Int16Array: return draco.DT_INT16;
+      case Int32Array: return draco.DT_INT32;
+      case Uint8Array: return draco.DT_UINT8;
+      case Uint16Array: return draco.DT_UINT16;
+      case Uint32Array: return draco.DT_UINT32;
+
+    }
+
+  }
+`,C="KHR_draco_mesh_compression",D=class extends j{loadGeometry(e,a){return e.extensions&&e.extensions[C]?this.decodePrimitive(e,a).then(t=>a.addGeometryPrimitiveAttributes(t,e)):null}decodePrimitive(e,a){let t=a.json,r=e.extensions[C].bufferView,i=e.extensions[C].attributes,s={},o={},n={};for(let e in i)s[h[e]||e.toLowerCase()]=i[e];for(let a in e.attributes){let r=h[a]||a.toLowerCase();if(void 0!==i[a]){let i=t.accessors[e.attributes[a]];n[r]=l[i.componentType],o[r]=!0===i.normalized}}return a.loadBufferView(r).then(e=>new Promise(a=>{E.decodeDracoFile(e,e=>{for(let a in e.attributes){let t=e.attributes[a],r=o[a];void 0!==r&&(t.normalized=r)}a(e)},s,n)}))}},G=new class{constructor(){this.transcoderPath="https://vr-public.realsee-cdn.cn/release/static/image/release/five/resource/basis/1.16/",this.transcoderBinary=null,this.transcoderPending=null,this.workerPool=new b(null,4),this.workerSourceURL="",this.workerConfig=null}setTranscoderPath(e){this.transcoderPath=e}detectSupport(e){var a,t;if(!0===e.isWebGPURenderer&&null!=(a=e.backend)&&a.device)this.workerConfig={astcSupported:e.hasFeature("texture-compression-astc"),etc1Supported:e.hasFeature("texture-compression-etc2"),etc2Supported:e.hasFeature("texture-compression-etc2"),dxtSupported:e.hasFeature("texture-compression-bc"),bptcSupported:e.hasFeature("texture-compression-bc"),pvrtcSupported:!1};else if(!0===e.isWebGPURenderer&&null!=(t=e.backend)&&t.gl){let a=e.backend.gl,t=e=>null!=a.getExtension(e);this.workerConfig={astcSupported:t("WEBGL_compressed_texture_astc"),etc1Supported:t("WEBGL_compressed_texture_etc1"),etc2Supported:t("WEBGL_compressed_texture_etc"),dxtSupported:t("WEBGL_compressed_texture_s3tc"),bptcSupported:t("EXT_texture_compression_bptc"),pvrtcSupported:t("WEBGL_compressed_texture_pvrtc")||t("WEBKIT_WEBGL_compressed_texture_pvrtc")}}else e.extensions?this.workerConfig={astcSupported:!!e.extensions.get("WEBGL_compressed_texture_astc"),etc1Supported:!!e.extensions.get("WEBGL_compressed_texture_etc1"),etc2Supported:!!e.extensions.get("WEBGL_compressed_texture_etc"),dxtSupported:!!e.extensions.get("WEBGL_compressed_texture_s3tc"),bptcSupported:!!e.extensions.get("EXT_texture_compression_bptc"),pvrtcSupported:!!e.extensions.get("WEBGL_compressed_texture_pvrtc")||!!e.extensions.get("WEBKIT_WEBGL_compressed_texture_pvrtc")}:this.workerConfig||(this.workerConfig={astcSupported:!1,etc1Supported:!1,etc2Supported:!1,dxtSupported:!1,bptcSupported:!1,pvrtcSupported:!1});return this}init(){if(!this.transcoderPending){let e=t.u.ajax(this.transcoderPath+"basis_transcoder.js",{responseType:"text"}).then(e=>e.body),a=t.u.ajax(this.transcoderPath+"basis_transcoder.wasm",{responseType:"arraybuffer"}).then(e=>e.body);this.transcoderPending=Promise.all([e,a]).then(([e,a])=>{let t=["/* constants */","let _EngineFormat = "+JSON.stringify(M),"let _TranscoderFormat = "+JSON.stringify(B),"let _BasisFormat = "+JSON.stringify(O),"/* basis_transcoder.js */",e,"/* worker */",K].join(`
+`);this.workerSourceURL=URL.createObjectURL(new Blob([t])),this.transcoderBinary=a,this.workerPool.setWorkerCreator(()=>{let e=new Worker(this.workerSourceURL),a=this.transcoderBinary.slice(0);return e.postMessage({type:"init",config:this.workerConfig,transcoderBinary:a},[a]),e})})}return this.transcoderPending}parse(e){return this._createTexture([e])}_createTextureFrom(e){let a,{mipmaps:t,width:r,height:i,format:o,type:n,error:b,dfdTransferFn:c,dfdFlags:l}=e;return"error"===n?Promise.reject(b):(o===s.W1?(a=new s.U7(t[0].data,r,i,s.W1,s.Zi)).mipmaps=t:a=new s.ZR(t,r,i,o,s.Zi),a.minFilter=1===t.length?s.VV:s.Q4,a.magFilter=s.VV,a.generateMipmaps=!1,a.needsUpdate=!0,a.colorSpace=2===c?s.nj:s.Rg,a.premultiplyAlpha=!!(1&l),Promise.resolve(a))}_createTexture(e){return this.init().then(()=>this.workerPool.postMessage({type:"transcode",buffers:e},e)).then(e=>this._createTextureFrom(e))}dispose(){return URL.revokeObjectURL(this.workerSourceURL),this.workerPool.dispose(),this}},O={ETC1S:0,UASTC_4x4:1},B={ETC1:0,ETC2:1,BC1:2,BC3:3,BC4:4,BC5:5,BC7_M6_OPAQUE_ONLY:6,BC7_M5:7,PVRTC1_4_RGB:8,PVRTC1_4_RGBA:9,ASTC_4x4:10,ATC_RGB:11,ATC_RGBA_INTERPOLATED_ALPHA:12,RGBA32:13,RGB565:14,BGR565:15,RGBA4444:16},M={RGBAFormat:s.W1,RGBA_ASTC_4x4_Format:s.Ap,RGBA_BPTC_Format:s.Sh,RGBA_ETC2_EAC_Format:s.zJ,RGBA_PVRTC_4BPPV1_Format:s.kQ,RGBA_S3TC_DXT5_Format:s.U8,RGB_ETC1_Format:s.Lx,RGB_ETC2_Format:s.PE,RGB_PVRTC_4BPPV1_Format:s.BF,RGB_S3TC_DXT1_Format:s.Ba},K=`
+
+  let config;
+  let transcoderPending;
+  let BasisModule;
+
+  const EngineFormat = _EngineFormat; // eslint-disable-line no-undef
+  const TranscoderFormat = _TranscoderFormat; // eslint-disable-line no-undef
+  const BasisFormat = _BasisFormat; // eslint-disable-line no-undef
+
+  self.addEventListener( 'message', function ( e ) {
+
+    const message = e.data;
+
+    switch ( message.type ) {
+
+      case 'init':
+        config = message.config;
+        init( message.transcoderBinary );
+        break;
+
+      case 'transcode':
+        transcoderPending.then( () => {
+
+          try {
+
+            const { width, height, hasAlpha, mipmaps, format, dfdTransferFn, dfdFlags } = transcode( message.buffers[ 0 ] );
+
+            const buffers = [];
+
+            for ( let i = 0; i < mipmaps.length; ++ i ) {
+
+              buffers.push( mipmaps[ i ].data.buffer );
+
+            }
+
+            self.postMessage( { type: 'transcode', id: message.id, width, height, hasAlpha, mipmaps, format, dfdTransferFn, dfdFlags }, buffers );
+
+          } catch ( error ) {
+
+            console.error( error );
+
+            self.postMessage( { type: 'error', id: message.id, error: error.message } );
+
+          }
+
+        } );
+        break;
+
+    }
+
+  } );
+
+  function init( wasmBinary ) {
+
+    transcoderPending = new Promise( ( resolve ) => {
+
+      BasisModule = { wasmBinary, onRuntimeInitialized: resolve };
+      BASIS( BasisModule ); // eslint-disable-line no-undef
+
+    } ).then( () => {
+
+      BasisModule.initializeBasis();
+
+      if ( BasisModule.KTX2File === undefined ) {
+
+        console.warn( 'THREE.KTX2Loader: Please update Basis Universal transcoder.' );
+
+      }
+
+    } );
+
+  }
+
+  function transcode( buffer ) {
+
+    const ktx2File = new BasisModule.KTX2File( new Uint8Array( buffer ) );
+
+    function cleanup() {
+
+      ktx2File.close();
+      ktx2File.delete();
+
+    }
+
+    if ( ! ktx2File.isValid() ) {
+
+      cleanup();
+      throw new Error( 'THREE.KTX2Loader:	Invalid or unsupported .ktx2 file' );
+
+    }
+
+    const basisFormat = ktx2File.isUASTC() ? BasisFormat.UASTC_4x4 : BasisFormat.ETC1S;
+    const width = ktx2File.getWidth();
+    const height = ktx2File.getHeight();
+    const levels = ktx2File.getLevels();
+    const hasAlpha = ktx2File.getHasAlpha();
+    const dfdTransferFn = ktx2File.getDFDTransferFunc();
+    const dfdFlags = ktx2File.getDFDFlags();
+
+    const { transcoderFormat, engineFormat } = getTranscoderFormat( basisFormat, width, height, hasAlpha );
+
+    if ( ! width || ! height || ! levels ) {
+
+      cleanup();
+      throw new Error( 'THREE.KTX2Loader:	Invalid texture' );
+
+    }
+
+    if ( ! ktx2File.startTranscoding() ) {
+
+      cleanup();
+      throw new Error( 'THREE.KTX2Loader: .startTranscoding failed' );
+
+    }
+
+    const mipmaps = [];
+
+    for ( let mip = 0; mip < levels; mip ++ ) {
+
+      const levelInfo = ktx2File.getImageLevelInfo( mip, 0, 0 );
+      const mipWidth = levelInfo.origWidth;
+      const mipHeight = levelInfo.origHeight;
+      const dst = new Uint8Array( ktx2File.getImageTranscodedSizeInBytes( mip, 0, 0, transcoderFormat ) );
+
+      const status = ktx2File.transcodeImage(
+        dst,
+        mip,
+        0,
+        0,
+        transcoderFormat,
+        0,
+        - 1,
+        - 1,
+      );
+
+      if ( ! status ) {
+
+        cleanup();
+        throw new Error( 'THREE.KTX2Loader: .transcodeImage failed.' );
+
+      }
+
+      mipmaps.push( { data: dst, width: mipWidth, height: mipHeight } );
+
+    }
+
+    cleanup();
+
+    return { width, height, hasAlpha, mipmaps, format: engineFormat, dfdTransferFn, dfdFlags };
+
+  }
+
+  //
+
+  // Optimal choice of a transcoder target format depends on the Basis format (ETC1S or UASTC),
+  // device capabilities, and texture dimensions. The list below ranks the formats separately
+  // for ETC1S and UASTC.
+  //
+  // In some cases, transcoding UASTC to RGBA32 might be preferred for higher quality (at
+  // significant memory cost) compared to ETC1/2, BC1/3, and PVRTC. The transcoder currently
+  // chooses RGBA32 only as a last resort and does not expose that option to the caller.
+  const FORMAT_OPTIONS = [
+    {
+      if: 'astcSupported',
+      basisFormat: [ BasisFormat.UASTC_4x4 ],
+      transcoderFormat: [ TranscoderFormat.ASTC_4x4, TranscoderFormat.ASTC_4x4 ],
+      engineFormat: [ EngineFormat.RGBA_ASTC_4x4_Format, EngineFormat.RGBA_ASTC_4x4_Format ],
+      priorityETC1S: Infinity,
+      priorityUASTC: 1,
+      needsPowerOfTwo: false,
+    },
+    {
+      if: 'bptcSupported',
+      basisFormat: [ BasisFormat.ETC1S, BasisFormat.UASTC_4x4 ],
+      transcoderFormat: [ TranscoderFormat.BC7_M5, TranscoderFormat.BC7_M5 ],
+      engineFormat: [ EngineFormat.RGBA_BPTC_Format, EngineFormat.RGBA_BPTC_Format ],
+      priorityETC1S: 3,
+      priorityUASTC: 2,
+      needsPowerOfTwo: false,
+    },
+    {
+      if: 'dxtSupported',
+      basisFormat: [ BasisFormat.ETC1S, BasisFormat.UASTC_4x4 ],
+      transcoderFormat: [ TranscoderFormat.BC1, TranscoderFormat.BC3 ],
+      engineFormat: [ EngineFormat.RGB_S3TC_DXT1_Format, EngineFormat.RGBA_S3TC_DXT5_Format ],
+      priorityETC1S: 4,
+      priorityUASTC: 5,
+      needsPowerOfTwo: false,
+    },
+    {
+      if: 'etc2Supported',
+      basisFormat: [ BasisFormat.ETC1S, BasisFormat.UASTC_4x4 ],
+      transcoderFormat: [ TranscoderFormat.ETC1, TranscoderFormat.ETC2 ],
+      engineFormat: [ EngineFormat.RGB_ETC2_Format, EngineFormat.RGBA_ETC2_EAC_Format ],
+      priorityETC1S: 1,
+      priorityUASTC: 3,
+      needsPowerOfTwo: false,
+    },
+    {
+      if: 'etc1Supported',
+      basisFormat: [ BasisFormat.ETC1S, BasisFormat.UASTC_4x4 ],
+      transcoderFormat: [ TranscoderFormat.ETC1, TranscoderFormat.ETC1 ],
+      engineFormat: [ EngineFormat.RGB_ETC1_Format, EngineFormat.RGB_ETC1_Format ],
+      priorityETC1S: 2,
+      priorityUASTC: 4,
+      needsPowerOfTwo: false,
+    },
+    {
+      if: 'pvrtcSupported',
+      basisFormat: [ BasisFormat.ETC1S, BasisFormat.UASTC_4x4 ],
+      transcoderFormat: [ TranscoderFormat.PVRTC1_4_RGB, TranscoderFormat.PVRTC1_4_RGBA ],
+      engineFormat: [ EngineFormat.RGB_PVRTC_4BPPV1_Format, EngineFormat.RGBA_PVRTC_4BPPV1_Format ],
+      priorityETC1S: 5,
+      priorityUASTC: 6,
+      needsPowerOfTwo: true,
+    },
+  ];
+
+  const ETC1S_OPTIONS = FORMAT_OPTIONS.sort( function ( a, b ) {
+
+    return a.priorityETC1S - b.priorityETC1S;
+
+  } );
+  const UASTC_OPTIONS = FORMAT_OPTIONS.sort( function ( a, b ) {
+
+    return a.priorityUASTC - b.priorityUASTC;
+
+  } );
+
+  function getTranscoderFormat( basisFormat, width, height, hasAlpha ) {
+
+    let transcoderFormat;
+    let engineFormat;
+
+    const options = basisFormat === BasisFormat.ETC1S ? ETC1S_OPTIONS : UASTC_OPTIONS;
+
+    for ( let i = 0; i < options.length; i ++ ) {
+
+      const opt = options[ i ];
+
+      if ( ! config[ opt.if ] ) continue;
+      if ( ! opt.basisFormat.includes( basisFormat ) ) continue;
+      if ( opt.needsPowerOfTwo && ! ( isPowerOfTwo( width ) && isPowerOfTwo( height ) ) ) continue;
+
+      transcoderFormat = opt.transcoderFormat[ hasAlpha ? 1 : 0 ];
+      engineFormat = opt.engineFormat[ hasAlpha ? 1 : 0 ];
+
+      return { transcoderFormat, engineFormat };
+
+    }
+
+    console.warn( 'KTX2: No suitable compressed texture format found. Decoding to RGBA32.' );
+
+    transcoderFormat = TranscoderFormat.RGBA32;
+    engineFormat = EngineFormat.RGBAFormat;
+
+    return { transcoderFormat, engineFormat };
+
+  }
+
+  function isPowerOfTwo( value ) {
+
+    if ( value <= 2 ) return true;
+
+    return ( value & ( value - 1 ) ) === 0 && value !== 0;
+
+  }
+`,z="KHR_texture_basisu",q=class extends j{loadTexture(e,a){let t=a.json.textures[e];if(!t.extensions||!t.extensions[z])return null;let r=t.extensions[z],i=a.json.images[r.source],o=null;if(void 0!==i.bufferView)o=a.loadBufferView(i.bufferView).then(e=>G.parse(e));else if(i.uri)o=a.options.fetcher.ajax(a.resolveResouce(i.uri),{responseType:"arraybuffer"}).then(e=>G.parse(e.body));else throw Error("glTF: Invalid image defs.");let n=(a.json.samplers||{})[t.sampler]||{};return o.then(e=>(e.magFilter=s.VV,e.minFilter=s.VV,e.wrapS=p[n.wrapS]||s.FP,e.wrapT=p[n.wrapT]||s.FP,e))}},H=class extends j{extendTexture(e,a,t){let r=void 0===a.extensions?void 0:a.extensions.KHR_texture_transform;return r?(void 0!==r.texCoord&&console.warn('glTF: Custom UV sets in "KHR_texture_transform" extension not yet supported.'),void 0===r.offset&&void 0===r.rotation&&void 0===r.scale||((e=e.clone()).needsUpdate=!0,void 0!==r.offset&&e.offset.fromArray(r.offset),void 0!==r.rotation&&(e.rotation=r.rotation),void 0!==r.scale&&e.repeat.fromArray(r.scale)),e):null}},U=class extends j{},L=class extends j{},W="KHR_node_visibility",N=class extends j{extendNode(e,a,r){var i;let s=null==(i=a.extensions)?{}:i;if(s[W]){let a=s[W];"boolean"==typeof a.visible&&(e.visible=a.visible)}return Promise.all([]).then(t.d)}},V=class extends j{},I="KHR_materials_clearcoat",Q=class extends j{extendMaterial(e,r,i){var n;let b=[];if(void 0!==r.material&&(e instanceof a.i||e instanceof s.Ox||e instanceof o.Bo)){let a=null==(n=i.json.materials[r.material].extensions)?{}:n;if(a[I]){let t=a[I];if(void 0!==t.clearcoatFactor&&(e.clearcoat=t.clearcoatFactor),void 0!==t.clearcoatTexture&&b.push(i.createMaterialTexture(t.clearcoatTexture).then(a=>{e.clearcoatMap=a,i.disposeSet.add(a)})),void 0!==t.clearcoatRoughnessFactor&&(e.clearcoatRoughness=t.clearcoatRoughnessFactor),void 0!==t.clearcoatRoughnessTexture&&b.push(i.createMaterialTexture(t.clearcoatRoughnessTexture).then(a=>{e.clearcoatRoughnessMap=a,i.disposeSet.add(a)})),void 0!==t.clearcoatNormalTexture&&(b.push(i.createMaterialTexture(t.clearcoatNormalTexture).then(a=>{e.clearcoatNormalMap=a,i.disposeSet.add(a)})),void 0!==t.clearcoatNormalTexture.scale)){let a=t.clearcoatNormalTexture.scale;e.clearcoatNormalScale=new s.wq(a,a)}}}return Promise.all(b).then(t.d)}},J="KHR_materials_sheen",Y=class extends j{extendMaterial(e,r,i){var n;let b=[];if(void 0!==r.material&&(e instanceof a.i||e instanceof s.Ox||e instanceof o.Bo)){let a=null==(n=i.json.materials[r.material].extensions)?{}:n;if(a[J]){let t=a[J];if(e.sheen=1,void 0!==t.sheenColorFactor){let a=t.sheenColorFactor;e.sheenColor=new s.Es().setRGB(a[0],a[1],a[2])}void 0!==t.sheenRoughnessFactor&&(e.sheenRoughness=t.sheenRoughnessFactor),void 0!==t.sheenColorTexture&&b.push(i.createMaterialTexture(t.sheenColorTexture).then(a=>{a.colorSpace=s.nj,e.sheenColorMap=a,i.disposeSet.add(a)})),void 0!==t.sheenRoughnessTexture&&b.push(i.createMaterialTexture(t.sheenRoughnessTexture).then(a=>{e.sheenRoughnessMap=a,i.disposeSet.add(a)}))}}return Promise.all(b).then(t.d)}},X="KHR_materials_transmission",Z=class extends j{extendMaterial(e,r,i){var n;let b=[];if(void 0!==r.material&&(e instanceof a.i||e instanceof s.Ox||e instanceof o.Bo)){let a=null==(n=i.json.materials[r.material].extensions)?{}:n;if(a[X]){let t=a[X];void 0!==t.transmissionFactor&&(e.transmission=t.transmissionFactor,e.transmission>0&&(e.transparent=!0)),void 0!==t.transmissionTexture&&b.push(i.createMaterialTexture(t.transmissionTexture).then(a=>{e.transmissionMap=a,i.disposeSet.add(a)}))}}return Promise.all(b).then(t.d)}},$="KHR_materials_emissive_strength",ee=class extends j{extendMaterial(e,r,i){var n;if(void 0!==r.material&&(e instanceof a.i||e instanceof s.aV||e instanceof o.Tc)){let a=null==(n=i.json.materials[r.material].extensions)?{}:n;if(a[$]){let t=a[$];void 0!==t.emissiveStrength&&(e.emissiveIntensity=t.emissiveStrength)}}return Promise.all([]).then(t.d)}},ea=function(){var e=new Uint8Array([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,3,2,0,0,5,3,1,0,1,12,1,0,10,22,2,12,0,65,0,65,0,65,0,252,10,0,0,11,7,0,65,0,253,15,26,11]),a=new Uint8Array([32,0,65,2,1,106,34,33,3,128,11,4,13,64,6,253,10,7,15,116,127,5,8,12,40,16,19,54,20,9,27,255,113,17,42,67,24,23,146,148,18,14,22,45,70,69,56,114,101,21,25,63,75,136,108,28,118,29,73,115]);if("object"!=typeof WebAssembly)return{supported:!1};var t,r=WebAssembly.validate(e)?"b9H79TebbbeKl9Gbb9Gvuuuuueu9Giuuub9Geueuikqbbebeedddilve9Weeeviebeoweuec:q;Aekr;leDo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbdY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVblE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtboK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbrL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949Wbwl79IV9RbDq;a9tqlbzik9:evu8Jjjjjbcz9Rhbcbheincbhdcbhiinabcwfadfaicjuaead4ceGglE86bbaialfhiadcefgdcw9hmbkaec:q:yjjbfai86bbaecitc:q1jjbfab8Piw83ibaecefgecjd9hmbkk;d8JlHud97euo978Jjjjjbcj;kb9Rgv8Kjjjjbc9:hodnadcefal0mbcuhoaiRbbc:Ge9hmbavaialfgrad9Rad;8qbbcj;abad9UhoaicefhldnadTmbaoc;WFbGgocjdaocjd6EhwcbhDinaDae9pmeawaeaD9RaDawfae6Egqcsfgoc9WGgkci2hxakcethmaocl4cifcd4hPabaDad2fhscbhzdnincehHalhOcbhAdninaraO9RaP6miavcj;cbfaAak2fhCaOaPfhlcbhidnakc;ab6mbaral9Rc;Gb6mbcbhoinaCaofhidndndndndnaOaoco4fRbbgXciGPlbedibkaipxbbbbbbbbbbbbbbbbpklbxikaialpbblalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklbalclfaYpQbfaKc:q:yjjbfRbbfhlxdkaialpbbwalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklbalcwfaYpQbfaKc:q:yjjbfRbbfhlxekaialpbbbpklbalczfhlkdndndndndnaXcd4ciGPlbedibkaipxbbbbbbbbbbbbbbbbpklzxikaialpbblalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklzalclfaYpQbfaKc:q:yjjbfRbbfhlxdkaialpbbwalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklzalcwfaYpQbfaKc:q:yjjbfRbbfhlxekaialpbbbpklzalczfhlkdndndndndnaXcl4ciGPlbedibkaipxbbbbbbbbbbbbbbbbpklaxikaialpbblalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklaalclfaYpQbfaKc:q:yjjbfRbbfhlxdkaialpbbwalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklaalcwfaYpQbfaKc:q:yjjbfRbbfhlxekaialpbbbpklaalczfhlkdndndndndnaXco4Plbedibkaipxbbbbbbbbbbbbbbbbpkl8WxikaialpbblalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibaXc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spkl8WalclfaYpQbfaXc:q:yjjbfRbbfhlxdkaialpbbwalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibaXc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgXcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spkl8WalcwfaYpQbfaXc:q:yjjbfRbbfhlxekaialpbbbpkl8Walczfhlkaoc;abfhiaocjefak0meaihoaral9Rc;Fb0mbkkdndnaiak9pmbaici4hoinaral9RcK6mdaCaifhXdndndndndnaOaico4fRbbaocoG4ciGPlbedibkaXpxbbbbbbbbbbbbbbbbpklbxikaXalpbblalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLgQcdp:meaQpmbzeHdOiAlCvXoQrLpxiiiiiiiiiiiiiiiip9ogLpxiiiiiiiiiiiiiiiip8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklbalclfaYpQbfaKc:q:yjjbfRbbfhlxdkaXalpbbwalpbbbgQclp:meaQpmbzeHdOiAlCvXoQrLpxssssssssssssssssp9ogLpxssssssssssssssssp8JgQp5b9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibaKc:q:yjjbfpbbbgYaYpmbbbbbbbbbbbbbbbbaQp5e9cjF;8;4;W;G;ab9:9cU1:NgKcitc:q1jjbfpbibp9UpmbedilvorzHOACXQLpPaLaQp9spklbalcwfaYpQbfaKc:q:yjjbfRbbfhlxekaXalpbbbpklbalczfhlkaocdfhoaiczfgiak6mbkkalTmbaAci6hHalhOaAcefgAclSmdxekkcbhlaHceGmdkdnakTmbavcjdfazfhiavazfpbdbhYcbhXinaiavcj;cbfaXfgopblbgLcep9TaLpxeeeeeeeeeeeeeeeegQp9op9Hp9rgLaoakfpblbg8Acep9Ta8AaQp9op9Hp9rg8ApmbzeHdOiAlCvXoQrLgEaoamfpblbg3cep9Ta3aQp9op9Hp9rg3aoaxfpblbg5cep9Ta5aQp9op9Hp9rg5pmbzeHdOiAlCvXoQrLg8EpmbezHdiOAlvCXorQLgQaQpmbedibedibedibediaYp9UgYp9AdbbaiadfgoaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaoadfgoaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaoadfgoaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaoadfgoaYaEa8EpmwDKYqk8AExm35Ps8E8FgQaQpmbedibedibedibedip9UgYp9AdbbaoadfgoaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaoadfgoaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaoadfgoaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaoadfgoaYaLa8ApmwKDYq8AkEx3m5P8Es8FgLa3a5pmwKDYq8AkEx3m5P8Es8Fg8ApmbezHdiOAlvCXorQLgQaQpmbedibedibedibedip9UgYp9AdbbaoadfgoaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaoadfgoaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaoadfgoaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaoadfgoaYaLa8ApmwDKYqk8AExm35Ps8E8FgQaQpmbedibedibedibedip9UgYp9AdbbaoadfgoaYaQaQpmlvorlvorlvorlvorp9UgYp9AdbbaoadfgoaYaQaQpmwDqkwDqkwDqkwDqkp9UgYp9AdbbaoadfgoaYaQaQpmxmPsxmPsxmPsxmPsp9UgYp9AdbbaoadfhiaXczfgXak6mbkkazclfgzad6mbkasavcjdfaqad2;8qbbavavcjdfaqcufad2fad;8qbbaqaDfhDc9:hoalmexikkc9:hoxekcbc99aral9Radcaadca0ESEhokavcj;kbf8Kjjjjbaokwbz:bjjjbk;tzeHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgDce0mbavc;abfcFecje;8kbavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhqaicefgwarfhodnaeTmbcmcsaDceSEhkcbhxcbhmcbhrcbhicbhlindnaoaq9nmbc9:hoxikdndnawRbbgDc;Ve0mbavc;abfalaDcu7gPcl4fcsGcitfgsydlhzasydbhHdnaDcsGgDak9pmbavaiaPfcsGcdtfydbaxaDEhsaDThDdndnadcd9hmbabarcetfgPaH87ebaPcdfaz87ebaPclfas87ebxekabarcdtfgPaHBdbaPclfazBdbaPcwfasBdbkaxaDfhxavc;abfalcitfgPasBdbaPazBdlavaicdtfasBdbavc;abfalcefcsGglcitfgPaHBdbaPasBdlaiaDfhialcefhlxdkdndnaDcsSmbamaDfaDc987fcefhmxekaocefhDao8SbbgscFeGhPdndnascu9mmbaDhoxekaocvfhoaPcFbGhPcrhsdninaD8SbbgOcFbGastaPVhPaOcu9kmeaDcefhDascrfgsc8J9hmbxdkkaDcefhokaPce4cbaPceG9R7amfhmkdndnadcd9hmbabarcetfgDaH87ebaDcdfaz87ebaDclfam87ebxekabarcdtfgDaHBdbaDclfazBdbaDcwfamBdbkavc;abfalcitfgDamBdbaDazBdlavaicdtfamBdbavc;abfalcefcsGglcitfgDaHBdbaDamBdlaicefhialcefhlxekdnaDcpe0mbaxcefgOavaiaqaDcsGfRbbgscl49RcsGcdtfydbascz6gPEhDavaias9RcsGcdtfydbaOaPfgzascsGgOEhsaOThOdndnadcd9hmbabarcetfgHax87ebaHcdfaD87ebaHclfas87ebxekabarcdtfgHaxBdbaHclfaDBdbaHcwfasBdbkavaicdtfaxBdbavc;abfalcitfgHaDBdbaHaxBdlavaicefgicsGcdtfaDBdbavc;abfalcefcsGcitfgHasBdbaHaDBdlavaiaPfcsGgicdtfasBdbavc;abfalcdfcsGglcitfgDaxBdbaDasBdlalcefhlaiaOfhiazaOfhxxekaxcbaoRbbgHEgAaDc;:eSgDfhzaHcsGhCaHcl4hXdndnaHcs0mbazcefhOxekazhOavaiaX9RcsGcdtfydbhzkdndnaCmbaOcefhxxekaOhxavaiaH9RcsGcdtfydbhOkdndnaDTmbaocefhDxekaocdfhDao8SbegPcFeGhsdnaPcu9kmbaocofhAascFbGhscrhodninaD8SbbgPcFbGaotasVhsaPcu9kmeaDcefhDaocrfgoc8J9hmbkaAhDxekaDcefhDkasce4cbasceG9R7amfgmhAkdndnaXcsSmbaDhsxekaDcefhsaD8SbbgocFeGhPdnaocu9kmbaDcvfhzaPcFbGhPcrhodninas8SbbgDcFbGaotaPVhPaDcu9kmeascefhsaocrfgoc8J9hmbkazhsxekascefhskaPce4cbaPceG9R7amfgmhzkdndnaCcsSmbashoxekascefhoas8SbbgDcFeGhPdnaDcu9kmbascvfhOaPcFbGhPcrhDdninao8SbbgscFbGaDtaPVhPascu9kmeaocefhoaDcrfgDc8J9hmbkaOhoxekaocefhokaPce4cbaPceG9R7amfgmhOkdndnadcd9hmbabarcetfgDaA87ebaDcdfaz87ebaDclfaO87ebxekabarcdtfgDaABdbaDclfazBdbaDcwfaOBdbkavc;abfalcitfgDazBdbaDaABdlavaicdtfaABdbavc;abfalcefcsGcitfgDaOBdbaDazBdlavaicefgicsGcdtfazBdbavc;abfalcdfcsGcitfgDaABdbaDaOBdlavaiaHcz6aXcsSVfgicsGcdtfaOBdbaiaCTaCcsSVfhialcifhlkawcefhwalcsGhlaicsGhiarcifgrae6mbkkcbc99aoaqSEhokavc;aef8Kjjjjbaok:flevu8Jjjjjbcz9Rhvc9:hodnaecvfal0mbcuhoaiRbbc;:eGc;qe9hmbav9cb83iwaicefhraialfc98fhwdnaeTmbdnadcdSmbcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcdtfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfglBdbaoalBdbaDcefgDae9hmbxdkkcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcetfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfgl87ebaoalBdbaDcefgDae9hmbkkcbc99arawSEhokaok:wPliuo97eue978Jjjjjbca9Rhiaec98Ghldndnadcl9hmbdnalTmbcbhvabhdinadadpbbbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDpxbbbbbbbbbbbbbbbbp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpkbbadczfhdavclfgval6mbkkalae9pmeaipxbbbbbbbbbbbbbbbbgqpklbaiabalcdtfgdaeciGglcdtgv;8qbbdnalTmbaiaipblbgocKp:RecKp:Sep;6egraocwp:RecKp:Sep;6earp;Geaoczp:RecKp:Sep;6egwp;Gep;Kep;LegDaqp:2egqarpxbbbjbbbjbbbjbbbjgkp9op9rp;Kegrpxbb;:9cbb;:9cbb;:9cbb;:9cararp;MeaDaDp;Meawaqawakp9op9rp;Kegrarp;Mep;Kep;Kep;Jep;Negwp;Mepxbbn0bbn0bbn0bbn0gqp;KepxFbbbFbbbFbbbFbbbp9oaopxbbbFbbbFbbbFbbbFp9op9qarawp;Meaqp;Kecwp:RepxbFbbbFbbbFbbbFbbp9op9qaDawp;Meaqp;Keczp:RepxbbFbbbFbbbFbbbFbp9op9qpklbkadaiav;8qbbskdnalTmbcbhvabhdinadczfgxaxpbbbgopxbbbbbbFFbbbbbbFFgkp9oadpbbbgDaopmlvorxmPsCXQL358E8FpxFubbFubbFubbFubbp9op;6eaDaopmbediwDqkzHOAKY8AEgoczp:Sep;6egrp;Geaoczp:Reczp:Sep;6egwp;Gep;Kep;Legopxb;:FSb;:FSb;:FSb;:FSawaopxbbbbbbbbbbbbbbbbp:2egqawpxbbbjbbbjbbbjbbbjgmp9op9rp;Kegwawp;Meaoaop;Mearaqaramp9op9rp;Kegoaop;Mep;Kep;Kep;Jep;Negrp;Mepxbbn0bbn0bbn0bbn0gqp;Keczp:Reawarp;Meaqp;KepxFFbbFFbbFFbbFFbbp9op9qgwaoarp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogopmwDKYqk8AExm35Ps8E8Fp9qpkbbadaDakp9oawaopmbezHdiOAlvCXorQLp9qpkbbadcafhdavclfgval6mbkkalae9pmbaiaeciGgvcitgdfcbcaad9R;8kbaiabalcitfglad;8qbbdnavTmbaiaipblzgopxbbbbbbFFbbbbbbFFgkp9oaipblbgDaopmlvorxmPsCXQL358E8FpxFubbFubbFubbFubbp9op;6eaDaopmbediwDqkzHOAKY8AEgoczp:Sep;6egrp;Geaoczp:Reczp:Sep;6egwp;Gep;Kep;Legopxb;:FSb;:FSb;:FSb;:FSawaopxbbbbbbbbbbbbbbbbp:2egqawpxbbbjbbbjbbbjbbbjgmp9op9rp;Kegwawp;Meaoaop;Mearaqaramp9op9rp;Kegoaop;Mep;Kep;Kep;Jep;Negrp;Mepxbbn0bbn0bbn0bbn0gqp;Keczp:Reawarp;Meaqp;KepxFFbbFFbbFFbbFFbbp9op9qgwaoarp;Meaqp;KepxFFbbFFbbFFbbFFbbp9ogopmwDKYqk8AExm35Ps8E8Fp9qpklzaiaDakp9oawaopmbezHdiOAlvCXorQLp9qpklbkalaiad;8qbbkk;4wllue97euv978Jjjjjbc8W9Rhidnaec98GglTmbcbhvabhoinaiaopbbbgraoczfgwpbbbgDpmlvorxmPsCXQL358E8Fgqczp:Segkclp:RepklbaopxbbjZbbjZbbjZbbjZpx;Zl81Z;Zl81Z;Zl81Z;Zl81Zakpxibbbibbbibbbibbbp9qp;6ep;NegkaraDpmbediwDqkzHOAKY8AEgrczp:Reczp:Sep;6ep;MegDaDp;Meakarczp:Sep;6ep;Megxaxp;Meakaqczp:Reczp:Sep;6ep;Megqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jepxb;:FSb;:FSb;:FSb;:FSgkp;Mepxbbn0bbn0bbn0bbn0grp;KepxFFbbFFbbFFbbFFbbgmp9oaxakp;Mearp;Keczp:Rep9qgxaqakp;Mearp;Keczp:ReaDakp;Mearp;Keamp9op9qgkpmbezHdiOAlvCXorQLgrp5baipblbpEb:T:j83ibaocwfarp5eaipblbpEe:T:j83ibawaxakpmwDKYqk8AExm35Ps8E8Fgkp5baipblbpEd:T:j83ibaocKfakp5eaipblbpEi:T:j83ibaocafhoavclfgval6mbkkdnalae9pmbaiaeciGgvcitgofcbcaao9R;8kbaiabalcitfgwao;8qbbdnavTmbaiaipblbgraipblzgDpmlvorxmPsCXQL358E8Fgqczp:Segkclp:RepklaaipxbbjZbbjZbbjZbbjZpx;Zl81Z;Zl81Z;Zl81Z;Zl81Zakpxibbbibbbibbbibbbp9qp;6ep;NegkaraDpmbediwDqkzHOAKY8AEgrczp:Reczp:Sep;6ep;MegDaDp;Meakarczp:Sep;6ep;Megxaxp;Meakaqczp:Reczp:Sep;6ep;Megqaqp;Mep;Kep;Kep;Lepxbbbbbbbbbbbbbbbbp:4ep;Jepxb;:FSb;:FSb;:FSb;:FSgkp;Mepxbbn0bbn0bbn0bbn0grp;KepxFFbbFFbbFFbbFFbbgmp9oaxakp;Mearp;Keczp:Rep9qgxaqakp;Mearp;Keczp:ReaDakp;Mearp;Keamp9op9qgkpmbezHdiOAlvCXorQLgrp5baipblapEb:T:j83ibaiarp5eaipblapEe:T:j83iwaiaxakpmwDKYqk8AExm35Ps8E8Fgkp5baipblapEd:T:j83izaiakp5eaipblapEi:T:j83iKkawaiao;8qbbkk:Pddiue978Jjjjjbc;ab9Rhidnadcd4ae2glc98GgvTmbcbheabhdinadadpbbbgocwp:Recwp:Sep;6eaocep:SepxbbjZbbjZbbjZbbjZp:UepxbbjFbbjFbbjFbbjFp9op;Mepkbbadczfhdaeclfgeav6mbkkdnaval9pmbaialciGgecdtgdVcbc;abad9R;8kbaiabavcdtfgvad;8qbbdnaeTmbaiaipblbgocwp:Recwp:Sep;6eaocep:SepxbbjZbbjZbbjZbbjZp:UepxbbjFbbjFbbjFbbjFp9op;Mepklbkavaiad;8qbbkk9teiucbcbydj1jjbgeabcifc98GfgbBdj1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaikkkebcjwklz9Tbb":"b9H79Tebbbe8Fv9Gbb9Gvuuuuueu9Giuuub9Geueu9Giuuueuikqbeeedddillviebeoweuec:q;iekr;leDo9TW9T9VV95dbH9F9F939H79T9F9J9H229F9Jt9VV7bb8A9TW79O9V9Wt9F9KW9J9V9KW9wWVtW949c919M9MWVbeY9TW79O9V9Wt9F9KW9J9V9KW69U9KW949c919M9MWVbdE9TW79O9V9Wt9F9KW9J9V9KW69U9KW949tWG91W9U9JWbiL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9p9JtblK9TW79O9V9Wt9F9KW9J9V9KWS9P2tWV9r919HtbvL9TW79O9V9Wt9F9KW9J9V9KWS9P2tWVT949Wbol79IV9Rbrq:78Yqdbk:qzezu8Jjjjjbcj;eb9Rgv8Kjjjjbc9:hodnadcefal0mbcuhoaiRbbc:Ge9hmbavaialfgrad9Radz1jjjbhwcj;abad9UhlaicefhodnadTmbalc;WFbGglcjdalcjd6EhDcbhqinaqae9pmeaDaeaq9RaqaDfae6Egkcsfglcl4cifcd4hxdndndndnalc9WGgmTmbcbhPcehsawcjdfhzaohHinaraH9Rax6midnaraHaxfgo9RcK6mbczhlinalgic9Wfglawcj;cbffhOdndndndndnaHalco4fRbbalci4coG4ciGPlbedibkaO9cb83ibaOcwf9cb83ibxikaOaoRblaoRbbgAco4glalciSgCE86bbawcj;cbfaifglcGfaoclfaCfgORbbaAcl4ciGgCaCciSgCE86bbalcVfaOaCfgORbbaAcd4ciGgCaCciSgCE86bbalc7faOaCfgORbbaAciGgAaAciSgAE86bbalctfaOaAfgARbbaoRbegOco4gCaCciSgCE86bbalc91faAaCfgARbbaOcl4ciGgCaCciSgCE86bbalc4faAaCfgARbbaOcd4ciGgCaCciSgCE86bbalc93faAaCfgARbbaOciGgOaOciSgOE86bbalc94faAaOfgARbbaoRbdgOco4gCaCciSgCE86bbalc95faAaCfgARbbaOcl4ciGgCaCciSgCE86bbalc96faAaCfgARbbaOcd4ciGgCaCciSgCE86bbalc97faAaCfgARbbaOciGgOaOciSgOE86bbalc98faAaOfgORbbaoRbigoco4gAaAciSgAE86bbalc99faOaAfgORbbaocl4ciGgAaAciSgAE86bbalc9:faOaAfgORbbaocd4ciGgAaAciSgAE86bbalcufaOaAfglRbbaociGgoaociSgoE86bbalaofhoxdkaOaoRbwaoRbbgAcl4glalcsSgCE86bbawcj;cbfaifglcGfaocwfaCfgORbbaAcsGgAaAcsSgAE86bbalcVfaOaAfgORbbaoRbegAcl4gCaCcsSgCE86bbalc7faOaCfgORbbaAcsGgAaAcsSgAE86bbalctfaOaAfgORbbaoRbdgAcl4gCaCcsSgCE86bbalc91faOaCfgORbbaAcsGgAaAcsSgAE86bbalc4faOaAfgORbbaoRbigAcl4gCaCcsSgCE86bbalc93faOaCfgORbbaAcsGgAaAcsSgAE86bbalc94faOaAfgORbbaoRblgAcl4gCaCcsSgCE86bbalc95faOaCfgORbbaAcsGgAaAcsSgAE86bbalc96faOaAfgORbbaoRbvgAcl4gCaCcsSgCE86bbalc97faOaCfgORbbaAcsGgAaAcsSgAE86bbalc98faOaAfgORbbaoRbogAcl4gCaCcsSgCE86bbalc99faOaCfgORbbaAcsGgAaAcsSgAE86bbalc9:faOaAfgORbbaoRbrgocl4gAaAcsSgAE86bbalcufaOaAfglRbbaocsGgoaocsSgoE86bbalaofhoxekaOao8Pbb83bbaOcwfaocwf8Pbb83bbaoczfhokdnaiam9pmbaiczfhlarao9RcL0mekkaiam6miaoTmidnakTmbawaPfRbbhOawcj;cbfhlazhiakhHinaialRbbgAce4cbaAceG9R7aOfgO86bbaiadfhialcefhlaHcufgHmbkkazcefhzaPcefgPad6hsaohHaPad9hmexvkkcbhoasceGmdxikaoaxad2fhPdnakTmbcbhmcehsawcjdfhCinarao9Rax6miaoTmdaoaxfhoawamfRbbhOawcj;cbfhlaChiakhHinaialRbbgAce4cbaAceG9R7aOfgO86bbaiadfhialcefhlaHcufgHmbkaCcefhCamcefgmad6hsamad9hmbkaPhoxikcbhlcehsinarao9Rax6mdaoTmeaoaxfhoalcefglad6hsadal9hmbkaPhoxdkcbhoasceGTmekc9:hoxikabaqad2fawcjdfakad2z1jjjb8Aawawcjdfakcufad2fadz1jjjb8Aakaqfhqaombkc9:hoxekcbc99arao9Radcaadca0ESEhokavcj;ebf8Kjjjjbaok;xzeHu8Jjjjjbc;ae9Rgv8Kjjjjbc9:hodnaeci9UgrcHfal0mbcuhoaiRbbgwc;WeGc;Ge9hmbawcsGgDce0mbavc;abfcFecjez:jjjjb8AavcUf9cu83ibavc8Wf9cu83ibavcyf9cu83ibavcaf9cu83ibavcKf9cu83ibavczf9cu83ibav9cu83iwav9cu83ibaialfc9WfhqaicefgwarfhodnaeTmbcmcsaDceSEhkcbhxcbhmcbhrcbhicbhlindnaoaq9nmbc9:hoxikdndnawRbbgDc;Ve0mbavc;abfalaDcu7gPcl4fcsGcitfgsydlhzasydbhHdnaDcsGgDak9pmbavaiaPfcsGcdtfydbaxaDEhsaDThDdndnadcd9hmbabarcetfgPaH87ebaPcdfaz87ebaPclfas87ebxekabarcdtfgPaHBdbaPclfazBdbaPcwfasBdbkaxaDfhxavc;abfalcitfgPasBdbaPazBdlavaicdtfasBdbavc;abfalcefcsGglcitfgPaHBdbaPasBdlaiaDfhialcefhlxdkdndnaDcsSmbamaDfaDc987fcefhmxekaocefhDao8SbbgscFeGhPdndnascu9mmbaDhoxekaocvfhoaPcFbGhPcrhsdninaD8SbbgOcFbGastaPVhPaOcu9kmeaDcefhDascrfgsc8J9hmbxdkkaDcefhokaPce4cbaPceG9R7amfhmkdndnadcd9hmbabarcetfgDaH87ebaDcdfaz87ebaDclfam87ebxekabarcdtfgDaHBdbaDclfazBdbaDcwfamBdbkavc;abfalcitfgDamBdbaDazBdlavaicdtfamBdbavc;abfalcefcsGglcitfgDaHBdbaDamBdlaicefhialcefhlxekdnaDcpe0mbaxcefgOavaiaqaDcsGfRbbgscl49RcsGcdtfydbascz6gPEhDavaias9RcsGcdtfydbaOaPfgzascsGgOEhsaOThOdndnadcd9hmbabarcetfgHax87ebaHcdfaD87ebaHclfas87ebxekabarcdtfgHaxBdbaHclfaDBdbaHcwfasBdbkavaicdtfaxBdbavc;abfalcitfgHaDBdbaHaxBdlavaicefgicsGcdtfaDBdbavc;abfalcefcsGcitfgHasBdbaHaDBdlavaiaPfcsGgicdtfasBdbavc;abfalcdfcsGglcitfgDaxBdbaDasBdlalcefhlaiaOfhiazaOfhxxekaxcbaoRbbgHEgAaDc;:eSgDfhzaHcsGhCaHcl4hXdndnaHcs0mbazcefhOxekazhOavaiaX9RcsGcdtfydbhzkdndnaCmbaOcefhxxekaOhxavaiaH9RcsGcdtfydbhOkdndnaDTmbaocefhDxekaocdfhDao8SbegPcFeGhsdnaPcu9kmbaocofhAascFbGhscrhodninaD8SbbgPcFbGaotasVhsaPcu9kmeaDcefhDaocrfgoc8J9hmbkaAhDxekaDcefhDkasce4cbasceG9R7amfgmhAkdndnaXcsSmbaDhsxekaDcefhsaD8SbbgocFeGhPdnaocu9kmbaDcvfhzaPcFbGhPcrhodninas8SbbgDcFbGaotaPVhPaDcu9kmeascefhsaocrfgoc8J9hmbkazhsxekascefhskaPce4cbaPceG9R7amfgmhzkdndnaCcsSmbashoxekascefhoas8SbbgDcFeGhPdnaDcu9kmbascvfhOaPcFbGhPcrhDdninao8SbbgscFbGaDtaPVhPascu9kmeaocefhoaDcrfgDc8J9hmbkaOhoxekaocefhokaPce4cbaPceG9R7amfgmhOkdndnadcd9hmbabarcetfgDaA87ebaDcdfaz87ebaDclfaO87ebxekabarcdtfgDaABdbaDclfazBdbaDcwfaOBdbkavc;abfalcitfgDazBdbaDaABdlavaicdtfaABdbavc;abfalcefcsGcitfgDaOBdbaDazBdlavaicefgicsGcdtfazBdbavc;abfalcdfcsGcitfgDaABdbaDaOBdlavaiaHcz6aXcsSVfgicsGcdtfaOBdbaiaCTaCcsSVfhialcifhlkawcefhwalcsGhlaicsGhiarcifgrae6mbkkcbc99aoaqSEhokavc;aef8Kjjjjbaok:flevu8Jjjjjbcz9Rhvc9:hodnaecvfal0mbcuhoaiRbbc;:eGc;qe9hmbav9cb83iwaicefhraialfc98fhwdnaeTmbdnadcdSmbcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcdtfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfglBdbaoalBdbaDcefgDae9hmbxdkkcbhDindnaraw6mbc9:skarcefhoar8SbbglcFeGhidndnalcu9mmbaohrxekarcvfhraicFbGhicrhldninao8SbbgdcFbGaltaiVhiadcu9kmeaocefhoalcrfglc8J9hmbxdkkaocefhrkabaDcetfaic8Etc8F91aicd47avcwfaiceGcdtVgoydbfgl87ebaoalBdbaDcefgDae9hmbkkcbc99arawSEhokaok:Lvoeue99dud99eud99dndnadcl9hmbaeTmeindndnabcdfgd8Sbb:Yab8Sbbgi:Ygl:l:tabcefgv8Sbbgo:Ygr:l:tgwJbb;:9cawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai86bbdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad86bbdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad86bbabclfhbaecufgembxdkkaeTmbindndnabclfgd8Ueb:Yab8Uebgi:Ygl:l:tabcdfgv8Uebgo:Ygr:l:tgwJb;:FSawawNJbbbbawawJbbbb9GgDEgq:mgkaqaicb9iEalMgwawNakaqaocb9iEarMgqaqNMM:r:vglNJbbbZJbbb:;aDEMgr:lJbbb9p9DTmbar:Ohixekcjjjj94hikadai87ebdndnaqalNJbbbZJbbb:;aqJbbbb9GEMgq:lJbbb9p9DTmbaq:Ohdxekcjjjj94hdkavad87ebdndnawalNJbbbZJbbb:;awJbbbb9GEMgw:lJbbb9p9DTmbaw:Ohdxekcjjjj94hdkabad87ebabcwfhbaecufgembkkk;siliui99iue99dnaeTmbcbhiabhlindndnJ;Zl81Zalcof8UebgvciV:Y:vgoal8Ueb:YNgrJb;:FSNJbbbZJbbb:;arJbbbb9GEMgw:lJbbb9p9DTmbaw:OhDxekcjjjj94hDkalclf8Uebhqalcdf8UebhkabavcefciGaiVcetfaD87ebdndnaoak:YNgwJb;:FSNJbbbZJbbb:;awJbbbb9GEMgx:lJbbb9p9DTmbax:Ohkxekcjjjj94hkkabavcdfciGaiVcetfak87ebdndnaoaq:YNgoJb;:FSNJbbbZJbbb:;aoJbbbb9GEMgx:lJbbb9p9DTmbax:Ohqxekcjjjj94hqkabavcufciGaiVcetfaq87ebdndnJbbjZararN:tawawN:taoaoN:tgrJbbbbarJbbbb9GE:rJb;:FSNJbbbZMgr:lJbbb9p9DTmbar:Ohqxekcjjjj94hqkabavciGaiVcetfaq87ebalcwfhlaiclfhiaecufgembkkk9mbdnadcd4ae2gdTmbinababydbgecwtcw91:Yaece91cjjj;8ifcjjj98G::NUdbabclfhbadcufgdmbkkk9teiucbcbydj1jjbgeabcifc98GfgbBdj1jjbdndnabZbcztgd9nmbcuhiabad9RcFFifcz4nbcuSmekaehikaik;LeeeudndnaeabVciGTmbabhixekdndnadcz9pmbabhixekabhiinaiaeydbBdbaiclfaeclfydbBdbaicwfaecwfydbBdbaicxfaecxfydbBdbaeczfheaiczfhiadc9Wfgdcs0mbkkadcl6mbinaiaeydbBdbaeclfheaiclfhiadc98fgdci0mbkkdnadTmbinaiaeRbb86bbaicefhiaecefheadcufgdmbkkabk;aeedudndnabciGTmbabhixekaecFeGc:b:c:ew2hldndnadcz9pmbabhixekabhiinaialBdbaicxfalBdbaicwfalBdbaiclfalBdbaiczfhiadc9Wfgdcs0mbkkadcl6mbinaialBdbaiclfhiadc98fgdci0mbkkdnadTmbinaiae86bbaicefhiadcufgdmbkkabkkkebcjwklz9Kbb",i=WebAssembly.instantiate(s(r),{}).then(function(e){(t=e.instance).exports.__wasm_call_ctors()});function s(e){for(var t=new Uint8Array(e.length),r=0;r<e.length;++r){var i=e.charCodeAt(r);t[r]=i>96?i-97:i>64?i-39:i+4}for(var s=0,r=0;r<e.length;++r)t[s++]=t[r]<60?a[t[r]]:(t[r]-60)*64+t[++r];return t.buffer.slice(0,s)}function o(e,a,r,i,s,o){var n=t.exports.sbrk,b=r+3&-4,c=n(b*i),l=n(s.length),d=new Uint8Array(t.exports.memory.buffer);d.set(s,l);var p=e(c,r,i,l,s.length);if(0==p&&o&&o(c,b,i),a.set(d.subarray(c,c+r*i)),n(c-n(0)),0!=p)throw Error("Malformed buffer data: "+p)}var n={NONE:"",OCTAHEDRAL:"meshopt_decodeFilterOct",QUATERNION:"meshopt_decodeFilterQuat",EXPONENTIAL:"meshopt_decodeFilterExp"},b={ATTRIBUTES:"meshopt_decodeVertexBuffer",TRIANGLES:"meshopt_decodeIndexBuffer",INDICES:"meshopt_decodeIndexSequence"},c=[],l=0;function d(e){i.then(function(){var a=e.data;try{var r=new Uint8Array(a.count*a.size);o(t.exports[a.mode],r,a.count,a.size,a.source,t.exports[a.filter]),self.postMessage({id:a.id,count:a.count,action:"resolve",value:r},[r.buffer])}catch(e){self.postMessage({id:a.id,count:a.count,action:"reject",value:e})}})}return{ready:i,supported:!0,useWorkers:function(e){for(var a="var instance; var ready = WebAssembly.instantiate(new Uint8Array(["+new Uint8Array(s(r))+"]), {}).then(function(result) { instance = result.instance; instance.exports.__wasm_call_ctors(); });self.onmessage = workerProcess;"+o.toString()+d.toString(),t=new Blob([a],{type:"text/javascript"}),i=URL.createObjectURL(t),n=0;n<e;++n)c[n]=function(e){var a={object:new Worker(e),pending:0,requests:{}};return a.object.onmessage=function(e){var t=e.data;a.pending-=t.count,a.requests[t.id][t.action](t.value),delete a.requests[t.id]},a}(i);URL.revokeObjectURL(i)},decodeVertexBuffer:function(e,a,r,i,s){o(t.exports.meshopt_decodeVertexBuffer,e,a,r,i,t.exports[n[s]])},decodeIndexBuffer:function(e,a,r,i){o(t.exports.meshopt_decodeIndexBuffer,e,a,r,i)},decodeIndexSequence:function(e,a,r,i){o(t.exports.meshopt_decodeIndexSequence,e,a,r,i)},decodeGltfBuffer:function(e,a,r,i,s,c){o(t.exports[b[s]],e,a,r,i,t.exports[n[c]])},decodeGltfBufferAsync:function(e,a,r,s,d){return c.length>0?function(e,a,t,r,i){for(var s=c[0],o=1;o<c.length;++o)c[o].pending<s.pending&&(s=c[o]);return new Promise(function(o,n){var b=new Uint8Array(t),c=l++;s.pending+=e,s.requests[c]={resolve:o,reject:n},s.object.postMessage({id:c,count:e,size:a,source:b,mode:r,filter:i},[b.buffer])})}(e,a,r,b[s],n[d]):i.then(function(){var i=new Uint8Array(e*a);return o(t.exports[b[s]],i,e,a,r,t.exports[n[d]]),i})}}}(),et="EXT_meshopt_compression",er="EXT_texture_webp",ei="CESIUM_RTC",es={KHR_binary_glTF:S,KHR_draco_mesh_compression:D,KHR_texture_basisu:q,KHR_texture_transform:H,KHR_mesh_quantization:U,KHR_materials_unlit:L,KHR_node_visibility:N,KHR_animation_pointer:V,KHR_materials_clearcoat:Q,KHR_materials_sheen:Y,KHR_materials_transmission:Z,KHR_materials_emissive_strength:ee,EXT_meshopt_compression:class extends j{loadBufferView(e,a){let t=a.json,r=t.bufferViews[e];if(!r.extensions||!r.extensions[et])return null;{let e=r.extensions[et],i=a.loadBuffer(e.buffer);if(!ea.supported){if(t.extensionsRequired&&t.extensionsRequired.indexOf(et)>=0)throw Error("THREE.GLTFLoader: setMeshoptDecoder must be called before loading compressed files");return null}return Promise.all([i,ea.ready]).then(([a])=>{let t=e.byteOffset||0,r=e.byteLength||0,i=e.count,s=e.byteStride,o=new ArrayBuffer(i*s),n=new Uint8Array(a,t,r);return ea.decodeGltfBuffer(new Uint8Array(o),i,s,n,e.mode,e.filter),o})}}},EXT_texture_webp:class extends j{constructor(){super(...arguments),this.supportsWep=!1}prepare(e){return(0,i.t)().then(e=>{this.supportsWep=e.webp})}loadTexture(e,a){let t=a.json.textures[e];if(!t.extensions||!t.extensions[er]||!this.supportsWep)return null;let r=t.extensions[er];return a.loadImage(r.source).then(e=>{let r=new s.Sk(e);r.needsUpdate=!0,r.flipY=!1,t.name&&(r.name=t.name);let i=(a.json.samplers||{})[t.sampler]||{};return r.magFilter=d[i.magFilter]||s.VV,r.minFilter=d[i.minFilter]||s.Q4,r.wrapS=p[i.wrapS]||s.FP,r.wrapT=p[i.wrapT]||s.FP,r.onUpdate=function(){e.close()},r})}},CESIUM_RTC:class extends j{emitResult(e,a){if(a.json.extensions[ei]&&a.json.extensions[ei].center){let t=a.json.extensions[ei].center;e.CESIUM_RTC={center:new s.cE().fromArray(t)}}}},REALSEE_materials_lightmap:class extends j{extendMaterial(e,a,t){var r;let i=[];if(t.json.materials&&void 0!==a.material){let s=null==(r=t.json.materials[a.material].extensions)?void 0:r.REALSEE_materials_lightmap;s&&(void 0!==s.lightMapTexture&&i.push(t.createMaterialTexture(s.lightMapTexture).then(a=>{e.lightMap=a})),void 0!==s.lightMapIntensity&&(e.lightMapIntensity=s.lightMapIntensity))}return Promise.all(i).then(()=>{})}},KHR_gaussian_splatting:class extends j{loadMeshPrimitive(e,a,t){var r;let i=null==(r=a.extensions)?void 0:r.KHR_gaussian_splatting;return i?this.loadGaussianSplating(i,t):null}loadGaussianSplating(e,a){return(0,n.W)(this,void 0,void 0,function*(){if("extensions"in e&&e.extensions.KHR_gaussian_splatting_compression_spz_2){let t=a.extensions.KHR_gaussian_splatting_compression_spz_2;if(t)return t.load(e.extensions.KHR_gaussian_splatting_compression_spz_2,a)}if("compression"in e&&"KHR_gaussian_splatting_compression_spz"===e.compression.extension){let t=a.extensions.KHR_gaussian_splatting_compression_spz;if(t)return t.load({bufferView:e.bufferView},a)}return Promise.resolve(new s.sy)})}},KHR_gaussian_splatting_compression_spz:class extends j{load(e,a){return(0,n.W)(this,void 0,void 0,function*(){let{bufferView:t}=e;return a.loadBufferView(t).then(e=>this.loadSpz(new Uint8Array(e)))})}loadSpz(a){return(0,n.W)(this,void 0,void 0,function*(){return Promise.resolve().then(()=>e.A(46327)).then(({parseSpz:e})=>e(a)).then(e=>(e.applyMatrix4(t.i),e.updateMatrix(),e.updateMatrixWorld(!0),e.transformChanged=!0,e))})}},KHR_gaussian_splatting_compression_spz_2:class extends j{constructor(){super()}load(e,a){return(0,n.W)(this,void 0,void 0,function*(){let{bufferView:t}=e;return a.loadBufferView(t).then(e=>this.loadSpz(new Uint8Array(e)))})}loadSpz(a){return(0,n.W)(this,void 0,void 0,function*(){return Promise.resolve().then(()=>e.A(46327)).then(({parseSpz:e})=>e(a)).then(e=>(e.applyMatrix4(t.i),e.updateMatrix(),e.updateMatrixWorld(!0),e.transformChanged=!0,e))})}}};e.s(["a",0,b,"i",0,c,"n",0,G,"r",0,E,"t",0,function(e,a){var t,r,i;let s={},o,n;if("string"==typeof e)n=e;else if(es.KHR_binary_glTF.getMagic(e)===es.KHR_binary_glTF.HEADER_MAGIC){o=new es.KHR_binary_glTF;try{o.loadGlbBinary(e)}catch(e){return Promise.reject(e)}s.KHR_binary_glTF=o,n=o.content}else n=c(new Uint8Array(e));let b=JSON.parse(n);if(a.jsonModify&&(b=a.jsonModify(b)),void 0===b.asset||2>Number(b.asset.version[0]))return Promise.reject(Error("glTF: Unsupported asset. glTF versions >=2.0 are supported."));if(b.extensionsUsed){let e=b.extensionsRequired||[];for(let a=0;a<b.extensionsUsed.length;a++){let t=b.extensionsUsed[a];s[t]||(es[t]?s[t]=new es[t]:e.indexOf(t)>=0&&console.warn('glTF: Unknown extension "'+t+'".'))}}return new T(b,s,{copyUV2:null!=(t=a.copyUV2)&&t,resourcePath:null==(r=a.resourcePath)?"":r,search:null==(i=a.search)?"":i,fetcher:a.fetcher}).parse().then(e=>(o&&o.clear(),e))}])}]);

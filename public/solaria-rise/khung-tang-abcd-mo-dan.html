@@ -149,13 +149,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--vang);outline-offse
 @media (max-height:500px){#thap{top:76px} #mb{top:76px;max-height:none} #the,#the.tren{max-height:calc(100% - 96px)} #duoi button{flex-direction:row} :root{--nav-h:40px}}
 @media (hover:none){#nhan{transform:translate(-50%,-120%)}}
 </style>
+<link rel="stylesheet" href="ho-so-can.css?v=20261217">
+<link rel="stylesheet" href="nen-giay.css?v=1">
+<link rel="stylesheet" href="chon-tang-mobile.css?v=20261217-1">
 </head>
-<body>
+<body class="sr-overview">
 <div id="pano"></div>
 
 <div id="dau">
   <a id="ve" class="kinh" href="https://waterpoint.era.com.vn/" title="Về trang Waterpoint">‹ Waterpoint</a>
-  <div id="hieu" class="kinh"><img src="anh/logo-era.png" alt="ERA Vietnam"><div><b>SOLARIA RISE</b><small>WATERPOINT · ERA VIETNAM</small></div></div>
+  <div id="hieu" class="kinh"><div><b>SOLARIA RISE</b><small>WATERPOINT · ERA VIETNAM</small></div></div>
   <div id="duong" class="kinh"><button data-ve="tq">Tổng quan</button></div>
 </div>
 
@@ -191,6 +194,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--vang);outline-offse
 </div>
 
 <script src="krpano.js"></script>
+<script src="ho-so-can.js?v=20261217"></script>
+<script src="chon-tang-mobile.js?v=20261217-1"></script>
 <script>
 var K = null, DL = null, GIO = {can: []}, VIEW = {}, VC = {can: {}, ten: {}};
 var S = {toa: null, tang: null, can: null, che: 'tq'}, TD = {};  // che: tq tong quan 3D | td top down
@@ -216,7 +221,7 @@ function maCan(toa, tenTang, so) { return toa + '.' + (tenTang.length < 2 ? '0' 
 function laEra(ma) { return GIO.can.indexOf(ma) >= 0; }
 
 /* ---- krpano ---- */
-embedpano({xml: 'tour-tang-abcd-mo-dan.xml', target: 'pano', html5: 'only', mobilescale: 1.0, passQueryParameters: true,
+embedpano({xml: 'tour-tang-abcd-mo-dan.xml', target: 'pano', html5: 'only', wmode: 'transparent', bgcolor: '#ffffff', mobilescale: 1.0, passQueryParameters: true,
   onready: function (k) { K = k; }});
 var B_FADE = {"TAM": 806, "PHANG": 146, "MO_DEN": 236, "CAO": 0.8, "NGANG": 0.8, "alpha_tinh": 0.58, "alpha": [0.06, 0.42, 0.55], "color": "0xE0B14A", "step": 12, "drop": 0.02, "avoid_trees": false, "font": "C:/Windows/Fonts/arialbd.ttf"};
 function hs(n, k, v) {
@@ -289,13 +294,13 @@ function srTang(ev, id, k) {
     if (S.tang !== k) toTANG(id, k, 1);
     hienNhan('<b>' + t.ten + ' · Tầng ' + tg.ten + '</b><small>' + (tg.mb ? 'Chạm để xem mặt bằng' : (id==='D' ? 'Chạm để chọn tầng' : 'Sảnh · tiện ích')) + '</small>');
   } else if (ev === 'out') { if (S.tang !== k) toTANG(id, k, 0); anNhan(); }
-  else if (ev === 'click') { if (CHAM) nhanTam('<b>' + t.ten + ' · Tầng ' + tg.ten + '</b>'); moTang(id, k); }
+  else if (ev === 'click') { if (SolariaFloorTouch.compact()) { SolariaFloorTouch.pick(id, k); return; } moTang(id, k); }
 }
 
 /* trung tam + fov de nhin tron 1 toa (do tren anh, xem du-lieu/khung-toa.json) */
 var NHIN = {A: [-51,15,26], D: [43,15,26], B: [22.8, 15.5, 44], C: [-27.6, 17, 44]};
 
-function chonToa(id) {
+function chonToa(id) { SolariaFloorTouch.clear();
   if (S.toa && S.toa !== id) boToa();
   dongThe(); S.toa = id; S.tang = null;
   toTOA(id, 0); hs('toa_' + id, 'enabled', false);
@@ -310,10 +315,10 @@ function nhinToa(id, coBang) {
   // bang mat bang chiem nua phai man rong -> day toa sang nua trai
   var v = NHIN[id]; if (!K || !v || S.che === 'td') return;
   K.set('view.maxpixelzoom', /[AD]/.test(id) ? 4 : 2);
-  var h = v[0] + (coBang && !NGAN.matches ? v[2] * 0.27 : 0);
+  var h = v[0] + (coBang && (!NGAN.matches || SolariaFloorTouch.sidePanel()) ? v[2] * 0.27 : 0);
   K.call('lookto(' + h + ',' + v[1] + ',' + v[2] + ',smooth(),true,true)');
 }
-function boToa() {
+function boToa() { SolariaFloorTouch.clear();
   if (!S.toa) return;
   var t = toaDL(S.toa);
   for (var k = 1; k <= t.so_tang; k++) hs('tang_' + S.toa + '_' + k, 'visible', false);
@@ -374,7 +379,8 @@ function datMBTD(id, mb) {  // dat anh mat bang len noc toa (vi tri/co/xoay: du-
 }
 
 /* ---- bang mat bang tang ---- */
-function moTang(id, k) {
+function moTang(id, k) { SolariaFloorTouch.clear();
+  var previous = S.toa === id && S.can ? S.can.split(".").pop() : null;
   dongThe();
   if (S.toa !== id) chonToa(id);
   if (S.tang) toTANG(id, S.tang, 0);
@@ -412,8 +418,9 @@ function moTang(id, k) {
   if (!daMo) nhinToa(id, true);
   $('#goiy').style.display = 'none';
   veDuong();
+  SolariaProfile.overviewFloor(previous);
 }
-function dongMB() { dongThe(); $('#mb').classList.remove('mo'); vungTD(false); if (S.che === 'td' && S.toa) { hs('td_mb', 'visible', false); hs('td_' + S.toa, 'fillalpha', .1); } if (S.toa && S.tang) { toTANG(S.toa, S.tang, 0); S.tang = null; veDuong(); } }
+function dongMB() { SolariaFloorTouch.clear(); dongThe(); $('#mb').classList.remove('mo'); vungTD(false); if (S.che === 'td' && S.toa) { hs('td_mb', 'visible', false); hs('td_' + S.toa, 'fillalpha', .1); } if (S.toa && S.tang) { toTANG(S.toa, S.tang, 0); S.tang = null; veDuong(); } }
 
 function timCan(ma) {
   var p = ma.split('.'), t = toaDL(p[0]);
@@ -430,29 +437,12 @@ function viewThat(toa, k) {
   var tangs = Object.keys(ds).map(Number).sort(function (a, b) { return Math.abs(a - k) - Math.abs(b - k); });
   return tangs.length ? {tang: tangs[0], anh: ds[tangs[0]]} : null;
 }
-function moCan(ma) {
-  var x = timCan(ma), c = x.can, lc = loaiCan(c.loai), vt = viewThat(x.toa.id, x.tang.k);
-  document.querySelectorAll('#mb-hinh polygon').forEach(function (p) { p.classList.toggle('chon', p.dataset.ma === ma); });
-  S.can = ma;
-  var h = '<h3>Căn ' + ma + '</h3>' +
-    '<div class="loai">' + lc.chu + '<small>mẫu ' + c.loai + '</small></div>' +
-    '<div class="so"><div><b>' + so(c.dt_tim) + ' m²</b><span>Diện tích tim tường</span></div>' +
-    '<div><b>' + so(c.dt_tt) + ' m²</b><span>Diện tích thông thủy</span></div></div>' +
-    '<div class="nut">' +
-    (lc.nm ? '<button data-nm="' + lc.nm + '">Xem nhà mẫu 360° · ' + NHA_MAU[lc.nm].replace('Căn ', '') + '</button>'
-           : '') +
-    (VC.can[ma] ? '<button class="phu" data-canh="' + VC.can[ma] + '">View từ căn 360° · ' + VC.ten[VC.can[ma]].split(' · ').pop() + '</button>' : '') +
-    (vt ? '<button class="phu" data-view="' + x.toa.id + ',' + vt.tang + '">View thật từ ' + x.toa.ten + ' · tầng ' + vt.tang +
-          (vt.tang !== x.tang.k ? ' (gần nhất)' : '') + '</button>'
-        : '') +
-    '</div>' +
-    '<span class="tt' + (laEra(ma) ? ' era' : '') + '">' + (laEra(ma) ? 'ERA đang bán căn này' : 'Liên hệ ERA để kiểm tra căn còn trống') + '</span>';
-  $('#the-than').innerHTML = h;
-  // tầng nửa trên → thẻ nằm dưới, tầng nửa dưới → thẻ nằm trên, để dải tầng đang chọn không bị che
-  $('#the').classList.toggle('tren', x.tang.k <= x.toa.so_tang / 2);
-  $('#the').classList.add('mo');
+function moCan(ma) { SolariaProfile.overviewUnit(ma); }
+function dongThe() {
+  S.can = null; SolariaProfile.clear();
+  $('#the').classList.remove('mo');
+  document.querySelectorAll('#mb-hinh polygon.chon').forEach(function (p) { p.classList.remove('chon'); });
 }
-function dongThe() { $('#the').classList.remove('mo'); document.querySelectorAll('#mb-hinh polygon.chon').forEach(function (p) { p.classList.remove('chon'); }); }
 
 /* ---- nha mau + view that ---- */
 function moNhaMau(nm) {
@@ -479,7 +469,17 @@ function moCanh(sid, ten) {  // canh phoi canh CDT: view tu can / tien ich
   var f = $('#phu-khung'); f.style.display = ''; f.src = 'canh/xem.html?scene=' + sid;
   $('#phu').classList.add('mo');
 }
-function dongPhu() { $('#phu').classList.remove('mo'); $('#phu-khung').src = 'about:blank'; if(NAV==='ti') danhNav(S.che); }
+var tienIchNav = 'tq';
+function moTienIch() {
+  if (NAV !== 'ti') tienIchNav = NAV;
+  $('#anh-that').style.display = 'none';
+  var f = $('#phu-khung');
+  f.style.display = ''; f.title = 'Mặt bằng tiện ích Solaria Rise';
+  f.src = 'tien-ich/?embed=1&v=nen-giay';
+  $('#phu').classList.add('mo','tien-ich');
+  danhNav('ti');
+}
+function dongPhu() { $('#phu').classList.remove('tien-ich'); $('#phu').classList.remove('mo'); $('#phu-khung').src = 'about:blank'; if(NAV==='ti') danhNav(tienIchNav); }
 
 function danhNav(n){
   NAV=n;
@@ -552,7 +552,7 @@ function diNav(n){
   if(n==='td'){location.href='thuc-te-ghep-mat-bang.html?toa='+(S.toa||'B');return;}
   if(!DL || !K) return;
   dongPhu();
-  if(n==='ti'){moCanh('hem_xanh','Tiện ích 360°');}
+  if(n==='ti'){moTienIch();}
   else if(n==='can'){
     var id=S.toa && toaDL(S.toa).tuong_tac ? S.toa : 'B';
     moTang(id,S.toa===id && S.tang ? S.tang : 3);
@@ -567,14 +567,14 @@ document.addEventListener('click', function (e) {
   var b;
   if ((b=e.target.closest('[data-nhan-thap]'))) {if(!DL || !K)return;var id=b.dataset.nhanThap;if(S.che==='td')srTD('click',id);else srToa('click',id);return;}
   if ((b=e.target.closest('[data-nav]'))) {diNav(b.dataset.nav);return;}
-  if ((b=e.target.closest('[data-toa]'))) {if(!DL || !K)return;moTang(b.dataset.toa,3);danhNav('can');return;}
-  if ((b = e.target.closest('[data-dong]'))) { ({mb: dongMB, the: dongThe, phu: dongPhu})[b.dataset.dong](); return; }
+  if ((b=e.target.closest('[data-toa]'))) {if(!DL || !K)return;if(SolariaFloorTouch.compact()){dongMB();chonToa(b.dataset.toa);}else{moTang(b.dataset.toa,3);danhNav('can');}return;}
+  if ((b = e.target.closest('[data-dong]'))) { ({mb: SolariaFloorTouch.closeDetails, the: dongThe, phu: dongPhu})[b.dataset.dong](); return; }
   if ((b = e.target.closest('[data-tang]'))) { moTang(S.toa, +b.dataset.tang); return; }
   if ((b = e.target.closest('#mb-hinh polygon'))) { if (!b.classList.contains('mo')) moCan(b.dataset.ma); return; }
   if ((b = e.target.closest('[data-nm]'))) { moNhaMau(b.dataset.nm); return; }
   if ((b = e.target.closest('[data-canh]'))) { moCanh(b.dataset.canh, 'View từ căn ' + S.can + ' · ' + VC.ten[b.dataset.canh]); return; }
   if ((b = e.target.closest('[data-tab]'))) { doiChe(b.dataset.tab); return; }
-  if ((b = e.target.closest('[data-tienich]'))) { moCanh('hem_xanh', 'Tiện ích 360°'); return; }
+  if ((b = e.target.closest('[data-tienich]'))) { diNav('ti'); return; }
   if ((b = e.target.closest('[data-view]'))) { var v = b.dataset.view.split(','); moView(v[0], v[1]); return; }
   if ((b = e.target.closest('[data-ve]'))) { if (b.dataset.ve === 'tq') veTongQuan(); else if (S.toa) { var id = S.toa; dongMB(); dongThe(); chonToa(id); } return; }
 });
@@ -603,5 +603,5 @@ Promise.all([nap('du-lieu/solaria.json'), nap('du-lieu/gio-hang-era.json'), nap(
   }
 });
 </script>
-</body>
+<script src="menu-nha-mau.js"></script></body>
 </html>

@@ -1,0 +1,61 @@
+/* Touch selection stays on the panorama until the visitor opens details. */
+#real-choice[hidden],#cancel-real-unit[hidden]{display:none!important}
+#real-choice,#close-real-details{display:none}
+body.sr-real.plan-unavailable main{grid-template-columns:1fr}
+body.plan-unavailable .side-pane,body.plan-unavailable #plan-layer,body.plan-unavailable .map-tools label{display:none!important}
+@media(max-width:700px),(pointer:coarse) and (max-height:500px){
+ body.sr-real{overflow:hidden}
+ body.sr-real>header{height:112px;padding:8px 12px}
+ body.sr-real .brand img{height:30px;width:26px}
+ body.sr-real nav{margin-top:8px}
+ body.sr-real nav button{min-height:40px}
+ body.sr-real main{display:block;height:calc(100dvh - 112px)}
+ body.sr-real .map-pane{height:100%;min-height:0}
+ body.sr-real .map-title{top:10px;left:10px;padding:8px 12px}
+ body.sr-real .map-title h1{font-size:18px}
+ body.sr-real .map-title p{font-size:10px}
+ body.sr-real .map-tools{bottom:204px;left:10px}
+ body.sr-real .map-tools button{min-height:40px;padding:6px 9px}
+ body.sr-real .map-tools label{padding:7px;font-size:11px}
+ body.sr-real .map-tools input{width:60px}
+ body.sr-real .map-hint{display:none}
+ body.sr-real .side-pane{position:absolute;bottom:0;left:0;right:0;padding:8px 12px max(8px,env(safe-area-inset-bottom));height:102px;overflow:hidden;border:0;z-index:25;background:#f8faf9}
+ body.sr-real .facade-section .section-head{margin:0 0 4px}
+ body.sr-real .facade-section .eyebrow,body.sr-real .facade-section .small,body.sr-real .facade-section .footnote,body.sr-real .sr-facade-detail{display:none}
+ body.sr-real .facade-section h2{font-size:15px;margin:0}
+ body.sr-real #floors{padding:5px 0;gap:5px}
+ body.sr-real #floors button{min-height:44px;flex-basis:44px}
+ body.sr-real .unit-section{display:none}
+ #real-choice{display:flex;align-items:center;gap:9px;position:absolute;bottom:112px;left:10px;right:10px;padding:12px;background:var(--p);color:white;border:1px solid #7fd3e3;border-radius:16px;z-index:24;box-shadow:0 5px 20px #001e3033}
+ #real-choice>div{flex:1;min-width:0}
+ #real-choice small{display:block;font-size:11px;color:#b5dce4;margin-bottom:4px}
+ #real-choice strong{display:block;font-size:14px;line-height:1.4}
+ #open-real-details{background:var(--gold);border:0;font-weight:bold;font-size:13px;min-height:46px;padding:10px;flex-shrink:0}
+ #cancel-real-unit{background:transparent;color:white;border:0;min-height:44px;min-width:32px;padding:0;font-size:24px}
+ body.sr-real.real-details .side-pane{height:min(72dvh,680px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px 16px 0 0;padding-top:12px}
+ body.sr-real.real-details .facade-section{flex-shrink:0;padding-right:38px}
+ body.sr-real.real-details .unit-section{display:block;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding-top:8px;flex:1}
+ body.real-details #close-real-details{display:block;position:absolute;right:6px;top:6px;z-index:2;background:white;border:0;font-size:26px;min-width:44px;min-height:44px;padding:0}
+ body.sr-real.plan-unavailable .map-tools{bottom:62px}
+ body.sr-real.plan-unavailable .map-hint{display:block;bottom:12px}
+}
+@media(pointer:coarse) and (max-height:500px) and (min-width:501px){
+ body.sr-real>header{height:58px;display:flex;gap:12px;padding:6px 12px}
+ body.sr-real .brand b{font-size:13px}
+ body.sr-real .brand small{font-size:9px}
+ body.sr-real nav{margin:0;gap:5px;flex:1}
+ body.sr-real nav button{padding:6px;font-size:12px}
+ body.sr-real main{height:calc(100dvh - 58px)}
+ body.sr-real .map-title{padding:6px 10px}
+ body.sr-real .map-title .eyebrow,body.sr-real .map-title p{display:none}
+ body.sr-real .map-title h1{font-size:15px}
+ body.sr-real .map-tools{left:auto;right:10px;bottom:186px}
+ body.sr-real .map-tools label{display:none}
+ body.sr-real .side-pane{height:90px}
+ #real-choice{bottom:100px;max-width:460px;padding:8px 12px}
+ body.sr-real.real-details .side-pane{left:auto;right:0;top:0;bottom:0;width:min(430px,54vw);height:auto;border-radius:12px 0 0 12px}
+ body.sr-real.real-details .facade-section h2{display:none}
+ body.sr-real.real-details .unit-section{padding-top:4px}
+ body.sr-real.real-details .sr-floor-view-label{min-height:28px;padding:5px;font-size:11px}
+ body.sr-real.plan-unavailable .map-tools{bottom:15px}
+}

@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,530068,e=>{"use strict";var t=e.i(261238),a=e.i(372581);let s=async(e,s)=>await (0,t.f)().send(a.f.gateway("/open/v3/route/search").get({parameters:{resource_code:e,is_asc:!0,types:s},selector:"data"})),c=async(e,t)=>await s(e,t);e.s(["getVRRouteGuideData",0,c])}]);
